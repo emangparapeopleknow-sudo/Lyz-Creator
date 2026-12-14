@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Checkout - Kayz Market</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root {
+      --bg-body: #0b0f1a;
+      --bg-surface: #0f172a;
+      --text-main: #e2e8f0;
+      --text-dim: #94a3b8;
+      --border-line: #1e293b;
+      --accent-blue: #7f5af0;
+      --accent-blue-hover: #6a4bd8;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+    .light-mode {
+      --bg-body: #f8fafc;
+      --bg-surface: #ffffff;
+      --text-main: #0f172a;
+      --text-dim: #64748b;
+      --border-line: #e2e8f0;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg-body); color: var(--text-main); min-height: 100vh; }
+    a { text-decoration: none; color: inherit; }
+
+    .top-header { background: var(--bg-surface); padding: 14px 18px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-line); }
+    .back-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border-line); display: flex; align-items: center; justify-content: center; color: var(--text-main); background: var(--bg-body); flex-shrink: 0; }
+    .top-title { font-weight: 700; font-size: 1rem; flex: 1; }
+    .balance-pill { font-size: .8rem; font-weight: 700; border: 1px solid var(--border-line); border-radius: 10px; padding: 6px 10px; background: var(--bg-surface); }
+    .balance-pill small { display: block; font-size: .6rem; color: var(--green); font-weight: 600; }
+
+    .wrap { max-width: 480px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .card { background: var(--bg-surface); border: 1px solid var(--border-line); border-radius: 16px; padding: 16px; }
+    .card-title { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--text-dim); margin-bottom: 10px; }
+
+    .item-row { display: flex; align-items: center; gap: 12px; }
+    .item-img { width: 56px; height: 56px; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,.04); flex-shrink: 0; }
+    .item-img img { width: 100%; height: 100%; object-fit: cover; }
+    .item-name { font-weight: 800; font-size: .95rem; }
+    .item-kind { font-size: .72rem; color: var(--text-dim); margin-top: 2px; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-line); }
+    .price-label { color: var(--text-dim); font-size: .85rem; }
+    .price-val { font-weight: 800; font-size: 1.1rem; color: var(--accent-blue); }
+
+    .method-list { display: flex; flex-direction: column; gap: 10px; }
+    .method { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--border-line); border-radius: 12px; cursor: pointer; background: var(--bg-body); transition: border-color .15s; }
+    .method input { accent-color: var(--accent-blue); width: 18px; height: 18px; }
+    .method.active { border-color: var(--accent-blue); }
+    .method-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(127,90,240,.15); color: var(--accent-blue); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+    .method-text { flex: 1; }
+    .method-text b { display: block; font-size: .88rem; }
+    .method-text span { font-size: .72rem; color: var(--text-dim); }
+
+    .btn-pay { width: 100%; border: none; border-radius: 12px; padding: 14px; font-weight: 800; font-size: .95rem; color: #fff; background: var(--accent-blue); cursor: pointer; }
+    .btn-pay:hover { background: var(--accent-blue-hover); }
+    .btn-pay:disabled { opacity: .6; cursor: not-allowed; }
+
+    .qris-box { text-align: center; }
+    .qris-box img { width: 240px; max-width: 100%; height: auto; background: #fff; border-radius: 12px; padding: 10px; }
+    .qris-text { word-break: break-all; font-size: .7rem; color: var(--text-dim); background: var(--bg-body); border: 1px solid var(--border-line); border-radius: 10px; padding: 10px; margin-top: 10px; text-align: left; }
+    .qris-status { margin-top: 12px; font-weight: 700; font-size: .85rem; }
+    .qris-status.wait { color: var(--text-dim); }
+    .qris-status.ok { color: var(--green); }
+    .qris-status.bad { color: var(--red); }
+    .qris-timer { font-size: .75rem; color: var(--text-dim); margin-top: 4px; }
+
+    .qris-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .btn-cancel { width: 100%; border: 1px solid var(--border-line); background: transparent; color: var(--text-dim); border-radius: 12px; padding: 12px; font-weight: 700; font-size: .85rem; cursor: pointer; }
+    .btn-cancel:hover { border-color: var(--red); color: var(--red); }
+    .btn-pay:disabled { opacity: .6; cursor: not-allowed; }
+    .confirm-overlay { display: none; position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,.7); align-items: center; justify-content: center; padding: 20px; }
+    .confirm-overlay.show { display: flex; }
+    .confirm-box { width: 100%; max-width: 340px; background: var(--bg-surface); border: 1px solid var(--border-line); border-radius: 18px; padding: 22px 20px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+    .confirm-icon { width: 46px; height: 46px; border-radius: 50%; background: rgba(127,90,240,.15); color: var(--accent-blue); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin: 0 auto 12px; }
+    .confirm-msg { font-size: .88rem; line-height: 1.55; color: var(--text-main); margin-bottom: 18px; }
+    .confirm-actions { display: flex; gap: 10px; }
+    .confirm-actions button { flex: 1; border-radius: 12px; padding: 12px; font-weight: 700; font-size: .85rem; cursor: pointer; }
+    .confirm-actions .btn-pay { border: none; color: #fff; background: var(--accent-blue); }
+    .confirm-actions .btn-cancel { margin: 0; }
+    .alert-box { display: none; border-radius: 12px; padding: 12px 14px; font-size: .82rem; background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.3); color: #f87171; }
+    .alert-box.show { display: block; }
+    .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+    <a href="premium.html" class="back-btn"><i class="bi bi-arrow-left"></i></a>
+    <div class="top-title">Checkout</div>
+    <div class="balance-pill">Rp <span id="navBalance">0</span><small>Saldo Kamu</small></div>
+</header>
+
+<main class="wrap">
+
+    <div class="alert-box" id="errorBox"></div>
+
+    <section class="card" id="itemCard">
+        <div class="card-title">Produk</div>
+        <div class="item-row">
+            <div class="item-img" id="itemImgWrap"><img id="itemImg" src="" alt=""></div>
+            <div>
+                <div class="item-name" id="itemName">-</div>
+                <div class="item-kind" id="itemKind">-</div>
+            </div>
+        </div>
+        <div class="price-row">
+            <span class="price-label">Total bayar</span>
+            <span class="price-val" id="itemPrice">Rp 0</span>
+        </div>
+    </section>
+
+    <section class="card" id="methodCard">
+        <div class="card-title">Metode Pembayaran</div>
+        <div class="method-list">
+            <label class="method active" id="methodQrisLabel">
+                <input type="radio" name="payMethod" value="qris" checked>
+                <div class="method-icon"><i class="bi bi-qr-code"></i></div>
+                <div class="method-text"><b>QRIS</b><span>Bayar pakai e-wallet / mobile banking</span></div>
+            </label>
+            <label class="method" id="methodSaldoLabel">
+                <input type="radio" name="payMethod" value="saldo">
+                <div class="method-icon"><i class="bi bi-wallet2"></i></div>
+                <div class="method-text"><b>Saldo</b><span>Potong dari saldo akun kamu</span></div>
+            </label>
+        </div>
+        <button class="btn-pay" id="payBtn" style="margin-top:14px">Bayar Sekarang</button>
+    </section>
+
+    <section class="card hidden" id="qrisCard">
+        <div class="card-title">Scan QRIS</div>
+        <div class="qris-box">
+            <img id="qrImg" src="" alt="QRIS" class="hidden">
+            <div class="qris-text hidden" id="qrText"></div>
+            <div class="qris-status wait" id="qrStatus">Menunggu pembayaran...</div>
+            <div class="qris-timer" id="qrTimer"></div>
+            <div class="qris-actions">
+                <button class="btn-pay" id="checkBtn" onclick="checkPayment()">Saya sudah bayar</button>
+                <button class="btn-cancel" id="cancelBtn" onclick="cancelQris()">Batalkan</button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+        <div class="confirm-icon"><i class="bi bi-question-lg"></i></div>
+        <div class="confirm-msg" id="confirmMsg"></div>
+        <div class="confirm-actions">
+            <button type="button" class="btn-cancel" id="confirmCancel">Batal</button>
+            <button type="button" class="btn-pay" id="confirmOk">Ya, lanjut</button>
+        </div>
+    </div>
+</div>
+
+<script src="alert.js"></script>
+<script>
+    const API_BASE = window.location.origin + '/api';
+    const POLL_MS = 3000;
+
+    // ---- parameter dari premium.html ----
+    // name   : nama produk
+    // price  : harga (angka)
+    // kind   : 'tier' (akun premium, beli via /premium/buy) | 'route' (produk server, pakai link target)
+    // tier   : kode tier untuk kind=tier (pro, vip, vvip, king, king_vvip)
+    // target : link pembelian asli untuk kind=route (contoh: produk/PRD-...)
+    const params = new URLSearchParams(window.location.search);
+    const item = {
+        name:   params.get('name') || '',
+        price:  parseInt(params.get('price'), 10) || 0,
+        kind:   params.get('kind') || '',
+        tier:   params.get('tier') || '',
+        target: params.get('target') || '',
+        img:    params.get('img') || ''
+    };
+
+    let method = 'qris';
+    let pollTimer = null;
+    let expiryTimer = null;
+    let busy = false;
+    let currentInvoice = null;
+    let userBalance = null;
+
+    function getToken() { return localStorage.getItem('lyz_token'); }
+    function authHeaders() { return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${getToken()}` }; }
+    function rp(n) { return 'Rp ' + Number(n).toLocaleString('id-ID'); }
+
+    function showError(msg) {
+        const el = document.getElementById('errorBox');
+        el.textContent = msg;
+        el.classList.add('show');
+    }
+
+    function renderItem() {
+        document.getElementById('itemName').textContent = item.name || 'Produk tidak ditemukan';
+        document.getElementById('itemPrice').textContent = rp(item.price);
+        document.getElementById('itemKind').textContent = item.kind === 'tier' ? 'Paket Tier Website' : 'Produk';
+        if (item.img) {
+            document.getElementById('itemImg').src = item.img;
+        } else {
+            document.getElementById('itemImgWrap').classList.add('hidden');
+        }
+    }
+
+    async function loadBalance() {
+        if (!getToken()) return;
+        try {
+            const res = await fetch(`${API_BASE}/auth?action=me`, { headers: authHeaders() });
+            const data = await res.json();
+            if (data.balance !== undefined) {
+                userBalance = Number(data.balance);
+                document.getElementById('navBalance').innerText = data.balance.toLocaleString('id-ID');
+            }
+        } catch (e) {}
+    }
+
+    function setMethod(m) {
+        method = m;
+        document.getElementById('methodQrisLabel').classList.toggle('active', m === 'qris');
+        document.getElementById('methodSaldoLabel').classList.toggle('active', m === 'saldo');
+        document.getElementById('payBtn').textContent = m === 'qris' ? 'Buat QRIS' : 'Bayar Pakai Saldo';
+    }
+
+    document.querySelectorAll('input[name="payMethod"]').forEach(r => {
+        r.addEventListener('change', () => setMethod(r.value));
+    });
+
+    // ---- QRIS (Dongtube) ----
+    // QRIS langsung bayar produk. Server memproses pesanan setelah lunas.
+    async function payQris() {
+        if (item.price < 1000) throw new Error('QRIS minimal Rp 1.000. Pilih metode Saldo.');
+
+        const res = await fetch(`${API_BASE}/dongtube/create`, {
+            method: 'POST',
+            headers: authHeaders(),
+            body: JSON.stringify({
+                amount: item.price,
+                purchase: { kind: item.kind, tier: item.tier, target: item.target, name: item.name }
+            })
+        });
+        const text = await res.text();
+        let data;
+        try { data = JSON.parse(text); } catch { throw new Error('Server error (' + res.status + ').'); }
+        if (!data.success) throw new Error(data.message || 'Gagal membuat QRIS.');
+
+        showQris({ invoiceId: data.invoiceId, qrImage: data.qrisImage, expiresAt: data.expiredAt });
+    }
+
+    function showQris(data) {
+        document.getElementById('qrisCard').classList.remove('hidden');
+        document.getElementById('methodCard').classList.add('hidden');
+        document.getElementById('itemCard').classList.add('hidden');
+
+        if (data.qrImage) {
+            const img = document.getElementById('qrImg');
+            img.src = data.qrImage;
+            img.classList.remove('hidden');
+        }
+        if (data.qrString) {
+            const t = document.getElementById('qrText');
+            t.textContent = data.qrString;
+            t.classList.remove('hidden');
+        }
+
+        currentInvoice = data.invoiceId;
+        startExpiry(data.expiresAt);
+        startPolling(data.invoiceId);
+    }
+
+    function startExpiry(expiresAt) {
+        clearInterval(expiryTimer);
+        if (!expiresAt) return;
+        const el = document.getElementById('qrTimer');
+        const tick = () => {
+            const left = Math.max(0, Math.floor((new Date(expiresAt).getTime() - Date.now()) / 1000));
+            const m = String(Math.floor(left / 60)).padStart(2, '0');
+            const s = String(left % 60).padStart(2, '0');
+            el.textContent = 'Berlaku sampai ' + m + ':' + s + ' lagi';
+            if (left <= 0) {
+                clearInterval(expiryTimer);
+                stopPolling();
+                setStatus('Waktu pembayaran habis. Buat QRIS baru.', 'bad');
+            }
+        };
+        tick();
+        expiryTimer = setInterval(tick, 1000);
+    }
+
+    function startPolling(invoiceId) {
+        stopPolling();
+        if (!invoiceId) return;
+        pollTimer = setInterval(async () => {
+            try {
+                // Backend membaca GET /api/v1/invoice/status dari Dongtube, jadi polling ini aman diulang.
+                const res = await fetch(`${API_BASE}/dongtube/webhook?invoiceId=${encodeURIComponent(invoiceId)}`, { headers: authHeaders() });
+                const data = await res.json();
+                if (data.status === 'paid') {
+                    stopPolling();
+                    clearInterval(expiryTimer);
+                    afterPaid();
+                } else if (data.status === 'expired' || data.status === 'failed') {
+                    stopPolling();
+                    clearInterval(expiryTimer);
+                    setStatus('Pembayaran ' + (data.status === 'expired' ? 'kedaluwarsa' : 'gagal') + '.', 'bad');
+                }
+            } catch (e) {}
+        }, POLL_MS);
+    }
+
+    // Pembayaran lunas: server sudah (atau sedang) memproses produk.
+    function afterPaid() {
+        setStatus('Pembayaran diterima. Produk kamu sedang diproses...', 'ok');
+        setTimeout(() => { window.location.href = 'history.html'; }, 2000);
+    }
+
+    // Pengganti confirm() bawaan browser, tampilannya ikut halaman.
+    function showConfirm(msg, okText) {
+        return new Promise(resolve => {
+            const ov = document.getElementById('confirmOverlay');
+            const ok = document.getElementById('confirmOk');
+            const cancel = document.getElementById('confirmCancel');
+            document.getElementById('confirmMsg').textContent = msg;
+            ok.textContent = okText || 'Ya, lanjut';
+            ov.classList.add('show');
+            const done = (v) => {
+                ov.classList.remove('show');
+                ok.onclick = null;
+                cancel.onclick = null;
+                resolve(v);
+            };
+            ok.onclick = () => done(true);
+            cancel.onclick = () => done(false);
+        });
+    }
+
+    // Batalkan: kembali ke checkout. Invoice di Dongtube tidak bisa dibatalkan lewat API,
+    // jadi kalau user terlanjur bayar, webhook tetap memproses pesanannya.
+    function cancelQris() {
+        stopPolling();
+        clearInterval(expiryTimer);
+        currentInvoice = null;
+        document.getElementById('qrisCard').classList.add('hidden');
+        document.getElementById('methodCard').classList.remove('hidden');
+        document.getElementById('itemCard').classList.remove('hidden');
+        const img = document.getElementById('qrImg');
+        img.src = '';
+        img.classList.add('hidden');
+        const t = document.getElementById('qrText');
+        t.textContent = '';
+        t.classList.add('hidden');
+        document.getElementById('qrTimer').textContent = '';
+        setStatus('Menunggu pembayaran...', 'wait');
+        document.getElementById('payBtn').disabled = false;
+        busy = false;
+    }
+
+    // Saya sudah bayar: cek langsung ke Dongtube lewat server.
+    async function checkPayment() {
+        if (!currentInvoice) return;
+        const btn = document.getElementById('checkBtn');
+        btn.disabled = true;
+        setStatus('Mengecek pembayaran ke Dongtube...', 'wait');
+        try {
+            const res = await fetch(`${API_BASE}/dongtube/webhook?invoiceId=${encodeURIComponent(currentInvoice)}`, { headers: authHeaders() });
+            const data = await res.json();
+            if (data.status === 'paid') {
+                stopPolling();
+                clearInterval(expiryTimer);
+                afterPaid();
+            } else if (data.status === 'failed') {
+                setStatus('Pembelian gagal diproses. Hubungi admin.', 'bad');
+            } else {
+                setStatus('Pembayaran belum terdeteksi. Coba cek lagi sebentar lagi.', 'bad');
+            }
+        } catch (e) {
+            setStatus('Gagal mengecek pembayaran. Coba lagi.', 'bad');
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function stopPolling() {
+        clearInterval(pollTimer);
+        pollTimer = null;
+    }
+
+    function setStatus(msg, cls) {
+        const el = document.getElementById('qrStatus');
+        el.textContent = msg;
+        el.className = 'qris-status ' + cls;
+    }
+
+    // ---- Saldo ----
+    async function payBalance() {
+        if (item.kind === 'tier') {
+            const res = await fetch(`${API_BASE}/premium/buy`, {
+                method: 'POST',
+                headers: authHeaders(),
+                body: JSON.stringify({ tier: item.tier, price: item.price })
+            });
+            const data = await res.json();
+            if (!data.success) {
+                if (data.needTopup) {
+                    window.showAlert('Saldo Kurang', 'Saldo kamu belum cukup untuk paket ini. Isi saldo dulu ya.', 'deposit.html');
+                    return;
+                }
+                throw new Error(data.message || 'Pembelian gagal.');
+            }
+            window.showAlert('Berhasil', data.message || 'Tier kamu sudah aktif.');
+            window.location.href = 'history.html';
+            return;
+        }
+        // kind=route: serahkan ke alur pembelian server yang sudah ada
+        if (!item.target) throw new Error('Link pembelian tidak ditemukan.');
+        if (userBalance !== null && userBalance < item.price) {
+            window.showAlert('Saldo Kurang', 'Saldo kamu Rp ' + userBalance.toLocaleString('id-ID') + ', harga ' + rp(item.price) + '. Isi saldo dulu ya.', 'deposit.html');
+            return;
+        }
+        if (!(await showConfirm(`Beli ${item.name} seharga ${rp(item.price)} pakai saldo?`, 'Beli'))) return;
+        window.location.href = item.target;
+    }
+
+    document.getElementById('payBtn').addEventListener('click', async () => {
+        if (busy) return;
+        if (!getToken()) {
+            window.showAlert('Akses Ditolak', 'Login dulu.', 'login.html');
+            return;
+        }
+        if (!item.name || !item.price) {
+            showError('Produk tidak valid. Kembali ke halaman produk dan pilih ulang.');
+            return;
+        }
+        busy = true;
+        const btn = document.getElementById('payBtn');
+        btn.disabled = true;
+        try {
+            if (method === 'qris') await payQris();
+            else await payBalance();
+        } catch (e) {
+            showError(e.message || 'Terjadi kesalahan.');
+        } finally {
+            busy = false;
+            btn.disabled = false;
+        }
+    });
+
+    if (!item.name) {
+        showError('Produk tidak ditemukan. Kembali ke halaman produk.');
+        document.getElementById('payBtn').disabled = true;
+    }
+    renderItem();
+    setMethod('qris');
+    loadBalance();
+</script>
+</body>
+</html>

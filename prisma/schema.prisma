@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  name           String?
+  image          String?
+  passwordHash   String?
+  tier           String    @default("free")
+  balance        Int       @default(0)
+  trialStartedAt DateTime?
+  hasUsedTrial   Boolean   @default(false)
+  chatsUsedToday Int       @default(0)
+  uploadsToday   Int       @default(0)
+  lastResetAt    DateTime  @default(now())
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  transactions  Transaction[]
+  chatSessions  ChatSession[]
+  botRequests   BotRequest[]
+}
+
+model Transaction {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount      Int
+  status      String    @default("pending")
+  provider    String    @default("dongtube")
+  providerRef String?   @unique
+  packageName String?
+  tier        String?
+  createdAt   DateTime  @default(now())
+  paidAt      DateTime?
+}
+
+model ChatSession {
+  id        String        @id @default(cuid())
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  messages  ChatHistory[]
+}
+
+model ChatHistory {
+  id        String      @id @default(cuid())
+  userId    String
+  sessionId String
+  sender    String
+  message   String      @db.Text
+  createdAt DateTime    @default(now())
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model BotRequest {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        String
+  description String   @db.Text
+  guide       String   @db.Text
+  createdAt   DateTime @default(now())
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LyzCreator - Riwayat Transaksi</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root { --bg-dark: #070b14; --card-bg: #111625; --card-border: #232c45; --primary: #7f5af0; --text-main: #ffffff; --text-muted: #8b94b0; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; padding-bottom: 80px; }
+    .header { display: flex; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--card-border); background: var(--bg-dark); position: sticky; top: 0; z-index: 10; }
+    .header a { color: var(--text-main); text-decoration: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-right: 15px; }
+    .header h1 { font-size: 18px; font-weight: 700; }
+    .container { padding: 20px; max-width: 600px; margin: 0 auto; }
+    .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .balance-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+    .balance-info h2 { font-size: 14px; color: var(--text-muted); }
+    .balance-info p { font-size: 24px; font-weight: 800; color: var(--primary); }
+    .tier-info { font-size: 12px; background: rgba(127, 90, 240, 0.2); padding: 4px 10px; border-radius: 20px; color: var(--primary); font-weight: 700; }
+    .list-title { font-size: 14px; font-weight: 700; margin-bottom: 15px; color: var(--text-muted); }
+    .transaction-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--card-border); }
+    .transaction-item:last-child { border-bottom: none; }
+    .tx-left { display: flex; flex-direction: column; gap: 5px; }
+    .tx-title { font-size: 14px; font-weight: 600; }
+    .tx-date { font-size: 12px; color: var(--text-muted); }
+    .tx-right { text-align: right; display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
+    .tx-amount { font-size: 14px; font-weight: 700; color: #fff; }
+    .status-badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 10px; text-transform: uppercase; }
+    .status-paid { background: rgba(46, 213, 115, 0.15); color: #2ed573; }
+    .status-pending { background: rgba(255, 165, 2, 0.15); color: #ffa502; }
+    .status-failed { background: rgba(255, 71, 87, 0.15); color: #ff4757; }
+    .empty-state { text-align: center; color: var(--text-muted); font-size: 14px; padding: 30px 0; }
+    
+    .cs-container { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .cs-main-btn { width: 50px; height: 50px; border-radius: 50%; background: var(--primary); color: #fff; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(127, 90, 240, 0.4); transition: transform 0.2s; }
+    .cs-main-btn:hover { transform: scale(1.05); }
+    .cs-menu { display: flex; flex-direction: column; gap: 10px; opacity: 0; visibility: hidden; transform: translateY(20px); transition: all 0.3s ease; }
+    .cs-menu.active { opacity: 1; visibility: visible; transform: translateY(0); }
+    .cs-item { width: 40px; height: 40px; border-radius: 50%; background: var(--card-bg); border: 1px solid var(--card-border); color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,0.2); transition: background 0.2s; }
+    .cs-item:hover { background: var(--primary); }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <a href="creator.html">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+    </a>
+    <h1 data-lang="riwayatSaldo">Riwayat Transaksi</h1>
+</div>
+
+<div class="container">
+    <div class="card">
+        <div class="balance-info">
+            <div>
+                <h2 data-lang="saldoKamu">Saldo Kamu</h2>
+                <p id="userBalance">Rp 0</p>
+            </div>
+            <span class="tier-info" id="userTier">FREE</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="list-title" data-lang="riwayatSaldo">Transaksi Terakhir</div>
+        <div id="transactionList">
+            <div class="empty-state" data-lang="memuat">Memuat data...</div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="list-title" data-lang="pengaturan">Kode Aktivasi</div>
+        <div id="activationList">
+            <div class="empty-state" data-lang="memuat">Memuat data...</div>
+        </div>
+    </div>
+</div>
+
+<div class="cs-container">
+    <div class="cs-menu" id="csMenu">
+        <a href="https://t.me/LyzCs_bot" target="_blank" class="cs-item" title="Telegram">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+        <a href="https://instagram.com/lyz_creator" target="_blank" class="cs-item" title="Instagram">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+        <a href="https://tiktok.com/@lyz_creator" target="_blank" class="cs-item" title="TikTok">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        </a>
+    </div>
+    <button class="cs-main-btn" onclick="document.getElementById('csMenu').classList.toggle('active')">💬</button>
+</div>
+
+<script src="alert.js"></script>
+<script src="lang.js"></script>
+<script>
+    const API_BASE = window.location.origin + '/api';
+    function getToken() { return localStorage.getItem('lyz_token'); }
+    function getUser() { try { return JSON.parse(localStorage.getItem('lyz_user') || '{}'); } catch { return {}; } }
+    function authHeaders() { return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${getToken()}` }; }
+    
+    function formatRupiah(number) { return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number); }
+    function formatDate(isoString) { return new Date(isoString).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+
+    async function loadHistory() {
+        const user = getUser();
+        if (!user.email || !getToken()) { window.location.href = 'login.html'; return; }
+
+        try {
+            const res = await fetch(`${API_BASE}/transactions/${user.email}`, { headers: authHeaders() });
+            if (res.status === 401 || res.status === 403) { window.location.href = 'login.html'; return; }
+            const data = await res.json();
+
+            document.getElementById('userBalance').innerText = formatRupiah(data.balance || 0);
+            document.getElementById('userTier').innerText = (data.tier || 'free').toUpperCase();
+
+            const txContainer = document.getElementById('transactionList');
+            if (data.transactions && data.transactions.length > 0) {
+                txContainer.innerHTML = data.transactions.map(tx => {
+                    let statusClass = 'status-pending';
+                    if (tx.status === 'paid') statusClass = 'status-paid';
+                    if (tx.status === 'failed') statusClass = 'status-failed';
+                    return `
+                        <div class="transaction-item">
+                            <div class="tx-left">
+                                <span class="tx-title">${tx.packageName || 'Topup Saldo'}</span>
+                                <span class="tx-date">${formatDate(tx.createdAt)}</span>
+                            </div>
+                            <div class="tx-right">
+                                <span class="tx-amount">${formatRupiah(tx.amount)}</span>
+                                <span class="status-badge ${statusClass}">${tx.status}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else { txContainer.innerHTML = '<div class="empty-state" data-lang="belumAdaTransaksi">Belum ada transaksi.</div>'; }
+
+            const actContainer = document.getElementById('activationList');
+            if (data.activations && data.activations.length > 0) {
+                actContainer.innerHTML = data.activations.map(act => `
+                    <div class="transaction-item">
+                        <div class="tx-left">
+                            <span class="tx-title" style="font-family: monospace; letter-spacing: 1px;">${act.code}</span>
+                            <span class="tx-date">Tier: ${act.tier.toUpperCase()}</span>
+                        </div>
+                        <div class="tx-right">
+                            <span class="status-badge ${act.isUsed ? 'status-paid' : 'status-pending'}">${act.isUsed ? 'Dipakai' : 'Belum Dipakai'}</span>
+                        </div>
+                    </div>
+                `).join('');
+            } else { actContainer.innerHTML = '<div class="empty-state" data-lang="belumAdaKode">Belum ada kode aktivasi.</div>'; }
+        } catch (e) {
+            document.getElementById('transactionList').innerHTML = '<div class="empty-state" data-lang="gagalMemuat">Gagal memuat riwayat.</div>';
+            document.getElementById('activationList').innerHTML = '<div class="empty-state" data-lang="gagalMemuat">Gagal memuat data.</div>';
+        }
+    }
+    window.onload = loadHistory;
+</script>
+</body>
+</html>

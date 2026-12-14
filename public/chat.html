@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LyzCreator - AI Chat</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+    :root { --bg-dark: #070b14; --card-bg: #111625; --card-border: #232c45; --primary: #7f5af0; --text-main: #ffffff; --text-muted: #8b94b0; --input-bg: #1a2035; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-main); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: var(--bg-dark); position: sticky; top: 0; z-index: 10; flex-shrink: 0; border-bottom: 1px solid var(--card-border); }
+    .header-left, .header-right { display: flex; align-items: center; gap: 10px; }
+    .header-icon { cursor: pointer; color: var(--text-main); display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; transition: color 0.2s; text-decoration: none; }
+    .header-icon:hover { color: var(--primary); }
+    .menu-btn { font-size: 24px; line-height: 1; }
+    .model-selector { display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 700; color: var(--text-main); cursor: pointer; position: relative; padding: 5px 10px; border-radius: 8px; }
+    .model-dropdown { position: absolute; top: 40px; left: 0; background: #1e1f24; border: 1px solid var(--card-border); border-radius: 12px; width: 240px; padding: 10px; display: none; flex-direction: column; gap: 5px; z-index: 100; }
+    .model-dropdown.active { display: flex; }
+    .model-item { padding: 10px; border-radius: 8px; font-size: 13px; color: var(--text-muted); display: flex; justify-content: space-between; cursor: pointer; }
+    .model-item.locked { opacity: 0.5; cursor: not-allowed; }
+    .btn-info { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--card-border); background: transparent; color: var(--text-muted); font-weight: bold; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+    .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 998; opacity: 0; visibility: hidden; transition: 0.3s; }
+    .sidebar-overlay.active { opacity: 1; visibility: visible; }
+    .sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100%; background: var(--card-bg); z-index: 999; transition: left 0.3s ease; border-right: 1px solid var(--card-border); display: flex; flex-direction: column; }
+    .sidebar.active { left: 0; }
+    .sidebar-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--card-border); }
+    .sidebar-menu { padding: 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+    .history-item { padding: 12px; border-radius: 8px; font-size: 13px; color: var(--text-muted); cursor: pointer; border: 1px solid transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .history-item:hover { background: rgba(255,255,255,0.05); color: #fff; border-color: var(--card-border); }
+
+    .chat-container { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 20px; overflow-y: auto; gap: 20px; padding-bottom: 150px; }
+    .chat-container.center { justify-content: center; align-items: center; }
+    .logo-center { width: 60px; height: 60px; background: linear-gradient(135deg, #2a1b6b 0%, #4b2c9e 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; color: #fff; margin-bottom: 20px; }
+    .greeting { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 20px; }
+    
+    .message-bubble { max-width: 85%; padding: 12px 18px; border-radius: 20px; font-size: 14px; line-height: 1.6; word-wrap: break-word; position: relative; }
+    .message-bubble.user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 5px; }
+    .message-bubble.ai { align-self: flex-start; background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-main); border-bottom-left-radius: 5px; }
+    .message-bubble.ai pre { background: #0d1117; padding: 15px; border-radius: 10px; overflow-x: auto; margin: 10px 0; border: 1px solid #333; }
+    .message-bubble.ai code { font-family: 'Consolas', monospace; font-size: 13px; }
+    .copy-btn { position: absolute; top: 5px; right: 5px; background: rgba(255,255,255,0.1); border: none; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 10px; cursor: pointer; }
+
+    .bottom-area { padding: 15px 20px 30px; background: var(--bg-dark); position: fixed; bottom: 0; left: 0; width: 100%; z-index: 10; display: flex; justify-content: center; }
+    .input-wrapper { width: 100%; max-width: 800px; background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 10px 15px; display: flex; flex-direction: column; gap: 10px; }
+    
+    .file-preview-container { display: none; flex-wrap: wrap; gap: 10px; padding-bottom: 5px; }
+    .file-preview-container.active { display: flex; }
+    .file-card { display: flex; align-items: center; gap: 10px; background: #232c45; padding: 8px 12px; border-radius: 12px; position: relative; max-width: 200px; flex-shrink: 0; }
+    .file-card img { width: 32px; height: 32px; border-radius: 6px; object-fit: cover; }
+    .file-info { display: flex; flex-direction: column; overflow: hidden; }
+    .file-info .name { font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100px; }
+    .file-remove { position: absolute; top: -5px; right: -5px; background: #ff3b30; color: #fff; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+    .input-row { display: flex; align-items: center; gap: 10px; }
+    .input-row textarea { background: transparent; border: none; outline: none; color: var(--text-main); font-size: 15px; width: 100%; resize: none; height: 24px; max-height: 100px; }
+    
+    .input-footer { display: flex; justify-content: space-between; align-items: center; }
+    .footer-left { display: flex; gap: 8px; }
+    .chip-btn { background: transparent; border: 1px solid var(--card-border); color: var(--text-muted); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+    .chip-btn.active { background: rgba(127, 90, 240, 0.1); border-color: var(--primary); color: var(--primary); }
+    .footer-right { display: flex; gap: 10px; align-items: center; }
+    .icon-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; transition: background 0.2s; }
+    .icon-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .btn-send { background: var(--primary); border-radius: 50%; width: 32px; height: 32px; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; }
+
+    .modal-info { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: 0.3s; }
+    .modal-info.active { opacity: 1; visibility: visible; }
+    .modal-content { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 25px; width: 85%; max-width: 350px; text-align: center; }
+    .modal-content h3 { margin-bottom: 15px; color: var(--primary); }
+    .modal-content p { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px; text-align: left; }
+    .modal-content button { background: var(--primary); border: none; color: #fff; padding: 10px 20px; border-radius: 10px; font-weight: bold; cursor: pointer; width: 100%; }
+
+    .voice-mode-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 5000; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: 0.3s; }
+    .voice-mode-overlay.active { opacity: 1; visibility: visible; }
+    .voice-text { color: #fff; font-size: 22px; text-align: center; max-width: 80%; margin-bottom: 50px; font-weight: 600; line-height: 1.4; }
+    .voice-animation { width: 120px; height: 120px; background: linear-gradient(135deg, #2a1b6b 0%, #4b2c9e 100%); border-radius: 50%; display: flex; justify-content: center; align-items: center; animation: pulse 1.5s infinite; margin-bottom: 50px; }
+    .voice-animation svg { width: 50px; height: 50px; stroke: #fff; fill: none; stroke-width: 2; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(127, 90, 240, 0.7); } 70% { box-shadow: 0 0 0 40px rgba(127, 90, 240, 0); } 100% { box-shadow: 0 0 0 0 rgba(127, 90, 240, 0); } }
+    .voice-controls { display: flex; gap: 20px; }
+    .voice-btn { width: 60px; height: 60px; border-radius: 50%; background: #333; display: flex; justify-content: center; align-items: center; border: none; cursor: pointer; }
+    .voice-btn.close { background: #ff3b30; }
+    .voice-btn svg { width: 24px; height: 24px; stroke: #fff; fill: none; stroke-width: 2; }
+</style>
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header"><h3 data-lang="riwayatChat">Riwayat Chat</h3><button id="closeSidebarBtn" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">✕</button></div>
+    <div class="sidebar-menu" id="sidebarHistory"><p style="color: var(--text-muted); font-size: 13px; padding: 10px; text-align: center;" data-lang="memuat">Memuat riwayat...</p></div>
+</div>
+
+<div class="header">
+    <div class="header-left">
+        <a href="creator.html" class="header-icon" title="Kembali">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </a>
+        
+        <div class="header-icon menu-btn" id="menuBtn">☰</div>
+        
+        <div class="model-selector" id="modelSelector">
+            <span id="currentModel" data-lang="modeFree">Lyz AI - Free</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            <div class="model-dropdown" id="modelDropdown">
+                <div style="font-size: 10px; color: var(--text-muted); padding: 5px 10px;">FREE TIER</div>
+                <div class="model-item" onclick="selectModel('Lyz AI - Free')" data-lang="modeFree">Free Mode <span>✓</span></div>
+                <div style="font-size: 10px; color: var(--text-muted); padding: 5px 10px; border-top: 1px solid var(--card-border);">PREMIUM</div>
+                <div class="model-item locked" id="modePro" onclick="showAlert('Akses Ditolak', 'Beli Premium dulu!')" data-lang="modePro">Pro Mode 🔒</div>
+                <div style="font-size: 10px; color: var(--text-muted); padding: 5px 10px; border-top: 1px solid var(--card-border);">VIP & UP</div>
+                <div class="model-item locked" id="modeVip" onclick="showAlert('Akses Ditolak', 'Beli VIP dulu!')" data-lang="modeVip">VIP Mode 🔒</div>
+                <div class="model-item locked" id="modeVvip" onclick="showAlert('Akses Ditolak', 'Beli VVIP dulu!')" data-lang="modeVvip">VVIP Mode 🔒</div>
+                <div class="model-item locked" id="modeKing" onclick="showAlert('Akses Ditolak', 'Beli KING dulu!')" data-lang="modeKing">KING 👑🔒</div>
+            </div>
+        </div>
+        <button class="btn-info" id="infoBtn">!</button>
+    </div>
+    
+    <div class="header-right">
+        <div class="header-icon" id="ttsBtn" title="Text to Speech">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+        </div>
+        <div class="header-icon" id="newChatBtn" title="Chat Baru">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><line x1="9" y1="10" x2="15" y2="10"></line><line x1="12" y1="7" x2="12" y2="13"></line></svg>
+        </div>
+    </div>
+</div>
+
+<div class="chat-container center" id="chatContainer">
+    <div class="logo-center">L</div>
+    <h2 class="greeting" id="greetingText" data-lang="selamatDatang">Ada yang bisa saya bantu?</h2>
+</div>
+
+<div class="bottom-area">
+    <div class="input-wrapper">
+        <div class="file-preview-container" id="filePreviewContainer"></div>
+        <div class="input-row">
+            <textarea id="chatInput" placeholder="Message Lyz AI..." rows="1" data-lang="ketikPesan"></textarea>
+        </div>
+        <div class="input-footer">
+            <div class="footer-left">
+                <button class="chip-btn" id="btnThink">⚛️ DeepThink</button>
+                <button class="chip-btn" id="btnSearch">🌐 Search</button>
+            </div>
+            <div class="footer-right">
+                <button class="icon-btn" id="uploadBtn">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                </button>
+                <input type="file" id="fileInput" style="display: none;">
+                <button class="icon-btn" id="voiceBtn">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                </button>
+                <button class="btn-send" id="sendBtn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-info" id="infoModal">
+    <div class="modal-content">
+        <h3 data-lang="info">Info</h3>
+        <p data-lang="infoText">1. Basa-basi: Memotong limit (maks 20x).<br>2. Minta Buatkan: Bebas (∞).<br>3. Upload: Maks 3x sehari.<br><i>Upgrade ke Premium untuk tanpa batas!</i></p>
+        <button id="closeInfoBtn" data-lang="mengerti">Mengerti</button>
+    </div>
+</div>
+
+<div class="voice-mode-overlay" id="voiceModeOverlay">
+    <div class="voice-animation"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg></div>
+    <div class="voice-text" id="voiceText">Mendengarkan...</div>
+    <div class="voice-controls"><button class="voice-btn close" id="closeVoiceBtn"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></div>
+</div>
+
+<script src="alert.js"></script>
+<script src="config-tier.js"></script>
+<script src="lang.js"></script>
+<script src="chat-logic.js"></script>
+</body>
+</html>

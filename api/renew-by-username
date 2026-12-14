@@ -1,0 +1,62 @@
+// api/renew-by-username.js — perpanjang panel pakai saldo web (cari panel dari username)
+import jwt from 'jsonwebtoken';
+import { PrismaClient } from '@prisma/client';
+
+const prisma = globalThis.__prisma ?? new PrismaClient();
+if (process.env.NODE_ENV !== 'production') globalThis.__prisma = prisma;
+
+// FILL: harga perpanjangan per hari untuk paket panel milik username ini (sama dengan kalkulasi di panel-1.html).
+async function renewPriceFor({ pteroUsername, days, serverId }) {
+  throw new Error('FILL: renewPriceFor belum diisi');
+}
+
+// FILL: tambah durasi di Pterodactyl (sama dengan kode renew yang sudah ada).
+async function renewPanel({ pteroUsername, days, serverId }) {
+  throw new Error('FILL: renewPanel belum diisi');
+}
+
+export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ success: false, message: 'Method not allowed' });
+
+  const token = (req.headers.authorization || '').replace('Bearer ', '');
+  if (!token) return res.status(401).json({ success: false, message: 'Login dulu.' });
+  let decoded;
+  try {
+    decoded = jwt.verify(token, process.env.JWT_SECRET);
+  } catch {
+    return res.status(401).json({ success: false, message: 'Login dulu.' });
+  }
+
+  const b = req.body || {};
+  if (b.paymentMethod !== 'saldo') {
+    return res.status(400).json({ success: false, message: 'Metode pembayaran tidak valid.' });
+  }
+
+  const userId = decoded.userId;
+  let price;
+  try {
+    price = await renewPriceFor(b);
+  } catch (e) {
+    return res.status(400).json({ success: false, message: e.message });
+  }
+
+  const charged = await prisma.user.updateMany({
+    where: { id: userId, balance: { gte: price } },
+    data: { balance: { decrement: price } },
+  });
+  if (charged.count === 0) {
+    return res.json({ success: false, needTopup: true, message: 'Saldo kamu belum cukup untuk perpanjangan.' });
+  }
+
+  try {
+    await renewPanel(b);
+    await prisma.transaction.create({
+      data: { userId, amount: price, status: 'success', provider: 'saldo', packageName: `Perpanjang ${b.pteroUsername} ${b.days} hari` },
+    });
+    return res.json({ success: true, message: 'Perpanjangan berhasil.' });
+  } catch (err) {
+    console.error('[renew-by-username]', err.message);
+    await prisma.user.update({ where: { id: userId }, data: { balance: { increment: price } } });
+    return res.status(500).json({ success: false, message: 'Perpanjangan gagal. Saldo kamu sudah dikembalikan.' });
+  }
+}

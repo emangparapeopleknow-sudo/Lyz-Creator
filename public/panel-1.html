@@ -1,0 +1,2751 @@
+<!-- Dilarang keras menghapus credits 
+Devoleper : Rahmad Tenpoles
+WhatsApp : wa.me/6285764735713
+Instagram : instagram.com/rahmad_tenpoles
+Telegram : t.me/rahmad_tenpoles
+Dilarang keras menghapus credits -->
+<!-- Dilarang keras menghapus credits 
+Devoleper : Rahmad Tenpoles
+WhatsApp : wa.me/6285764735713
+Instagram : instagram.com/rahmad_tenpoles
+Telegram : t.me/rahmad_tenpoles
+Dilarang keras menghapus credits -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  
+  <meta name="viewport" id="meta-viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <script>
+    (function () {
+      var isMobile = (
+        'ontouchstart' in window ||
+        navigator.maxTouchPoints > 0 ||
+        window.matchMedia('(pointer: coarse)').matches
+      );
+
+      if (isMobile) {
+        
+        var mv = document.getElementById('meta-viewport');
+        if (mv) mv.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+
+        
+        var s = document.createElement('style');
+        s.textContent = 'html,body{touch-action:manipulation;}';
+        document.head.appendChild(s);
+
+        
+        document.addEventListener('touchmove', function (e) {
+          if (e.touches && e.touches.length > 1) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+      } else {
+        
+        var mv = document.getElementById('meta-viewport');
+        if (mv) mv.content = 'width=device-width, initial-scale=1.0';
+      }
+
+      window.addEventListener('resize', function () {
+        var nowMobile = window.matchMedia('(pointer: coarse)').matches;
+        var mv2 = document.getElementById('meta-viewport');
+        if (!mv2) return;
+        mv2.content = nowMobile
+          ? 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no'
+          : 'width=device-width, initial-scale=1.0';
+      });
+    })();
+  </script>
+  <title>Pterodactyl Server 1</title>
+  <meta name="description" content="Bot WhatsApp, dan Nomor Virtual (OTP). Proses otomatis, harga terjangkau, dan dukungan cepat.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  
+  <script>window.__GLOBAL_THEME__ = 'oranye-energik';</script>
+  <script src="js/global-theme.js"></script>
+</head>
+
+<body class="dark-theme">
+
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #0c0e16;
+    --surface: #13151f;
+    --surface2: #1a1d2b;
+    --border: #1e2235;
+    --text: #e8eaf2;
+    --dim: #64748b;
+    --green: #22c55e;
+    --blue: #3b82f6;
+    --cyan: #06b6d4;
+    --purple: #8b5cf6;
+    --red: #ef4444;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  
+  .pnl-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 0 5.5rem 0;
+  }
+
+  
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 500;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--dim);
+    font-size: .62rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: color .2s;
+  }
+  .nav-item i { font-size: 1.2rem; }
+  .nav-item.active,
+  .nav-item:hover { color: #3b82f6; }
+
+  
+  .top-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .top-bar-back {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--text); text-decoration: none;
+    flex-shrink: 0; transition: all .2s;
+  }
+  .top-bar-back:hover { background: rgba(255,255,255,.07); color: var(--text); }
+  .top-bar-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    flex: 1;
+    letter-spacing: -.02em;
+  }
+  .top-bar-server-badge {
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(59,130,246,.12);
+    color: var(--blue);
+    border: 1px solid rgba(59,130,246,.2);
+  }
+
+  
+  .quick-actions {
+    margin: 1rem 1.25rem .5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.1rem 1.1rem .8rem;
+  }
+  .qa-label {
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-align: center;
+    margin-bottom: .85rem;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .qa-label i { font-size: .7rem; color: var(--blue); }
+  .qa-btns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .6rem;
+  }
+  .qa-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 5px;
+    padding: .65rem .5rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--dim);
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .3px;
+    transition: all .2s;
+  }
+  .qa-btn i { font-size: 1.1rem; }
+  .qa-btn:hover { background: rgba(255,255,255,.06); color: var(--text); border-color: rgba(255,255,255,.1); }
+  .qa-btn.renew {
+    background: rgba(34,197,94,.1);
+    border-color: rgba(34,197,94,.25);
+    color: var(--green);
+  }
+  .qa-btn.renew:hover { background: rgba(34,197,94,.18); }
+  .qa-hint {
+    text-align: center;
+    font-size: .63rem;
+    color: var(--dim);
+    margin-top: .65rem;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+  }
+
+  
+  .srv-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .6rem;
+    padding: .85rem 1.25rem .5rem;
+  }
+  .srv-tab {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    padding: .65rem 1rem;
+    border-radius: 12px;
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--dim);
+    transition: all .25s;
+  }
+  .srv-tab.active {
+    background: linear-gradient(135deg, rgba(59,130,246,.18), rgba(6,182,212,.1));
+    border-color: rgba(59,130,246,.4);
+    color: var(--blue);
+  }
+  .srv-tab:hover:not(.active) { background: rgba(255,255,255,.05); color: var(--text); }
+
+  
+  .srv-card {
+    margin: .5rem 1.25rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+  }
+  .srv-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(180deg, var(--blue), var(--cyan));
+    border-radius: 18px 0 0 18px;
+  }
+  .srv-card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px 12px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .srv-name-wrap { display: flex; align-items: center; gap: 10px; }
+  .srv-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #1d4ed8, #0891b2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .95rem; color: #fff; flex-shrink: 0;
+  }
+  .srv-name { font-size: .9rem; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; }
+  .srv-sub  { font-size: .6rem; color: var(--dim); margin-top: 1px; }
+  .srv-status-badge {
+    display: flex; align-items: center; gap: 5px;
+    font-size: .62rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 20px;
+    background: rgba(34,197,94,.12); color: var(--green); border: 1px solid rgba(34,197,94,.2);
+  }
+  .srv-status-badge.offline { background: rgba(239,68,68,.1); color: var(--red); border-color: rgba(239,68,68,.2); }
+  .srv-status-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green); box-shadow: 0 0 6px var(--green);
+    animation: pulse-dot 2s infinite;
+  }
+  .srv-status-badge.offline .srv-status-dot { background: var(--red); box-shadow: 0 0 6px var(--red); animation: none; }
+  @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.35} }
+
+  .srv-body { padding: 14px 16px 14px 20px; }
+  .srv-stats-rows { display: flex; flex-direction: column; gap: 11px; margin-bottom: 14px; }
+  .srv-stat-row { display: flex; flex-direction: column; gap: 4px; }
+  .srv-stat-meta { display: flex; align-items: center; justify-content: space-between; }
+  .srv-stat-label {
+    display: flex; align-items: center; gap: 5px;
+    font-size: .68rem; font-weight: 600; color: var(--dim);
+    text-transform: uppercase; letter-spacing: .8px;
+  }
+  .srv-stat-val { font-size: .75rem; font-weight: 700; }
+  .srv-bar-track { height: 6px; background: var(--bg); border-radius: 10px; overflow: hidden; }
+  .srv-bar-fill { height: 100%; border-radius: 10px; transition: width .8s cubic-bezier(.4,0,.2,1); }
+  .bar-ping { background: linear-gradient(90deg,#22c55e,#4ade80); }
+  .bar-ram  { background: linear-gradient(90deg,#3b82f6,#60a5fa); }
+  .bar-disk { background: linear-gradient(90deg,#06b6d4,#22d3ee); }
+  .ping-chip {
+    font-size: .68rem; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+    background: rgba(34,197,94,.1); color: var(--green);
+  }
+  .srv-divider { border: none; border-top: 1px solid var(--border); margin: 0 0 12px 0; }
+  .srv-counters { display: flex; gap: 8px; }
+  .srv-counter-item {
+    flex: 1;
+    background: rgba(59,130,246,.05); border: 1px solid rgba(59,130,246,.12);
+    border-radius: 11px; padding: 10px 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .srv-counter-icon {
+    width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: .82rem;
+  }
+  .ic-users  { background: rgba(59,130,246,.15); color: #60a5fa; }
+  .ic-server { background: rgba(6,182,212,.15);  color: #22d3ee; }
+  .srv-counter-val { font-size: .92rem; font-weight: 800; color: #fff; line-height: 1.2; }
+  .srv-counter-lbl { font-size: .6rem; color: var(--dim); text-transform: uppercase; letter-spacing: .6px; font-weight: 600; }
+
+  .loading-pulse { animation: ldpulse 1.5s infinite; color: var(--dim); }
+  @keyframes ldpulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+  
+  .sec-header {
+    padding: .25rem 1.25rem .6rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: .85rem;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: #fff;
+  }
+
+  
+  .pkg-list { display: flex; flex-direction: column; gap: .75rem; padding: 0 1.25rem 1rem; }
+  .pkg-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.35rem 1.35rem 1.1rem;
+    position: relative;
+    transition: all .25s;
+    overflow: hidden;
+  }
+  .pkg-card::after {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 90px; height: 90px;
+    background: var(--blue); opacity: .06;
+    filter: blur(25px); border-radius: 50%;
+  }
+  .pkg-card:hover { border-color: rgba(59,130,246,.35); transform: translateY(-2px); }
+
+  .pkg-top { margin-bottom: .5rem; }
+  .pkg-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.15rem; font-weight: 800; color: #fff; letter-spacing: -.02em; }
+  .pkg-sub  { font-size: .72rem; color: var(--dim); margin-top: 2px; }
+  .pkg-price-wrap { display: flex; align-items: baseline; gap: .2rem; margin: .75rem 0 1rem; }
+  .pkg-price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.9rem; font-weight: 800; color: #fff; letter-spacing: -.03em; }
+  .pkg-period { font-size: .8rem; color: var(--dim); }
+
+  .pkg-specs-box {
+    background: rgba(0,0,0,.25);
+    border-radius: 12px;
+    padding: .75rem 1rem;
+    margin-bottom: 1rem;
+  }
+  .pkg-spec-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .3rem 0;
+  }
+  .pkg-spec-row:not(:last-child) { border-bottom: 1px solid rgba(255,255,255,.04); }
+  .pkg-spec-key { font-size: .75rem; font-weight: 500; color: var(--dim); letter-spacing: .3px; }
+  .pkg-spec-val { font-size: .8rem; font-weight: 700; color: var(--text); }
+
+  .btn-buy {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%;
+    padding: .85rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-align: center;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: .85rem;
+    cursor: pointer;
+    transition: all .25s;
+    letter-spacing: .3px;
+  }
+  .btn-buy:hover { background: rgba(59,130,246,.12); border-color: rgba(59,130,246,.35); color: #fff; }
+  .btn-buy i { font-size: .8rem; }
+
+  .btn-upgrade {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%;
+    padding: .85rem;
+    background: linear-gradient(135deg, #d946ef, #a855f7);
+    border: none;
+    color: #fff;
+    text-align: center;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: .85rem;
+    cursor: pointer;
+    transition: all .25s;
+    letter-spacing: .3px;
+  }
+  .btn-upgrade:hover { box-shadow: 0 6px 20px rgba(217,70,239,.4); }
+  .btn-upgrade i { font-size: .8rem; }
+
+  
+  .sec-header-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .25rem 1.25rem .6rem;
+  }
+  .sec-header-row .sec-header { padding: 0; }
+  .stock-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: .7rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 20px;
+    letter-spacing: .2px;
+  }
+  .stock-badge.ok {
+    color: var(--green);
+    background: rgba(34,197,94,.1);
+    border: 1px solid rgba(34,197,94,.25);
+  }
+  .stock-badge.low {
+    color: #f59e0b;
+    background: rgba(245,158,11,.1);
+    border: 1px solid rgba(245,158,11,.25);
+  }
+  .stock-badge.empty {
+    color: var(--red);
+    background: rgba(239,68,68,.1);
+    border: 1px solid rgba(239,68,68,.25);
+  }
+
+  
+  .pkg-card.is-soldout { opacity: .55; }
+  .pkg-card.is-soldout:hover { transform: none; border-color: var(--border); }
+  .btn-buy.is-soldout {
+    background: rgba(255,255,255,.04);
+    border-color: var(--border);
+    color: var(--dim);
+    cursor: not-allowed;
+    opacity: .65;
+  }
+  .btn-buy.is-soldout:hover { background: rgba(255,255,255,.04); border-color: var(--border); color: var(--dim); }
+
+  
+  .renew-modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0,0,0,.7);
+    backdrop-filter: blur(4px);
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .renew-modal-overlay.open { display: flex; }
+  .renew-modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px 24px 0 0;
+    width: 100%;
+    max-width: 520px;
+    padding: 0 0 2rem;
+    max-height: 92vh;
+    overflow-y: auto;
+    animation: slideUp .3s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+  .renew-modal-handle {
+    width: 38px; height: 4px; border-radius: 2px;
+    background: rgba(255,255,255,.12);
+    margin: .85rem auto .5rem;
+  }
+  .renew-modal-header {
+    padding: .75rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .renew-modal-title {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: .95rem; font-weight: 800;
+  }
+  .renew-modal-icon {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: rgba(139,92,246,.15); color: #a78bfa;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .renew-close {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--dim); font-size: 1rem;
+    transition: all .2s;
+  }
+  .renew-close:hover { background: rgba(255,255,255,.12); color: var(--text); }
+  .renew-modal-body { padding: 1.1rem 1.25rem 0; }
+
+  .field-label {
+    font-size: .67rem; font-weight: 700; letter-spacing: .9px;
+    text-transform: uppercase; color: var(--dim);
+    display: block; margin-bottom: .4rem;
+  }
+  .field-input {
+    width: 100%;
+    background: rgba(0,0,0,.3);
+    border: 1px solid #263044;
+    border-radius: 11px;
+    color: var(--text);
+    padding: .75rem 1rem;
+    font-size: .88rem;
+    outline: none;
+    transition: border-color .2s;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    box-sizing: border-box;
+  }
+  .field-input:focus { border-color: rgba(59,130,246,.5); }
+
+  .days-btns { display: flex; gap: .45rem; flex-wrap: wrap; margin-bottom: .5rem; }
+  .days-quick-btn {
+    padding: .38rem .75rem;
+    border-radius: 8px;
+    font-size: .72rem; font-weight: 700;
+    cursor: pointer;
+    border: 1px solid #263044;
+    background: rgba(255,255,255,.04);
+    color: var(--dim);
+    transition: all .2s;
+  }
+  .days-quick-btn:hover, .days-quick-btn.active {
+    background: rgba(139,92,246,.15) !important;
+    border-color: rgba(139,92,246,.4) !important;
+    color: #a78bfa !important;
+  }
+
+  .renew-price-box {
+    background: rgba(139,92,246,.07);
+    border: 1px solid rgba(139,92,246,.2);
+    border-radius: 13px;
+    padding: .9rem 1.1rem;
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 1rem 0;
+  }
+  .renew-total-label { font-size: .68rem; color: var(--dim); font-weight: 600; text-transform: uppercase; letter-spacing: .8px; }
+  .renew-total-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.4rem; font-weight: 800; color: #a78bfa; }
+
+  .btn-renew-submit {
+    width: 100%;
+    padding: .88rem;
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    color: #fff; border: none; border-radius: 13px;
+    font-weight: 700; font-size: .9rem; font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer; transition: all .25s; letter-spacing: .3px;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    margin-top: .5rem;
+  }
+  .btn-renew-submit:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-renew-submit:not(:disabled):hover { box-shadow: 0 6px 20px rgba(124,58,237,.4); }
+
+  .btn-upgrade-submit {
+    width: 100%;
+    padding: .88rem;
+    background: linear-gradient(135deg, #d946ef, #a855f7);
+    color: #fff; border: none; border-radius: 13px;
+    font-weight: 700; font-size: .9rem; font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer; transition: all .25s; letter-spacing: .3px;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    margin-top: .5rem;
+  }
+  .btn-upgrade-submit:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-upgrade-submit:not(:disabled):hover { box-shadow: 0 6px 20px rgba(217,70,239,.4); }
+
+  
+  .modal-content-custom { background: var(--surface); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; color: #fff; }
+  .form-control-custom { background: rgba(0,0,0,.25); border: 1px solid #1e293b; color: #fff; border-radius: 10px; padding: .85rem 1rem; transition: all .2s; }
+  .form-control-custom:focus { background: rgba(0,0,0,.4); border-color: var(--blue); color: #fff; box-shadow: 0 0 0 4px rgba(59,130,246,.1); }
+  .input-group-text-custom { background: rgba(59,130,246,.1); border: 1px solid #1e293b; border-left: none; color: var(--blue); cursor: pointer; font-weight: 600; border-radius: 0 10px 10px 0; }
+
+  
+  #successPopup {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,.75);
+    backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.5rem;
+    opacity: 0; transition: opacity .35s ease;
+  }
+  #successPopup.sp-show { opacity: 1; }
+  #successPopupInner {
+    background: #13151f;
+    border: 1px solid #1e2235;
+    border-radius: 24px;
+    padding: 2rem 1.75rem 1.75rem;
+    width: 100%; max-width: 360px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,.5);
+    transform: translateY(30px) scale(.96);
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+  }
+  #successPopup.sp-show #successPopupInner { transform: translateY(0) scale(1); }
+
+  .sp-icon-wrap {
+    position: relative;
+    width: 80px; height: 80px;
+    margin: 0 auto 1.25rem;
+  }
+  .sp-icon-ring {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(34,197,94,.3);
+    animation: sp-ring-pulse 2s ease infinite;
+  }
+  @keyframes sp-ring-pulse {
+    0%   { transform: scale(1);   opacity: 1; }
+    70%  { transform: scale(1.35); opacity: 0; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
+  .sp-icon {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(34,197,94,.2), rgba(34,197,94,.08));
+    border: 2px solid rgba(34,197,94,.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; color: #22c55e;
+  }
+  .sp-title {
+    font-size: 1.2rem; font-weight: 800; color: #fff;
+    margin-bottom: .35rem; letter-spacing: -.01em;
+  }
+  .sp-sub {
+    font-size: .8rem; color: #64748b;
+    margin-bottom: 1.25rem;
+  }
+  .sp-details {
+    background: rgba(0,0,0,.25);
+    border: 1px solid #1e2235;
+    border-radius: 14px;
+    padding: .75rem 1rem;
+    margin-bottom: 1rem;
+    text-align: left;
+  }
+  .sp-detail-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .4rem 0;
+    font-size: .8rem;
+  }
+  .sp-detail-row:not(:last-child) { border-bottom: 1px solid rgba(255,255,255,.05); }
+  .sp-detail-key { color: #64748b; display: flex; align-items: center; gap: 6px; }
+  .sp-detail-key i { font-size: .75rem; }
+  .sp-detail-val { font-weight: 700; color: #e8eaf2; }
+  .sp-msg {
+    font-size: .75rem; color: #22c55e;
+    background: rgba(34,197,94,.07);
+    border: 1px solid rgba(34,197,94,.18);
+    border-radius: 10px;
+    padding: .55rem .85rem;
+    margin-bottom: 1rem;
+  }
+  .sp-btn {
+    width: 100%;
+    padding: .85rem;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff; border: none; border-radius: 13px;
+    font-weight: 700; font-size: .9rem;
+    cursor: pointer; transition: all .2s;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .sp-btn:hover { box-shadow: 0 6px 20px rgba(34,197,94,.35); transform: translateY(-1px); }
+
+  
+  #orderSuccessPopup {
+    position: fixed; inset: 0; z-index: 10000;
+    background: rgba(0,0,0,.85);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.5rem;
+    opacity: 0; transition: opacity .35s ease;
+  }
+  #orderSuccessPopup.sp-show { opacity: 1; }
+  .order-success-inner {
+    background: #13151f;
+    border: 1px solid #1e2235;
+    border-radius: 24px;
+    padding: 2rem 1.75rem 1.75rem;
+    width: 100%; max-width: 400px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,.6);
+    transform: translateY(30px) scale(.96);
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  #orderSuccessPopup.sp-show .order-success-inner { transform: translateY(0) scale(1); }
+  .panel-detail-card {
+    background: rgba(0,0,0,.3);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 14px;
+    padding: .3rem;
+    margin: 1rem 0;
+    width: 100%;
+    text-align: left;
+  }
+  .panel-detail-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .6rem .85rem;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+    gap: 8px;
+  }
+  .panel-detail-row:last-child { border-bottom: none; }
+  .panel-detail-label {
+    font-size: .7rem; color: #64748b; font-weight: 600;
+    min-width: 75px; flex-shrink: 0;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .panel-detail-value-wrap {
+    display: flex; align-items: center; gap: 6px;
+    flex: 1; justify-content: flex-end; min-width: 0;
+  }
+  .panel-detail-value {
+    font-size: .8rem; color: #e2e8f0; font-weight: 700;
+    word-break: break-all; text-align: right;
+  }
+  .copy-btn {
+    background: rgba(99,102,241,.18);
+    border: 1px solid rgba(99,102,241,.3);
+    color: #a5b4fc; border-radius: 6px;
+    padding: 2px 8px; font-size: .72rem;
+    cursor: pointer; transition: all .2s; flex-shrink: 0;
+  }
+  .copy-btn:hover { background: rgba(99,102,241,.35); }
+  .copy-btn.copied { background: rgba(34,197,94,.2); border-color: rgba(34,197,94,.35); color: #22c55e; }
+  .sp-btn-row { display: flex; gap: .6rem; margin-top: .25rem; }
+  .sp-btn-open {
+    flex: 1; padding: .75rem;
+    background: linear-gradient(135deg,#3b82f6,#2563eb);
+    color: #fff; border: none; border-radius: 13px;
+    font-weight: 700; font-size: .85rem; cursor: pointer;
+    transition: all .2s; text-decoration: none;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .sp-btn-open:hover { box-shadow: 0 6px 20px rgba(59,130,246,.35); transform: translateY(-1px); color: #fff; }
+
+  
+  .pay-options { display: flex; flex-direction: column; gap: .5rem; }
+  .pay-option {
+    display: flex; align-items: center; gap: 12px;
+    padding: .85rem 1rem;
+    background: rgba(0,0,0,.25);
+    border: 1.5px solid #263044;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: all .2s;
+    user-select: none;
+  }
+  .pay-option:hover { border-color: rgba(59,130,246,.35); background: rgba(59,130,246,.05); }
+  .pay-option.active {
+    border-color: rgba(34,197,94,.45);
+    background: rgba(34,197,94,.06);
+  }
+  .pay-option-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.05rem; flex-shrink: 0;
+  }
+  .pay-option-info { flex: 1; min-width: 0; }
+  .pay-option-name { font-size: .85rem; font-weight: 700; color: var(--text); }
+  .pay-option-desc { font-size: .7rem; color: var(--dim); margin-top: 2px; }
+  .pay-option-check {
+    font-size: 1.1rem; color: #22c55e;
+    opacity: 0; transition: opacity .2s;
+    flex-shrink: 0;
+  }
+  .pay-option.active .pay-option-check { opacity: 1; }
+
+
+  
+  .install-type-options { display: flex; flex-direction: column; gap: .5rem; }
+  .install-type-opt {
+    display: flex; align-items: center; gap: 12px;
+    padding: .85rem 1rem;
+    background: rgba(0,0,0,.25);
+    border: 1.5px solid #263044;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: all .2s;
+    user-select: none;
+  }
+  .install-type-opt:hover { border-color: rgba(139,92,246,.35); background: rgba(139,92,246,.05); }
+  .install-type-opt.active {
+    border-color: rgba(139,92,246,.5);
+    background: rgba(139,92,246,.08);
+  }
+  .install-type-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.05rem; flex-shrink: 0;
+  }
+  .install-type-info { flex: 1; min-width: 0; }
+  .install-type-name { font-size: .85rem; font-weight: 700; color: var(--text); }
+  .install-type-desc { font-size: .7rem; color: var(--dim); margin-top: 2px; }
+  .install-type-check {
+    font-size: 1.1rem; color: #a78bfa;
+    opacity: 0; transition: opacity .2s;
+    flex-shrink: 0;
+  }
+  .install-type-opt.active .install-type-check { opacity: 1; }
+
+    @media (min-width: 600px) {
+    .pnl-wrap { padding-top: 1rem; }
+    .pkg-list { gap: 1rem; }
+  }
+</style>
+
+<div class="pnl-wrap">
+
+  
+  <div class="top-bar">
+    <a href="javascript:history.back()" class="top-bar-back">
+      <i class="bi bi-chevron-left" style="font-size:.9rem;"></i>
+    </a>
+    <div class="top-bar-title">Pterodactyl Server 1</div>
+    <span class="top-bar-server-badge">
+      SRV-1
+    </span>
+  </div>
+
+  
+  <div class="quick-actions">
+    <div class="qa-label"><i class="bi bi-grid-3x3-gap-fill"></i> Quick Actions</div>
+    <div class="qa-btns">
+      <a href="premium.html" class="qa-btn">
+        <i class="bi bi-house-fill"></i>
+        Home
+      </a>
+      <a href="history" class="qa-btn">
+        <i class="bi bi-clock-history"></i>
+        History
+      </a>
+      <button class="qa-btn renew" onclick="openRenewModal()">
+        <i class="bi bi-arrow-clockwise"></i>
+        Perpanjang
+      </button>
+    </div>
+    <div class="qa-hint"><i class="bi bi-info-circle"></i> Click untuk navigasi cepat</div>
+  </div>
+
+  
+  <div class="srv-tabs">
+    
+    <a href="panel-1" class="srv-tab active">
+      <i class="bi bi-box-seam"></i>
+      Server 1
+    </a>
+    
+    
+    
+    
+  </div>
+
+  
+  <div class="srv-card">
+    <div class="srv-card-header">
+      <div class="srv-name-wrap">
+        <div class="srv-icon"><i class="bi bi-server"></i></div>
+        <div>
+          <div class="srv-name">Server Pterodactyl 1</div>
+          <div class="srv-sub">SERVER1 &nbsp;•&nbsp; AMD-EPYC </div>
+        </div>
+      </div>
+      <div class="srv-status-badge" id="srvStatusBadge">
+        <span class="srv-status-dot"></span> ONLINE
+      </div>
+    </div>
+    <div class="srv-body">
+      <div class="srv-stats-rows">
+        <div class="srv-stat-row">
+          <div class="srv-stat-meta">
+            <span class="srv-stat-label"><i class="bi bi-lightning-charge-fill" style="color:#22c55e"></i> Speed</span>
+            <span class="srv-stat-val"><span class="ping-chip" id="srvPing"><span class="loading-pulse">—</span></span></span>
+          </div>
+          <div class="srv-bar-track"><div class="srv-bar-fill bar-ping" id="srvPingBar" style="width:0%"></div></div>
+        </div>
+        <div class="srv-stat-row">
+          <div class="srv-stat-meta">
+            <span class="srv-stat-label"><i class="bi bi-memory" style="color:#60a5fa"></i> Memory</span>
+            <span class="srv-stat-val" id="srvRamText"><span class="loading-pulse">Memuat...</span></span>
+          </div>
+          <div class="srv-bar-track"><div class="srv-bar-fill bar-ram" id="srvRamBar" style="width:0%"></div></div>
+        </div>
+        <div class="srv-stat-row">
+          <div class="srv-stat-meta">
+            <span class="srv-stat-label"><i class="bi bi-hdd-fill" style="color:#22d3ee"></i> Storage</span>
+            <span class="srv-stat-val" id="srvDiskText"><span class="loading-pulse">Memuat...</span></span>
+          </div>
+          <div class="srv-bar-track"><div class="srv-bar-fill bar-disk" id="srvDiskBar" style="width:0%"></div></div>
+        </div>
+      </div>
+      <hr class="srv-divider">
+      <div class="srv-counters">
+        <div class="srv-counter-item">
+          <div class="srv-counter-icon ic-users"><i class="bi bi-people-fill"></i></div>
+          <div>
+            <div class="srv-counter-val" id="srvTotalUser"><span class="loading-pulse">—</span></div>
+            <div class="srv-counter-lbl">Total Pengguna</div>
+          </div>
+        </div>
+        <div class="srv-counter-item">
+          <div class="srv-counter-icon ic-server"><i class="bi bi-hdd-network-fill"></i></div>
+          <div>
+            <div class="srv-counter-val" id="srvTotalServer"><span class="loading-pulse">—</span></div>
+            <div class="srv-counter-lbl">Server Aktif</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+  
+  <div class="sec-header-row">
+    <div class="sec-header">Paket Tersedia</div>
+    
+      
+        <span class="stock-badge empty"><i class="bi bi-x-circle-fill"></i> Stok Habis</span>
+      
+    
+  </div>
+  <div class="pkg-list">
+    
+    <div class="pkg-card is-soldout">
+      <div class="pkg-top">
+        <div class="pkg-name">1GB RAM</div>
+        <div class="pkg-sub">Server Pterodactyl</div>
+      </div>
+      <div class="pkg-price-wrap">
+        <div class="pkg-price">Rp4.000</div>
+        <div class="pkg-period">/bulan</div>
+      </div>
+      <div class="pkg-specs-box">
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">CPU</span>
+          <span class="pkg-spec-val">100%</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">RAM</span>
+          <span class="pkg-spec-val">1GB</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">DISK</span>
+          <span class="pkg-spec-val">1GB</span>
+        </div>
+      </div>
+      
+      <button class="btn-buy is-soldout" disabled>
+        <i class="bi bi-x-circle"></i> Stok Habis
+      </button>
+      
+    </div>
+    
+    <div class="pkg-card is-soldout">
+      <div class="pkg-top">
+        <div class="pkg-name">2GB RAM</div>
+        <div class="pkg-sub">Server Pterodactyl</div>
+      </div>
+      <div class="pkg-price-wrap">
+        <div class="pkg-price">Rp5.000</div>
+        <div class="pkg-period">/bulan</div>
+      </div>
+      <div class="pkg-specs-box">
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">CPU</span>
+          <span class="pkg-spec-val">100%</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">RAM</span>
+          <span class="pkg-spec-val">2GB</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">DISK</span>
+          <span class="pkg-spec-val">4GB</span>
+        </div>
+      </div>
+      
+      <button class="btn-buy is-soldout" disabled>
+        <i class="bi bi-x-circle"></i> Stok Habis
+      </button>
+      
+    </div>
+    
+    <div class="pkg-card is-soldout">
+      <div class="pkg-top">
+        <div class="pkg-name">3GB RAM</div>
+        <div class="pkg-sub">Server Pterodactyl</div>
+      </div>
+      <div class="pkg-price-wrap">
+        <div class="pkg-price">Rp7.000</div>
+        <div class="pkg-period">/bulan</div>
+      </div>
+      <div class="pkg-specs-box">
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">CPU</span>
+          <span class="pkg-spec-val">130%</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">RAM</span>
+          <span class="pkg-spec-val">3GB</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">DISK</span>
+          <span class="pkg-spec-val">5GB</span>
+        </div>
+      </div>
+      
+      <button class="btn-buy is-soldout" disabled>
+        <i class="bi bi-x-circle"></i> Stok Habis
+      </button>
+      
+    </div>
+    
+    <div class="pkg-card is-soldout">
+      <div class="pkg-top">
+        <div class="pkg-name">4GB RAM</div>
+        <div class="pkg-sub">Server Pterodactyl</div>
+      </div>
+      <div class="pkg-price-wrap">
+        <div class="pkg-price">Rp8.000</div>
+        <div class="pkg-period">/bulan</div>
+      </div>
+      <div class="pkg-specs-box">
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">CPU</span>
+          <span class="pkg-spec-val">150%</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">RAM</span>
+          <span class="pkg-spec-val">4GB</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">DISK</span>
+          <span class="pkg-spec-val">6GB</span>
+        </div>
+      </div>
+      
+      <button class="btn-buy is-soldout" disabled>
+        <i class="bi bi-x-circle"></i> Stok Habis
+      </button>
+      
+    </div>
+    
+    <div class="pkg-card is-soldout">
+      <div class="pkg-top">
+        <div class="pkg-name">5GB RAM</div>
+        <div class="pkg-sub">Server Pterodactyl</div>
+      </div>
+      <div class="pkg-price-wrap">
+        <div class="pkg-price">Rp10.000</div>
+        <div class="pkg-period">/bulan</div>
+      </div>
+      <div class="pkg-specs-box">
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">CPU</span>
+          <span class="pkg-spec-val">180%</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">RAM</span>
+          <span class="pkg-spec-val">5GB</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">DISK</span>
+          <span class="pkg-spec-val">8GB</span>
+        </div>
+      </div>
+      
+      <button class="btn-buy is-soldout" disabled>
+        <i class="bi bi-x-circle"></i> Stok Habis
+      </button>
+      
+    </div>
+    
+    <div class="pkg-card is-soldout">
+      <div class="pkg-top">
+        <div class="pkg-name">7GB RAM</div>
+        <div class="pkg-sub">Server Pterodactyl</div>
+      </div>
+      <div class="pkg-price-wrap">
+        <div class="pkg-price">Rp12.000</div>
+        <div class="pkg-period">/bulan</div>
+      </div>
+      <div class="pkg-specs-box">
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">CPU</span>
+          <span class="pkg-spec-val">200%</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">RAM</span>
+          <span class="pkg-spec-val">7GB</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">DISK</span>
+          <span class="pkg-spec-val">10GB</span>
+        </div>
+      </div>
+      
+      <button class="btn-buy is-soldout" disabled>
+        <i class="bi bi-x-circle"></i> Stok Habis
+      </button>
+      
+    </div>
+    
+    <div class="pkg-card is-soldout">
+      <div class="pkg-top">
+        <div class="pkg-name">8GB RAM</div>
+        <div class="pkg-sub">Server Pterodactyl</div>
+      </div>
+      <div class="pkg-price-wrap">
+        <div class="pkg-price">Rp15.000</div>
+        <div class="pkg-period">/bulan</div>
+      </div>
+      <div class="pkg-specs-box">
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">CPU</span>
+          <span class="pkg-spec-val">250%</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">RAM</span>
+          <span class="pkg-spec-val">8GB</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">DISK</span>
+          <span class="pkg-spec-val">12GB</span>
+        </div>
+      </div>
+      
+      <button class="btn-buy is-soldout" disabled>
+        <i class="bi bi-x-circle"></i> Stok Habis
+      </button>
+      
+    </div>
+    
+    <div class="pkg-card is-soldout">
+      <div class="pkg-top">
+        <div class="pkg-name">10GB RAM</div>
+        <div class="pkg-sub">Server Pterodactyl</div>
+      </div>
+      <div class="pkg-price-wrap">
+        <div class="pkg-price">Rp20.000</div>
+        <div class="pkg-period">/bulan</div>
+      </div>
+      <div class="pkg-specs-box">
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">CPU</span>
+          <span class="pkg-spec-val">300%</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">RAM</span>
+          <span class="pkg-spec-val">10GB</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">DISK</span>
+          <span class="pkg-spec-val">15GB</span>
+        </div>
+      </div>
+      
+      <button class="btn-buy is-soldout" disabled>
+        <i class="bi bi-x-circle"></i> Stok Habis
+      </button>
+      
+    </div>
+    
+    <div class="pkg-card is-soldout">
+      <div class="pkg-top">
+        <div class="pkg-name">15GB RAM</div>
+        <div class="pkg-sub">Server Pterodactyl</div>
+      </div>
+      <div class="pkg-price-wrap">
+        <div class="pkg-price">Rp25.000</div>
+        <div class="pkg-period">/bulan</div>
+      </div>
+      <div class="pkg-specs-box">
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">CPU</span>
+          <span class="pkg-spec-val">350%</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">RAM</span>
+          <span class="pkg-spec-val">15GB</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">DISK</span>
+          <span class="pkg-spec-val">20GB</span>
+        </div>
+      </div>
+      
+      <button class="btn-buy is-soldout" disabled>
+        <i class="bi bi-x-circle"></i> Stok Habis
+      </button>
+      
+    </div>
+    
+    <div class="pkg-card is-soldout">
+      <div class="pkg-top">
+        <div class="pkg-name">Unlimited</div>
+        <div class="pkg-sub">Server Pterodactyl</div>
+      </div>
+      <div class="pkg-price-wrap">
+        <div class="pkg-price">Rp30.000</div>
+        <div class="pkg-period">/bulan</div>
+      </div>
+      <div class="pkg-specs-box">
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">CPU</span>
+          <span class="pkg-spec-val">Unlimited</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">RAM</span>
+          <span class="pkg-spec-val">Unlimited</span>
+        </div>
+        <div class="pkg-spec-row">
+          <span class="pkg-spec-key">DISK</span>
+          <span class="pkg-spec-val">Unlimited</span>
+        </div>
+      </div>
+      
+      <button class="btn-buy is-soldout" disabled>
+        <i class="bi bi-x-circle"></i> Stok Habis
+      </button>
+      
+    </div>
+    
+  </div>
+
+</div>
+
+
+<nav class="bottom-nav">
+  <a href="premium.html" class="nav-item">
+    <i class="bi bi-house-door-fill"></i>
+    <span>Home</span>
+  </a>
+  <a href="history.html" class="nav-item">
+    <i class="bi bi-receipt"></i>
+    <span>Riwayat</span>
+  </a>
+  <a href="deposit.html" class="nav-item">
+    <i class="bi bi-wallet2"></i>
+    <span>Deposit</span>
+  </a>
+  <a href="profile" class="nav-item">
+    <i class="bi bi-person"></i>
+    <span>Profil</span>
+  </a>
+</nav>
+
+
+<div class="renew-modal-overlay" id="renewOverlay" onclick="closeRenewIfOutside(event)">
+  <div class="renew-modal" id="renewSheet">
+    <div class="renew-modal-handle"></div>
+    <div class="renew-modal-header">
+      <div class="renew-modal-title">
+        <div class="renew-modal-icon"><i class="bi bi-arrow-clockwise"></i></div>
+        Perpanjang Panel
+      </div>
+      <div class="renew-close" onclick="closeRenewModal()"><i class="bi bi-x-lg"></i></div>
+    </div>
+    <div class="renew-modal-body">
+      <div id="renewAlert" style="display:none;" class="mb-3"></div>
+      <div id="renewPanelInfo" style="display:none;" class="mb-3"></div>
+
+      
+      <div style="margin-bottom:1rem;">
+        <label class="field-label"><i class="bi bi-person-fill" style="margin-right:4px;"></i>Username Panel</label>
+        <input type="text" id="renewUsername" class="field-input"
+          placeholder="Contoh: keyrocan"
+          oninput="debounceFetchPanel()">
+        <div id="renewUsernameStatus" style="font-size:.7rem;font-weight:600;margin-top:.35rem;min-height:16px;"></div>
+      </div>
+
+      
+      <div style="margin-bottom:0;">
+        <label class="field-label"><i class="bi bi-calendar3" style="margin-right:4px;"></i>Jumlah Hari</label>
+        <div class="days-btns">
+          
+          <button type="button" onclick="selectDays(7)" class="days-quick-btn" data-days="7">7 Hari</button>
+          
+          <button type="button" onclick="selectDays(14)" class="days-quick-btn" data-days="14">14 Hari</button>
+          
+          <button type="button" onclick="selectDays(30)" class="days-quick-btn" data-days="30">30 Hari</button>
+          
+        </div>
+        <div style="display:flex;align-items:center;gap:.5rem;">
+          <input type="number" id="renewDays" value="30" min="7" max="30"
+            oninput="updateRenewPrice()"
+            class="field-input" style="flex:1;">
+          <span style="color:var(--dim);font-size:.85rem;white-space:nowrap;padding-right:.25rem;">Hari</span>
+        </div>
+        <div style="font-size:.7rem;color:var(--dim);margin-top:.35rem;">Minimal 7 hari, maksimal 30 hari.</div>
+      </div>
+
+      
+      <div class="renew-price-box">
+        <div>
+          <div class="renew-total-label">Total Pembayaran</div>
+          <div class="renew-total-val" id="renewTotalPrice">Rp 0</div>
+        </div>
+        <div id="renewExpInfo" style="font-size:.75rem;color:var(--dim);text-align:right;"></div>
+      </div>
+
+      
+      <div style="margin-bottom:.85rem;">
+        <label class="field-label"><i class="bi bi-credit-card" style="margin-right:4px;"></i>Metode Pembayaran</label>
+        <div class="pay-options" id="renewPayOptions">
+          <div class="pay-option active" data-value="qris" onclick="selectRenewPay(this)">
+            <div class="pay-option-icon" style="background:rgba(34,197,94,.12);color:#22c55e;">
+              <i class="bi bi-qr-code-scan"></i>
+            </div>
+            <div class="pay-option-info">
+              <div class="pay-option-name">QRIS Otomatis</div>
+              <div class="pay-option-desc">Scan QR · Tanpa biaya tambahan</div>
+            </div>
+            <div class="pay-option-check"><i class="bi bi-check-circle-fill"></i></div>
+          </div>
+          <div class="pay-option" data-value="saldo" onclick="selectRenewPay(this)">
+            <div class="pay-option-icon" style="background:rgba(59,130,246,.12);color:#60a5fa;">
+              <i class="bi bi-wallet2"></i>
+            </div>
+            <div class="pay-option-info">
+              <div class="pay-option-name">Potong Saldo</div>
+              <div class="pay-option-desc">Saldo tersedia: Rp 0</div>
+            </div>
+            <div class="pay-option-check"><i class="bi bi-check-circle-fill"></i></div>
+          </div>
+        </div>
+        <input type="hidden" id="renewPaymentMethod" value="qris">
+      </div>
+
+      <button class="btn-renew-submit" id="btnRenewSubmit" onclick="submitRenew()" disabled>
+        <i class="bi bi-arrow-clockwise"></i> Perpanjang
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<div class="renew-modal-overlay" id="panelUpgradeOverlay" onclick="closePanelUpgradeIfOutside(event)">
+  <div class="renew-modal" id="panelUpgradeSheet">
+    <div class="renew-modal-handle"></div>
+    <div class="renew-modal-header">
+      <div class="renew-modal-title">
+        <div class="renew-modal-icon" style="background:rgba(217,70,239,.15);color:#d946ef;"><i class="bi bi-arrow-up-circle"></i></div>
+        Upgrade Panel
+      </div>
+      <div class="renew-close" onclick="closePanelUpgradeModal()"><i class="bi bi-x-lg"></i></div>
+    </div>
+    <div class="renew-modal-body">
+      <div id="panelUpgradeAlert" style="display:none;" class="mb-3"></div>
+      <div style="background:rgba(217,70,239,.06);border:1px solid rgba(217,70,239,.2);border-radius:12px;padding:.85rem 1rem;margin-bottom:1rem;">
+        <div style="font-size:.8rem;font-weight:700;color:#e2e8f0;" id="panelUpgradeCurrentName">-</div>
+        <div style="font-size:.7rem;color:#64748b;margin-top:2px;" id="panelUpgradeCurrentPkg">-</div>
+      </div>
+
+      <div style="margin-bottom:1rem;">
+        <label class="field-label"><i class="bi bi-box-seam" style="margin-right:4px;"></i>Pilih Paket Baru</label>
+        <select id="panelUpgradePackageSelect" class="field-input" onchange="updatePanelUpgradePrice()"></select>
+        <div style="font-size:.7rem;color:var(--dim);margin-top:.35rem;" id="panelUpgradeHintNote"></div>
+      </div>
+
+      <div class="renew-price-box">
+        <div>
+          <div class="renew-total-label">Biaya Upgrade</div>
+          <div class="renew-total-val" id="panelUpgradeTotalPrice">Rp 0</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:.85rem;">
+        <label class="field-label"><i class="bi bi-credit-card" style="margin-right:4px;"></i>Metode Pembayaran</label>
+        <div class="pay-options" id="panelUpgradePayOptions">
+          <div class="pay-option active" data-value="qris" onclick="selectPanelUpgradePay(this)">
+            <div class="pay-option-icon" style="background:rgba(34,197,94,.12);color:#22c55e;">
+              <i class="bi bi-qr-code-scan"></i>
+            </div>
+            <div class="pay-option-info">
+              <div class="pay-option-name">QRIS Otomatis</div>
+              <div class="pay-option-desc">Scan QR &middot; Tanpa biaya tambahan</div>
+            </div>
+            <div class="pay-option-check"><i class="bi bi-check-circle-fill"></i></div>
+          </div>
+          <div class="pay-option" data-value="saldo" onclick="selectPanelUpgradePay(this)">
+            <div class="pay-option-icon" style="background:rgba(59,130,246,.12);color:#60a5fa;">
+              <i class="bi bi-wallet2"></i>
+            </div>
+            <div class="pay-option-info">
+              <div class="pay-option-name">Potong Saldo</div>
+              <div class="pay-option-desc">Saldo tersedia: Rp 0</div>
+            </div>
+            <div class="pay-option-check"><i class="bi bi-check-circle-fill"></i></div>
+          </div>
+        </div>
+        <input type="hidden" id="panelUpgradePaymentMethod" value="qris">
+      </div>
+
+      <button class="btn-upgrade-submit" id="btnPanelUpgradeSubmit" onclick="submitPanelUpgrade()">
+        <i class="bi bi-arrow-up-circle"></i> Upgrade Sekarang
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal fade" id="orderModal" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-content-custom">
+      <form id="orderForm" action="/api/buy-panel" method="POST">
+        <div class="modal-header border-0 pb-2 pt-4 px-4">
+          <h5 class="modal-title fw-bold">Konfigurasi Server</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body px-4">
+          <input type="hidden" name="serverId" value="server1">
+          <input type="hidden" name="packageId" id="modalPkgId">
+          <div class="p-3 mb-4 rounded" style="background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="text-secondary small">Paket Terpilih:</span>
+              <span class="fw-bold text-primary" id="modalPkgName"></span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="text-secondary small">Total Pembayaran:</span>
+              <span class="fw-bold fs-4 text-white" id="modalPkgPrice">Rp 0</span>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label text-secondary small mb-1">Durasi Sewa (Custom Hari)</label>
+            <div class="input-group">
+              <input type="number" name="days" id="inputDays" class="form-control form-control-custom" style="border-radius:10px 0 0 10px;" value="30" min="7" max="30" oninput="calculatePrice()">
+              <span class="input-group-text input-group-text-custom border-start-0" style="background:rgba(0,0,0,.25);">Hari</span>
+            </div>
+            <small class="text-muted" style="font-size:.7rem;">Minimal sewa 7 hari, maksimal 30 hari. Harga otomatis menyesuaikan durasi.</small>
+          </div>
+          <div class="mb-3">
+            <label class="form-label text-secondary small mb-1">Kode Voucher <span class="text-muted">(Opsional)</span></label>
+            <div class="input-group">
+              <input type="text" name="voucherCode" id="inputVoucherCode" class="form-control form-control-custom" style="border-radius:10px 0 0 10px;text-transform:uppercase;" placeholder="Masukkan kode voucher jika ada" oninput="checkVoucher()">
+              <span class="input-group-text input-group-text-custom border-start-0" style="background:rgba(0,0,0,.25);"><i class="bi bi-ticket-perforated"></i></span>
+            </div>
+            <div id="voucherNotif" class="mt-1" style="font-size:.75rem;font-weight:600;"></div>
+          </div>
+          
+          <input type="hidden" name="installationType" id="installationType" value="new">
+          <input type="hidden" name="pteroExistingUserId" id="pteroExistingUserId" value="">
+          <div class="mb-3">
+            <label class="form-label text-secondary small mb-2">Tipe Instalasi</label>
+            <div class="install-type-options">
+              <div class="install-type-opt active" data-value="new" onclick="selectInstallType('new')">
+                <div class="install-type-icon" style="background:rgba(59,130,246,.12);color:#60a5fa;"><i class="bi bi-person-plus-fill"></i></div>
+                <div class="install-type-info">
+                  <div class="install-type-name">Buat Akun Baru</div>
+                  <div class="install-type-desc">Daftarkan akun &amp; server baru di panel</div>
+                </div>
+                <div class="install-type-check"><i class="bi bi-check-circle-fill"></i></div>
+              </div>
+              <div class="install-type-opt" data-value="existing" onclick="selectInstallType('existing')">
+                <div class="install-type-icon" style="background:rgba(139,92,246,.12);color:#a78bfa;"><i class="bi bi-person-check-fill"></i></div>
+                <div class="install-type-info">
+                  <div class="install-type-name">Tambah ke Akun Lama</div>
+                  <div class="install-type-desc">Deploy server ke akun Pterodactyl yang sudah ada</div>
+                </div>
+                <div class="install-type-check"><i class="bi bi-check-circle-fill"></i></div>
+              </div>
+            </div>
+          </div>
+
+          
+          <div id="sectionNewAccount">
+            <div class="mb-3">
+              <label class="form-label text-secondary small mb-1">Username Panel</label>
+              <input type="text" name="pteroUsername" id="inputUsername" class="form-control form-control-custom" pattern="[a-zA-Z0-9_]+" placeholder="Hanya huruf, angka, garis bawah">
+              <div id="usernameNotif" class="mt-1" style="font-size:.75rem;font-weight:600;"></div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label text-secondary small mb-1">Password Panel</label>
+              <div class="input-group">
+                <input type="text" name="pteroPassword" id="inputPassword" class="form-control form-control-custom" style="border-radius:10px 0 0 10px;" minlength="6" placeholder="Minimal 6 karakter">
+                <button type="button" class="input-group-text input-group-text-custom" onclick="generatePass()"><i class="bi bi-magic me-1"></i> Buat Sandi</button>
+              </div>
+            </div>
+          </div>
+
+          
+          <div id="sectionExistingAccount" style="display:none;">
+            <div class="mb-3">
+              <label class="form-label text-secondary small mb-1">Username Panel Lama</label>
+              <input type="text" id="inputExistingUsername" class="form-control form-control-custom" placeholder="Masukkan username panel yang sudah ada">
+              <div id="existingUsernameNotif" class="mt-1" style="font-size:.75rem;font-weight:600;"></div>
+              <div id="existingUserInfo" class="mt-2" style="display:none;"></div>
+            </div>
+            <div class="p-2 rounded mb-1" style="background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.15);font-size:.72rem;color:#a78bfa;">
+              <i class="bi bi-info-circle me-1"></i> Server baru akan ditambahkan ke akun Pterodactyl yang sudah ada. Password akun tidak akan berubah.
+            </div>
+          </div>
+          <div class="mb-2 mt-4">
+            <label class="form-label text-secondary small mb-1">Pilih Metode Pembayaran</label>
+            <div class="pay-options" id="orderPayOptions">
+              <div class="pay-option active" data-value="qris" onclick="selectOrderPay(this)">
+                <div class="pay-option-icon" style="background:rgba(34,197,94,.12);color:#22c55e;">
+                  <i class="bi bi-qr-code-scan"></i>
+                </div>
+                <div class="pay-option-info">
+                  <div class="pay-option-name">QRIS Otomatis</div>
+                  <div class="pay-option-desc">Scan QR · Tanpa biaya tambahan</div>
+                </div>
+                <div class="pay-option-check"><i class="bi bi-check-circle-fill"></i></div>
+              </div>
+              <div class="pay-option" data-value="saldo" onclick="selectOrderPay(this)">
+                <div class="pay-option-icon" style="background:rgba(59,130,246,.12);color:#60a5fa;">
+                  <i class="bi bi-wallet2"></i>
+                </div>
+                <div class="pay-option-info">
+                  <div class="pay-option-name">Potong Saldo</div>
+                  <div class="pay-option-desc">Saldo tersedia: Rp 0</div>
+                </div>
+                <div class="pay-option-check"><i class="bi bi-check-circle-fill"></i></div>
+              </div>
+            </div>
+            <input type="hidden" name="paymentMethod" id="orderPaymentMethod" value="qris">
+          </div>
+        </div>
+        <div class="modal-footer border-0 px-4 pb-4 pt-2">
+          <button type="button" class="btn btn-light px-4" style="border-radius:10px;font-weight:600;" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" id="btnSubmitOrder" class="btn btn-primary px-4" style="border-radius:10px;font-weight:600;background:linear-gradient(135deg,#3b82f6,#2563eb);border:none;">Buat Server Sekarang</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  
+  function selectRenewPay(el) {
+    document.querySelectorAll('#renewPayOptions .pay-option').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('renewPaymentMethod').value = el.dataset.value;
+  }
+  function selectOrderPay(el) {
+    document.querySelectorAll('#orderPayOptions .pay-option').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('orderPaymentMethod').value = el.dataset.value;
+  }
+
+  
+  function openRenewModal() {
+    document.getElementById('renewOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeRenewModal() {
+    document.getElementById('renewOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeRenewIfOutside(e) {
+    if (e.target === document.getElementById('renewOverlay')) closeRenewModal();
+  }
+
+  
+  document.addEventListener('DOMContentLoaded', async () => {
+    fetch('/api/panel-stats/server1')
+      .then(r => r.json())
+      .then(json => {
+        const badge = document.getElementById('srvStatusBadge');
+        if (json.success) {
+          const ping = json.data.ping;
+          document.getElementById('srvPing').innerText = ping + ' ms';
+          document.getElementById('srvPingBar').style.width = Math.max(0, Math.min(100, 100 - (ping / 300 * 100))) + '%';
+          const ram = json.data.ram_perc;
+          document.getElementById('srvRamText').innerText = ram + '%' + (json.data.ram_detail ? '  (' + json.data.ram_detail + ')' : '');
+          document.getElementById('srvRamBar').style.width = ram + '%';
+          const disk = json.data.disk_perc;
+          document.getElementById('srvDiskText').innerText = disk + '%' + (json.data.disk_detail ? '  (' + json.data.disk_detail + ')' : '');
+          document.getElementById('srvDiskBar').style.width = disk + '%';
+          badge.classList.remove('offline');
+          badge.innerHTML = '<span class="srv-status-dot"></span> ONLINE';
+        } else {
+          badge.classList.add('offline');
+          badge.innerHTML = '<span class="srv-status-dot"></span> OFFLINE';
+          ['srvRamText','srvDiskText'].forEach(id => document.getElementById(id).innerText = '-');
+          document.getElementById('srvPing').innerText = '— ms';
+        }
+      }).catch(() => {
+        const badge = document.getElementById('srvStatusBadge');
+        badge.classList.add('offline');
+        badge.innerHTML = '<span class="srv-status-dot"></span> OFFLINE';
+      });
+
+    fetch('/api/ptero-stats/server1')
+      .then(r => r.json())
+      .then(json => {
+        if (json.success) {
+          document.getElementById('srvTotalUser').innerText   = json.data.users;
+          document.getElementById('srvTotalServer').innerText = json.data.servers;
+        } else {
+          document.getElementById('srvTotalUser').innerText   = '-';
+          document.getElementById('srvTotalServer').innerText = '-';
+        }
+      }).catch(() => {
+        document.getElementById('srvTotalUser').innerText   = '0';
+        document.getElementById('srvTotalServer').innerText = '0';
+      });
+  });
+
+  
+  const MIN_PANEL_DAYS = 7;
+  const MAX_PANEL_DAYS = 30;
+
+  
+  let basePrice = 0;
+  
+  
+  
+  
+  let voucherState = { applied: false, discountType: 'percent', discountValue: 0 };
+  function computeVoucherDiscount(total) {
+    if (!voucherState.applied) return 0;
+    if (voucherState.discountType === 'nominal') {
+      return Math.min(total, voucherState.discountValue);
+    }
+    return Math.floor(total * voucherState.discountValue / 100);
+  }
+  function openOrderModal(id, name, price) {
+    document.getElementById('modalPkgId').value = id;
+    document.getElementById('modalPkgName').innerText = 'Paket ' + name;
+    document.getElementById('inputDays').value = Math.min(30, MAX_PANEL_DAYS);
+    document.getElementById('inputUsername').value = '';
+    document.getElementById('usernameNotif').innerHTML = '';
+    document.getElementById('inputPassword').value = '';
+    document.getElementById('inputVoucherCode').value = '';
+    document.getElementById('voucherNotif').innerHTML = '';
+    voucherState = { applied: false, discountType: 'percent', discountValue: 0 };
+    basePrice = price;
+    calculatePrice();
+    
+    selectInstallType('new');
+    new bootstrap.Modal(document.getElementById('orderModal')).show();
+  }
+  function calculatePrice() {
+    const inputEl = document.getElementById('inputDays');
+    let days = parseInt(inputEl.value);
+    if (isNaN(days) || days < 1) days = 0;
+    if (days > MAX_PANEL_DAYS) {
+      days = MAX_PANEL_DAYS;
+      inputEl.value = MAX_PANEL_DAYS;
+      document.getElementById('modalPkgPrice').innerHTML = '<span class="text-danger fs-6">Maksimal ' + MAX_PANEL_DAYS + ' Hari</span>';
+      document.getElementById('btnSubmitOrder').disabled = true;
+      return;
+    }
+    let finalPrice = Math.floor((basePrice / 30) * days);
+    if (days < MIN_PANEL_DAYS) {
+      document.getElementById('modalPkgPrice').innerHTML = '<span class="text-danger fs-6">Minimal ' + MIN_PANEL_DAYS + ' Hari</span>';
+      document.getElementById('btnSubmitOrder').disabled = true;
+      return;
+    }
+    document.getElementById('btnSubmitOrder').disabled = false;
+    if (voucherState.applied) {
+      const discounted = Math.max(0, finalPrice - computeVoucherDiscount(finalPrice));
+      document.getElementById('modalPkgPrice').innerHTML =
+        'Rp ' + discounted.toLocaleString('id-ID') +
+        ' <span style="text-decoration:line-through;color:#64748b;font-size:.75em;font-weight:400;">Rp ' + finalPrice.toLocaleString('id-ID') + '</span>';
+    } else {
+      document.getElementById('modalPkgPrice').innerText = 'Rp ' + finalPrice.toLocaleString('id-ID');
+    }
+  }
+
+  
+  
+  
+  
+  let voucherCheckTimeout;
+  function checkVoucher() {
+    clearTimeout(voucherCheckTimeout);
+    const codeEl  = document.getElementById('inputVoucherCode');
+    const notifEl = document.getElementById('voucherNotif');
+    const code    = codeEl.value.trim();
+
+    if (!code) {
+      voucherState = { applied: false, discountType: 'percent', discountValue: 0 };
+      notifEl.innerHTML = '';
+      calculatePrice();
+      return;
+    }
+
+    notifEl.innerHTML = '<span class="text-warning"><i class="bi bi-hourglass-split"></i> Memeriksa voucher...</span>';
+
+    voucherCheckTimeout = setTimeout(async () => {
+      
+      const codeAtRequest = code;
+      try {
+        const days = parseInt(document.getElementById('inputDays').value) || 0;
+        const res  = await fetch('/api/voucher/check', {
+          method : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body   : JSON.stringify({
+            voucherCode: codeAtRequest,
+            serverId   : CURRENT_SERVER_ID,
+            packageId  : document.getElementById('modalPkgId').value,
+            days
+          })
+        });
+        const data = await res.json();
+        if (codeEl.value.trim() !== codeAtRequest) return; 
+
+        if (data.success && data.valid) {
+          voucherState = { applied: true, discountType: data.discountType || 'percent', discountValue: data.discountValue || 0 };
+          notifEl.innerHTML = '<span class="text-success"><i class="bi bi-check-circle-fill"></i> ' +
+            (data.message || 'Voucher berhasil diterapkan!') + ' (hemat Rp ' + Math.round(data.discountAmount || 0).toLocaleString('id-ID') + ')</span>';
+        } else {
+          voucherState = { applied: false, discountType: 'percent', discountValue: 0 };
+          notifEl.innerHTML = '<span class="text-danger"><i class="bi bi-x-circle-fill"></i> ' +
+            (data.message || 'Voucher tidak valid.') + '</span>';
+        }
+      } catch (e) {
+        voucherState = { applied: false, discountType: 'percent', discountValue: 0 };
+        notifEl.innerHTML = '<span class="text-danger"><i class="bi bi-x-circle-fill"></i> Gagal memeriksa voucher. Coba lagi.</span>';
+      }
+      calculatePrice();
+    }, 600);
+  }
+  
+  function selectInstallType(type) {
+    document.querySelectorAll('.install-type-opt').forEach(o => o.classList.remove('active'));
+    const activeOpt = document.querySelector(`.install-type-opt[data-value="${type}"]`);
+    if (activeOpt) activeOpt.classList.add('active');
+    document.getElementById('installationType').value = type;
+    document.getElementById('pteroExistingUserId').value = '';
+
+    if (type === 'new') {
+      document.getElementById('sectionNewAccount').style.display = '';
+      document.getElementById('sectionExistingAccount').style.display = 'none';
+      
+      const hasGreen = document.getElementById('usernameNotif').querySelector('.text-success');
+      const days = parseInt(document.getElementById('inputDays').value);
+      document.getElementById('btnSubmitOrder').disabled = (days < MIN_PANEL_DAYS) || !hasGreen;
+    } else {
+      document.getElementById('sectionNewAccount').style.display = 'none';
+      document.getElementById('sectionExistingAccount').style.display = '';
+      document.getElementById('existingUsernameNotif').innerHTML = '';
+      document.getElementById('existingUserInfo').style.display = 'none';
+      const inp = document.getElementById('inputExistingUsername');
+      if (inp) inp.value = '';
+      
+      document.getElementById('btnSubmitOrder').disabled = true;
+    }
+  }
+
+  let userTimeout;
+  const usernameInp = document.getElementById('inputUsername');
+  const notif       = document.getElementById('usernameNotif');
+  const btnSubmit   = document.getElementById('btnSubmitOrder');
+  usernameInp.addEventListener('input', () => {
+    clearTimeout(userTimeout);
+    let val = usernameInp.value.trim();
+    if (val.length < 3) { notif.innerHTML = ''; return; }
+    notif.innerHTML = '<span class="text-warning"><i class="bi bi-hourglass-split"></i> Mengecek ketersediaan...</span>';
+    btnSubmit.disabled = true;
+    userTimeout = setTimeout(async () => {
+      try {
+        const res  = await fetch(`/api/check-username/server1/${val}`);
+        const data = await res.json();
+        if (data.available) {
+          notif.innerHTML = '<span class="text-success"><i class="bi bi-check-circle-fill"></i> Username tersedia!</span>';
+          btnSubmit.disabled = (parseInt(document.getElementById('inputDays').value) < MIN_PANEL_DAYS);
+        } else {
+          notif.innerHTML = '<span class="text-danger"><i class="bi bi-x-circle-fill"></i> Username sudah dipakai, cari yang lain.</span>';
+          btnSubmit.disabled = true;
+        }
+      } catch(e) { notif.innerHTML = ''; }
+    }, 800);
+  });
+  
+  
+  
+  
+  
+  
+  function generatePass() {
+    const upper  = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    const lower  = "abcdefghijkmnpqrstuvwxyz";
+    const digit  = "23456789";
+    const symbol = "!@#$%^&*-_=+";
+    const all    = upper + lower + digit + symbol;
+    const pick   = (set) => set.charAt(Math.floor(Math.random() * set.length));
+
+    
+    
+    const passChars = [pick(upper), pick(lower), pick(digit), pick(symbol)];
+    for (let i = passChars.length; i < 12; i++) passChars.push(pick(all));
+
+    
+    
+    for (let i = passChars.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [passChars[i], passChars[j]] = [passChars[j], passChars[i]];
+    }
+
+    document.getElementById('inputPassword').value = passChars.join('');
+  }
+
+  
+  let existingUserTimeout;
+  const existingUsernameInp = document.getElementById('inputExistingUsername');
+  if (existingUsernameInp) {
+    existingUsernameInp.addEventListener('input', () => {
+      clearTimeout(existingUserTimeout);
+      const val = existingUsernameInp.value.trim();
+      const existingNotif    = document.getElementById('existingUsernameNotif');
+      const existingUserInfo = document.getElementById('existingUserInfo');
+      document.getElementById('pteroExistingUserId').value = '';
+      existingUserInfo.style.display = 'none';
+      btnSubmit.disabled = true;
+      if (val.length < 3) { existingNotif.innerHTML = ''; return; }
+      existingNotif.innerHTML = '<span class="text-warning"><i class="bi bi-hourglass-split"></i> Mencari akun...</span>';
+      existingUserTimeout = setTimeout(async () => {
+        try {
+          const res  = await fetch(`/api/find-ptero-user/${CURRENT_SERVER_ID}/${encodeURIComponent(val)}`);
+          const data = await res.json();
+          if (data.success) {
+            existingNotif.innerHTML = '<span class="text-success"><i class="bi bi-check-circle-fill"></i> Akun ditemukan!</span>';
+            document.getElementById('pteroExistingUserId').value = data.user.id;
+            
+            if (document.getElementById('inputUsername')) document.getElementById('inputUsername').value = data.user.username;
+            existingUserInfo.style.display = 'block';
+            existingUserInfo.innerHTML = `<div style="background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.2);border-radius:10px;padding:.6rem .9rem;display:flex;align-items:center;gap:10px;">
+              <i class="bi bi-person-circle" style="color:#a78bfa;font-size:1.3rem;flex-shrink:0;"></i>
+              <div>
+                <div style="font-size:.8rem;font-weight:700;color:#e2e8f0;">${data.user.username}</div>
+                <div style="font-size:.7rem;color:#64748b;">${data.user.email || ''}</div>
+              </div>
+            </div>`;
+            const days = parseInt(document.getElementById('inputDays').value);
+            btnSubmit.disabled = (days < MIN_PANEL_DAYS);
+          } else {
+            existingNotif.innerHTML = '<span class="text-danger"><i class="bi bi-x-circle-fill"></i> Akun tidak ditemukan di panel ini.</span>';
+            btnSubmit.disabled = true;
+          }
+        } catch(e) { document.getElementById('existingUsernameNotif').innerHTML = ''; }
+      }, 800);
+    });
+  }
+
+  
+  let renewPanelData  = null;
+  let renewDebounce   = null;
+  const PRICE_PER_DAY_DEFAULT = 0;  
+  const CURRENT_SERVER_ID = 'server1';
+
+  function debounceFetchPanel() {
+    clearTimeout(renewDebounce);
+    const un = document.getElementById('renewUsername').value.trim();
+    const statusEl = document.getElementById('renewUsernameStatus');
+    const infoEl   = document.getElementById('renewPanelInfo');
+    const btnEl    = document.getElementById('btnRenewSubmit');
+    if (un.length < 3) {
+      statusEl.innerHTML = '';
+      infoEl.style.display = 'none';
+      renewPanelData = null;
+      btnEl.disabled = true;
+      updateRenewPrice();
+      return;
+    }
+    statusEl.innerHTML = '<span style="color:#94a3b8;">⏳ Mencari panel...</span>';
+    renewDebounce = setTimeout(() => fetchPanelInfo(un), 600);
+  }
+
+  async function fetchPanelInfo(username) {
+    const statusEl = document.getElementById('renewUsernameStatus');
+    const infoEl   = document.getElementById('renewPanelInfo');
+    const btnEl    = document.getElementById('btnRenewSubmit');
+    try {
+      const res  = await fetch('/api/panel-info/' + encodeURIComponent(username) + '?serverId=' + CURRENT_SERVER_ID);
+      const data = await res.json();
+      if (!data.success) {
+        statusEl.innerHTML = '<span style="color:#f87171;">✗ ' + data.message + '</span>';
+        infoEl.style.display = 'none';
+        renewPanelData = null;
+        btnEl.disabled = true;
+        updateRenewPrice();
+        return;
+      }
+      renewPanelData = data.panel;
+      statusEl.innerHTML = '<span style="color:#22c55e;">✓ Panel ditemukan!</span>';
+      btnEl.disabled = false;
+      const exp    = new Date(data.panel.expired_at);
+      const now    = new Date();
+      const isExp  = exp < now;
+      const expStr = exp.toLocaleDateString('id-ID', {day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Jakarta'});
+      infoEl.style.display = 'block';
+      infoEl.innerHTML = `
+        <div style="background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.15);border-radius:12px;padding:.75rem 1rem;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:.8rem;font-weight:700;color:#e2e8f0;">${data.panel.username}</div>
+            <div style="font-size:.7rem;color:#64748b;">${data.panel.domain || ''} &nbsp;•&nbsp; ${data.panel.package || '-'}</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0;">
+            <div style="font-size:.7rem;color:#94a3b8;">Kadaluarsa</div>
+            <div style="font-size:.8rem;font-weight:700;color:${isExp ? '#f87171' : '#22c55e'};">${expStr}</div>
+          </div>
+        </div>`;
+      updateRenewPrice();
+    } catch(e) {
+      statusEl.innerHTML = '<span style="color:#f87171;">✗ Gagal terhubung ke server.</span>';
+      renewPanelData = null;
+      btnEl.disabled = true;
+    }
+  }
+
+  function selectDays(d) {
+    document.getElementById('renewDays').value = d;
+    document.querySelectorAll('.days-quick-btn').forEach(b => {
+      b.classList.toggle('active', parseInt(b.dataset.days) === d);
+    });
+    updateRenewPrice();
+  }
+
+  function updateRenewPrice() {
+    const inputEl  = document.getElementById('renewDays');
+    const btnRenew = document.getElementById('btnRenewSubmit');
+    let days = parseInt(inputEl.value) || 0;
+    if (days > MAX_PANEL_DAYS) {
+      days = MAX_PANEL_DAYS;
+      inputEl.value = MAX_PANEL_DAYS;
+      showRenewAlert('danger', `Maksimal perpanjang ${MAX_PANEL_DAYS} hari.`);
+      if (btnRenew) btnRenew.disabled = true;
+    } else if (days < MIN_PANEL_DAYS) {
+      showRenewAlert('danger', `Minimal perpanjang ${MIN_PANEL_DAYS} hari.`);
+      if (btnRenew) btnRenew.disabled = true;
+    } else if (btnRenew) {
+      
+      
+      
+      btnRenew.disabled = !renewPanelData;
+    }
+    const ppd  = renewPanelData ? (renewPanelData.price_per_day || PRICE_PER_DAY_DEFAULT) : 0;
+    const total = ppd * days;
+    document.getElementById('renewTotalPrice').textContent = 'Rp ' + total.toLocaleString('id-ID');
+    if (renewPanelData) {
+      const curExp = new Date(renewPanelData.expired_at);
+      const now    = new Date();
+      const base   = curExp > now ? curExp : now;
+      const newExp = new Date(base.getTime() + days * 86400000);
+      const expStr = newExp.toLocaleDateString('id-ID', {day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Jakarta'});
+      document.getElementById('renewExpInfo').innerHTML =
+        `<div style="font-size:.62rem;color:var(--dim);">Kadaluarsa baru:</div><div style="color:#a78bfa;font-weight:700;font-size:.8rem;">${expStr}</div>`;
+    } else {
+      document.getElementById('renewExpInfo').innerHTML = '';
+    }
+  }
+
+  async function submitRenew() {
+    const username = document.getElementById('renewUsername').value.trim();
+    let days       = parseInt(document.getElementById('renewDays').value) || 0;
+    const method   = document.getElementById('renewPaymentMethod').value;
+    const btnEl    = document.getElementById('btnRenewSubmit');
+    if (!renewPanelData) return;
+    if (days < MIN_PANEL_DAYS) { showRenewAlert('danger', `Minimal perpanjang ${MIN_PANEL_DAYS} hari.`); return; }
+    if (days > MAX_PANEL_DAYS) {
+      days = MAX_PANEL_DAYS;
+      document.getElementById('renewDays').value = MAX_PANEL_DAYS;
+      showRenewAlert('danger', `Maksimal perpanjang ${MAX_PANEL_DAYS} hari.`);
+      return;
+    }
+    btnEl.disabled = true;
+    btnEl.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Memproses...';
+    try {
+      const res  = await fetch('/api/renew-by-username', {
+        method : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body   : JSON.stringify({ pteroUsername: username, days, paymentMethod: method, serverId: CURRENT_SERVER_ID })
+      });
+      const data = await res.json();
+      if (data.redirect) { window.location.href = data.redirect; return; }
+      if (data.success) {
+        closeRenewModal();
+        const methodLabel = method === 'qris' ? 'QRIS Otomatis' : 'Potong Saldo';
+        showSuccessPopup(username, days, methodLabel, data.message, { domain: data.domain, password: data.password });
+        fetchPanelInfo(username);
+      } else {
+        showRenewAlert('danger', '✗ ' + data.message);
+      }
+    } catch(e) {
+      showRenewAlert('danger', '✗ Gagal menghubungi server.');
+    } finally {
+      btnEl.disabled = false;
+      btnEl.innerHTML = '<i class="bi bi-arrow-clockwise me-1"></i>Perpanjang';
+    }
+  }
+
+  function showRenewAlert(type, msg) {
+    const el = document.getElementById('renewAlert');
+    const colors = {
+      success: { bg:'rgba(34,197,94,.08)', border:'rgba(34,197,94,.3)', text:'#22c55e' },
+      danger : { bg:'rgba(239,68,68,.08)', border:'rgba(239,68,68,.3)',  text:'#f87171' }
+    };
+    const c = colors[type] || colors.danger;
+    el.style.display = 'block';
+    el.innerHTML = `<div style="background:${c.bg};border:1px solid ${c.border};border-radius:10px;padding:.7rem 1rem;color:${c.text};font-weight:600;font-size:.82rem;">${msg}</div>`;
+    setTimeout(() => { el.style.display = 'none'; }, 5000);
+  }
+
+  const MY_ACTIVE_PANEL = null;
+
+  function populatePanelUpgradeOptions() {
+    const sel   = document.getElementById('panelUpgradePackageSelect');
+    const hint  = document.getElementById('panelUpgradeHintNote');
+    const btnEl = document.getElementById('btnPanelUpgradeSubmit');
+    sel.innerHTML = '';
+    if (!MY_ACTIVE_PANEL || !MY_ACTIVE_PANEL.upgradeOptions || MY_ACTIVE_PANEL.upgradeOptions.length === 0) {
+      if (hint) hint.textContent = 'Paket kamu sudah yang tertinggi. Tidak ada pilihan upgrade tersedia.';
+      sel.disabled = true;
+      if (btnEl) btnEl.disabled = true;
+      document.getElementById('panelUpgradeTotalPrice').textContent = 'Rp 0';
+      return;
+    }
+    if (hint) hint.textContent = '';
+    sel.disabled = false;
+    MY_ACTIVE_PANEL.upgradeOptions.forEach(function(opt) {
+      const optionEl = document.createElement('option');
+      optionEl.value = opt.id;
+      optionEl.textContent = opt.name + ' \u2022 Rp ' + Number(opt.price).toLocaleString('id-ID') + '/bln';
+      sel.appendChild(optionEl);
+    });
+    if (btnEl) btnEl.disabled = false;
+  }
+
+  function openPanelUpgrade() {
+    if (!MY_ACTIVE_PANEL) return;
+    document.getElementById('panelUpgradeCurrentName').textContent = MY_ACTIVE_PANEL.username;
+    document.getElementById('panelUpgradeCurrentPkg').textContent = 'Paket saat ini: ' + MY_ACTIVE_PANEL.packageName + ' (Rp ' + Number(MY_ACTIVE_PANEL.currentPrice || 0).toLocaleString('id-ID') + '/bln)';
+    populatePanelUpgradeOptions();
+    document.querySelectorAll('#panelUpgradePayOptions .pay-option').forEach(function(o) {
+      o.classList.toggle('active', o.dataset.value === 'qris');
+    });
+    document.getElementById('panelUpgradePaymentMethod').value = 'qris';
+    updatePanelUpgradePrice();
+    document.getElementById('panelUpgradeOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePanelUpgradeModal() {
+    document.getElementById('panelUpgradeOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closePanelUpgradeIfOutside(e) {
+    if (e.target === document.getElementById('panelUpgradeOverlay')) closePanelUpgradeModal();
+  }
+
+  function selectPanelUpgradePay(el) {
+    document.querySelectorAll('#panelUpgradePayOptions .pay-option').forEach(function(o) { o.classList.remove('active'); });
+    el.classList.add('active');
+    document.getElementById('panelUpgradePaymentMethod').value = el.dataset.value;
+  }
+
+  function updatePanelUpgradePrice() {
+    const sel   = document.getElementById('panelUpgradePackageSelect');
+    const btnEl = document.getElementById('btnPanelUpgradeSubmit');
+    if (!MY_ACTIVE_PANEL || !MY_ACTIVE_PANEL.upgradeOptions || MY_ACTIVE_PANEL.upgradeOptions.length === 0) {
+      document.getElementById('panelUpgradeTotalPrice').textContent = 'Rp 0';
+      if (btnEl) btnEl.disabled = true;
+      return;
+    }
+    const opt = MY_ACTIVE_PANEL.upgradeOptions.find(function(o) { return String(o.id) === String(sel.value); });
+    const fee = opt ? opt.upgradeFee : 0;
+    document.getElementById('panelUpgradeTotalPrice').textContent = 'Rp ' + Number(fee).toLocaleString('id-ID');
+    if (btnEl) btnEl.disabled = !opt;
+  }
+
+  function showPanelUpgradeAlert(type, msg) {
+    const el = document.getElementById('panelUpgradeAlert');
+    const colors = {
+      success: { bg:'rgba(34,197,94,.08)', border:'rgba(34,197,94,.3)', text:'#22c55e' },
+      danger : { bg:'rgba(239,68,68,.08)', border:'rgba(239,68,68,.3)',  text:'#f87171' }
+    };
+    const c = colors[type] || colors.danger;
+    el.style.display = 'block';
+    el.innerHTML = `<div style="background:${c.bg};border:1px solid ${c.border};border-radius:10px;padding:.7rem 1rem;color:${c.text};font-weight:600;font-size:.82rem;">${msg}</div>`;
+    setTimeout(() => { el.style.display = 'none'; }, 5000);
+  }
+
+  async function submitPanelUpgrade() {
+    if (!MY_ACTIVE_PANEL) return;
+    const sel = document.getElementById('panelUpgradePackageSelect');
+    const newPackageId = sel.value;
+    if (!newPackageId) return;
+    const method = document.getElementById('panelUpgradePaymentMethod').value;
+    const btnEl  = document.getElementById('btnPanelUpgradeSubmit');
+    btnEl.disabled = true;
+    btnEl.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Memproses...';
+    try {
+      const resp = await fetch('/api/upgrade-panel', {
+        method : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body   : JSON.stringify({ panelId: MY_ACTIVE_PANEL.id, newPackageId, paymentMethod: method })
+      });
+      const data = await resp.json();
+      if (data.redirect) { window.location.href = data.redirect; return; }
+      if (data.success) {
+        showPanelUpgradeAlert('success', data.message || 'Panel berhasil diupgrade!');
+        setTimeout(function() { closePanelUpgradeModal(); location.reload(); }, 1200);
+      } else {
+        showPanelUpgradeAlert('danger', data.message || 'Upgrade gagal.');
+        btnEl.disabled = false;
+        btnEl.innerHTML = '<i class="bi bi-arrow-up-circle me-1"></i>Upgrade Sekarang';
+      }
+    } catch (e) {
+      showPanelUpgradeAlert('danger', 'Gagal menghubungi server.');
+      btnEl.disabled = false;
+      btnEl.innerHTML = '<i class="bi bi-arrow-up-circle me-1"></i>Upgrade Sekarang';
+    }
+  }
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function showSuccessPopup(username, days, method, serverMsg, extra) {
+    extra = extra || {};
+    const existing = document.getElementById('successPopup');
+    if (existing) existing.remove();
+
+    const domainRow = extra.domain ? `
+      <div class="panel-detail-row">
+        <span class="panel-detail-label"><i class="bi bi-globe2"></i>Domain</span>
+        <div class="panel-detail-value-wrap">
+          <span class="panel-detail-value" id="sp-domain">${escapeHtml(extra.domain)}</span>
+          <button class="copy-btn" onclick="copyField('sp-domain',this)"><i class="bi bi-clipboard"></i></button>
+        </div>
+      </div>` : '';
+
+    const passRow = extra.password ? `
+      <div class="panel-detail-row">
+        <span class="panel-detail-label"><i class="bi bi-lock-fill"></i>Password</span>
+        <div class="panel-detail-value-wrap">
+          <span class="panel-detail-value" id="sp-password">${escapeHtml(extra.password)}</span>
+          <button class="copy-btn" onclick="copyField('sp-password',this)"><i class="bi bi-clipboard"></i></button>
+        </div>
+      </div>` : '';
+
+    const popup = document.createElement('div');
+    popup.id = 'successPopup';
+    popup.innerHTML = `
+      <div id="successPopupInner">
+        <div class="sp-icon-wrap">
+          <div class="sp-icon-ring"></div>
+          <div class="sp-icon"><i class="bi bi-check-lg"></i></div>
+        </div>
+        <div class="sp-title">Pembayaran Berhasil!</div>
+        <div class="sp-sub">Server kamu berhasil diperpanjang</div>
+        <div class="panel-detail-card">
+          ${domainRow}
+          <div class="panel-detail-row">
+            <span class="panel-detail-label"><i class="bi bi-person-fill"></i>Username</span>
+            <div class="panel-detail-value-wrap">
+              <span class="panel-detail-value" id="sp-username">${escapeHtml(username)}</span>
+              <button class="copy-btn" onclick="copyField('sp-username',this)"><i class="bi bi-clipboard"></i></button>
+            </div>
+          </div>
+          ${passRow}
+          <div class="panel-detail-row">
+            <span class="panel-detail-label"><i class="bi bi-calendar-check"></i>Durasi</span>
+            <span class="panel-detail-value">${days} Hari</span>
+          </div>
+          <div class="panel-detail-row">
+            <span class="panel-detail-label"><i class="bi bi-credit-card"></i>Metode</span>
+            <span class="panel-detail-value">${method}</span>
+          </div>
+        </div>
+        ${serverMsg ? '<div class="sp-msg">' + serverMsg + '</div>' : ''}
+        <button class="sp-btn" onclick="document.getElementById('successPopup').remove()">
+          <i class="bi bi-check2"></i> Oke, Sudah Disimpan
+        </button>
+      </div>
+    `;
+    document.body.appendChild(popup);
+    requestAnimationFrame(() => requestAnimationFrame(() => popup.classList.add('sp-show')));
+    setTimeout(() => {
+      const el = document.getElementById('successPopup');
+      if (el) { el.classList.remove('sp-show'); setTimeout(() => el.remove(), 400); }
+    }, 15000);
+  }
+
+  
+  function copyField(elementId, btn) {
+    const text = document.getElementById(elementId) ? document.getElementById(elementId).textContent.trim() : '';
+    navigator.clipboard.writeText(text).then(() => {
+      btn.innerHTML = '<i class="bi bi-check-lg"></i>';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.innerHTML = '<i class="bi bi-clipboard"></i>'; btn.classList.remove('copied'); }, 2000);
+    }).catch(() => {
+      
+      const el = document.createElement('textarea');
+      el.value = text; document.body.appendChild(el); el.select(); document.execCommand('copy'); document.body.removeChild(el);
+      btn.innerHTML = '<i class="bi bi-check-lg"></i>'; btn.classList.add('copied');
+      setTimeout(() => { btn.innerHTML = '<i class="bi bi-clipboard"></i>'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+
+  
+  function showOrderSuccessPopup(panelInfo) {
+    const existing = document.getElementById('orderSuccessPopup');
+    if (existing) existing.remove();
+
+    const isRenew   = !!panelInfo.isRenew;
+    const isUpgrade = !!panelInfo.isUpgrade;
+    let title, sub;
+    if (isUpgrade) {
+      title = 'Panel Berhasil Diupgrade! 🎉';
+      sub   = 'Spesifikasi panel kamu sudah ditingkatkan.';
+    } else if (isRenew) {
+      title = 'Panel Berhasil Diperpanjang! 🎉';
+      sub   = 'Panel kamu sudah diperpanjang. Simpan detail berikut.';
+    } else {
+      title = 'Panel Berhasil Dibuat! 🎉';
+      sub   = 'Panel kamu sudah aktif. Simpan detail berikut!';
+    }
+
+    const popup = document.createElement('div');
+    popup.id = 'orderSuccessPopup';
+    popup.innerHTML = `
+      <div class="order-success-inner">
+        <div class="sp-icon-wrap">
+          <div class="sp-icon-ring"></div>
+          <div class="sp-icon" style="border-color:rgba(59,130,246,.4);background:linear-gradient(135deg,rgba(59,130,246,.2),rgba(59,130,246,.08));">
+            <i class="bi bi-${isUpgrade ? 'arrow-up-circle' : (isRenew ? 'arrow-clockwise' : 'check-lg')}" style="color:#60a5fa;"></i>
+          </div>
+        </div>
+        <div class="sp-title">${title}</div>
+        <div class="sp-sub">${sub}</div>
+        <div class="panel-detail-card">
+          <div class="panel-detail-row">
+            <span class="panel-detail-label"><i class="bi bi-globe2"></i>Domain</span>
+            <div class="panel-detail-value-wrap">
+              <span class="panel-detail-value" id="osp-domain">${escapeHtml(panelInfo.domain) || '-'}</span>
+              <button class="copy-btn" onclick="copyField('osp-domain',this)"><i class="bi bi-clipboard"></i></button>
+            </div>
+          </div>
+          ${!isUpgrade ? `
+          <div class="panel-detail-row">
+            <span class="panel-detail-label"><i class="bi bi-person-fill"></i>Username</span>
+            <div class="panel-detail-value-wrap">
+              <span class="panel-detail-value" id="osp-username">${escapeHtml(panelInfo.username) || '-'}</span>
+              <button class="copy-btn" onclick="copyField('osp-username',this)"><i class="bi bi-clipboard"></i></button>
+            </div>
+          </div>
+          <div class="panel-detail-row">
+            <span class="panel-detail-label"><i class="bi bi-lock-fill"></i>Password</span>
+            <div class="panel-detail-value-wrap">
+              <span class="panel-detail-value" id="osp-password">${escapeHtml(panelInfo.password) || '-'}</span>
+              <button class="copy-btn" onclick="copyField('osp-password',this)"><i class="bi bi-clipboard"></i></button>
+            </div>
+          </div>
+          <div class="panel-detail-row">
+            <span class="panel-detail-label"><i class="bi bi-calendar3"></i>Masa Aktif</span>
+            <span class="panel-detail-value">${panelInfo.days || '-'} Hari</span>
+          </div>
+          ` : ''}
+          ${panelInfo.packageName ? `<div class="panel-detail-row"><span class="panel-detail-label"><i class="bi bi-box"></i>${isUpgrade ? 'Paket Baru' : 'Paket'}</span><span class="panel-detail-value">${escapeHtml(panelInfo.packageName)}</span></div>` : ''}
+          ${panelInfo.voucherApplied ? `<div class="panel-detail-row"><span class="panel-detail-label"><i class="bi bi-ticket-perforated"></i>Voucher</span><span class="panel-detail-value" style="color:#22c55e;">-${panelInfo.voucherDiscountPercent}% (hemat Rp ${Number(panelInfo.voucherDiscountAmount || 0).toLocaleString('id-ID')})</span></div>` : ''}
+          ${typeof panelInfo.price === 'number' ? `<div class="panel-detail-row"><span class="panel-detail-label"><i class="bi bi-cash-coin"></i>Total Bayar</span><span class="panel-detail-value">Rp ${Number(panelInfo.price).toLocaleString('id-ID')}${panelInfo.voucherApplied ? ` <span style="text-decoration:line-through;color:#64748b;font-size:.75em;">Rp ${Number(panelInfo.priceBeforeVoucher || 0).toLocaleString('id-ID')}</span>` : ''}</span></div>` : ''}
+        </div>
+        <div class="sp-btn-row">
+          <a href="${escapeHtml(panelInfo.domain)}" target="_blank" class="sp-btn-open">
+            <i class="bi bi-box-arrow-up-right"></i> Buka Panel
+          </a>
+          <button class="sp-btn" style="flex:1;" onclick="document.getElementById('orderSuccessPopup').remove()">
+            <i class="bi bi-check2"></i> Selesai
+          </button>
+        </div>
+        <div style="font-size:.68rem;color:#475569;margin-top:.75rem;">
+          <i class="bi bi-envelope"></i> Detail juga dikirim ke email kamu
+        </div>
+      </div>
+    `;
+    document.body.appendChild(popup);
+    requestAnimationFrame(() => requestAnimationFrame(() => popup.classList.add('sp-show')));
+  }
+
+  
+  const orderFormEl = document.getElementById('orderForm');
+  if (orderFormEl) {
+    orderFormEl.addEventListener('submit', async function(e) {
+      const method      = document.getElementById('orderPaymentMethod').value;
+      const installType = document.getElementById('installationType').value;
+      const daysNow     = parseInt(document.getElementById('inputDays').value) || 0;
+
+      if (daysNow < MIN_PANEL_DAYS) {
+        e.preventDefault();
+        calculatePrice();
+        alert(`Minimal pembelian adalah ${MIN_PANEL_DAYS} hari.`);
+        return;
+      }
+
+      if (daysNow > MAX_PANEL_DAYS) {
+        e.preventDefault();
+        document.getElementById('inputDays').value = MAX_PANEL_DAYS;
+        calculatePrice();
+        alert(`Maksimal pembelian adalah ${MAX_PANEL_DAYS} hari.`);
+        return;
+      }
+
+      
+      
+      if (method === 'qris') {
+        if (installType === 'existing') {
+          const existingId = document.getElementById('pteroExistingUserId').value;
+          if (!existingId) {
+            e.preventDefault();
+            alert('Cari dan konfirmasi username panel lama terlebih dahulu.');
+            return;
+          }
+        }
+        return; 
+      }
+
+      e.preventDefault();
+
+      const formData = new FormData(orderFormEl);
+      const body = {};
+      formData.forEach((v, k) => { body[k] = v; });
+
+      const btnEl = document.getElementById('btnSubmitOrder');
+      btnEl.disabled = true;
+      btnEl.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Memproses...';
+
+      try {
+        const token = localStorage.getItem('lyz_token');
+        const r = await fetch('/api/buy-panel', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(token ? { 'Authorization': 'Bearer ' + token } : {})
+          },
+          body: JSON.stringify(body)
+        });
+        const data = await r.json();
+        if (data.needTopup) {
+          alert(data.message || 'Saldo kamu belum cukup. Isi saldo dulu ya.');
+          window.location.href = 'deposit.html';
+          return;
+        }
+        if (data.success && data.panel) {
+          const modalEl = document.getElementById('orderModal');
+          const bsModal = bootstrap.Modal.getInstance(modalEl);
+          if (bsModal) bsModal.hide();
+          showOrderSuccessPopup(data.panel);
+        } else if (data.stockEmpty) {
+          
+          
+          alert(data.message || 'Stok panel sudah habis. Halaman akan dimuat ulang.');
+          window.location.reload();
+        } else {
+          alert(data.message || 'Terjadi kesalahan. Coba lagi.');
+        }
+      } catch(err) {
+        alert('Gagal menghubungi server: ' + err.message);
+      } finally {
+        btnEl.disabled = false;
+        btnEl.innerHTML = 'Buat Server Sekarang';
+      }
+    });
+  }
+
+  
+  (function() {
+    const params   = new URLSearchParams(window.location.search);
+    const orderOk  = params.get('orderOk');
+    if (!orderOk) return;
+    
+    window.history.replaceState({}, '', window.location.pathname);
+    fetch('/api/panel-order-data/' + encodeURIComponent(orderOk), { credentials: 'same-origin' })
+      .then(r => r.json())
+      .then(data => { if (data.success) showOrderSuccessPopup(data); })
+      .catch(() => {});
+  })();
+</script>
+
+<!-- Dilarang keras menghapus credits 
+Devoleper : Rahmad Tenpoles
+WhatsApp : wa.me/6285764735713
+Instagram : instagram.com/rahmad_tenpoles
+Telegram : t.me/rahmad_tenpoles
+Dilarang keras menghapus credits -->
+<style>
+  .elaina-footer {
+    background-color: var(--bg-surface, #121212); 
+    color: #e0e0e0;
+    
+    padding: 30px 20px 90px 20px; 
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    border-top: 1px solid var(--border-line, #2d244a);
+    margin-top: 0;
+  }
+  .elaina-footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .elaina-footer-brand {
+    margin-bottom: 30px;
+  }
+  .elaina-brand-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+  .elaina-brand-title img {
+    height: 38px;
+    border-radius: 8px;
+  }
+  .elaina-brand-title h4 {
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--text-main, #ffffff);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .elaina-footer-desc {
+    font-size: 0.85rem;
+    color: var(--text-dim, #94a3b8);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    max-width: 400px;
+  }
+  .elaina-footer-social {
+    display: flex;
+    gap: 18px;
+    font-size: 1.3rem;
+  }
+  .elaina-footer-social a {
+    color: var(--text-main, #ffffff);
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  .elaina-footer-social a:hover {
+    opacity: 1;
+  }
+  
+  .elaina-footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 30px 15px;
+  }
+  @media (min-width: 768px) {
+    .elaina-footer-grid {
+      grid-template-columns: 1fr 1fr 1fr; 
+    }
+  }
+  .elaina-footer-col h6 {
+    font-weight: 700;
+    color: var(--text-main, #ffffff);
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+  }
+  .elaina-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .elaina-footer-links a {
+    color: var(--text-dim, #94a3b8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .elaina-footer-links a:hover {
+    color: var(--accent-blue, #3b82f6);
+  }
+  .elaina-footer-copyright {
+    border-top: 1px solid var(--border-line, rgba(255,255,255,0.1));
+    padding-top: 20px;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-dim, #94a3b8);
+  }
+</style>
+
+<footer class="elaina-footer">
+  <div class="elaina-footer-container">
+    
+    <div class="elaina-footer-brand">
+      <div class="elaina-brand-title">
+        <img src="https://raw.githubusercontent.com/ZrooPro/SaveDat1/main/uploads/20260906_060120_084_zuv41q6q.jpg" alt="Logo">
+        <h4>Lyz Market</h4>
+      </div>
+      <div class="elaina-footer-desc">
+        Bot WhatsApp, dan Nomor Virtual (OTP). Proses otomatis, harga terjangkau, dan dukungan cepat.
+      </div>
+      <div class="elaina-footer-social">
+        <a href="https://instagram.com/Lyz_Creator"><i class="bi bi-instagram"></i></a>
+        <a href="https://tiktok.com/@lyz_creator"><i class="bi bi-tiktok"></i></a>
+        <a href="https://t.me/LyzCs_bot"><i class="bi bi-telegram"></i></a>
+        <a href="https://wa.me/6285171542317"><i class="bi bi-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <div class="elaina-footer-grid">
+      
+      <div class="elaina-footer-col">
+        <h6>Produk</h6>
+        <ul class="elaina-footer-links">
+          <li><a href="apkprem">APK Premium</a></li>
+          <li><a href="otp">Nomor Virtual</a></li>
+          <li><a href="suntik-sosmed">Suntik Sosmed</a></li>
+        </ul>
+      </div>
+
+      <div class="elaina-footer-col">
+        <h6>Bantuan</h6>
+        <ul class="elaina-footer-links">
+          <li><a href="https://wa.me/6285218753130">Hubungi Kami</a></li>
+          <li><a href="info">FAQ</a></li>
+          <li><a href="history">Cek Transaksi</a></li>
+        </ul>
+      </div>
+
+      <div class="elaina-footer-col">
+        <h6>Legal</h6>
+        <ul class="elaina-footer-links">
+          <li><a href="terms">Syarat & Ketentuan</a></li>
+          <li><a href="terms">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="elaina-footer-copyright">
+      &copy; 2026 Lyz Market. All rights reserved.
+    </div>
+
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+
+
+<!-- Dilarang keras menghapus credits 
+Devoleper : Rahmad Tenpoles
+WhatsApp : wa.me/6285764735713
+Instagram : instagram.com/rahmad_tenpoles
+Telegram : t.me/rahmad_tenpoles
+Dilarang keras menghapus credits -->
+
+
+<style>
+  
+  #musicPlayerBtn {
+    
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  #musicPlayerBtn.playing {
+    background: rgba(59,130,246,0.15) !important;
+    border-color: rgba(59,130,246,0.45) !important;
+    color: #3b82f6 !important;
+    animation: _musicPulse 2s ease infinite;
+  }
+  @keyframes _musicPulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.35); }
+    50%      { box-shadow: 0 0 0 6px rgba(59,130,246,0); }
+  }
+</style>
+
+<audio id="bgMusic" loop preload="auto" style="display:none;">
+  <source src="uploads/music/bgm-1782730486534.mp3">
+</audio>
+<script>
+(function () {
+  'use strict';
+
+  
+  var STOP_PATHS = ['/', '/info', '/terms'];
+  var curPath    = window.location.pathname;
+  var isStopPage = STOP_PATHS.indexOf(curPath) !== -1;
+
+  var audio = document.getElementById('bgMusic');
+  if (!audio) return;
+
+  
+  if (isStopPage) {
+    try {
+      sessionStorage.removeItem('ms_playing');
+      sessionStorage.removeItem('ms_time');
+      sessionStorage.removeItem('ms_file');
+    } catch (e) {}
+    audio.pause();
+    return;
+  }
+
+  
+  var K_PLAY = 'ms_playing', K_TIME = 'ms_time', K_FILE = 'ms_file';
+  var hasStored    = sessionStorage.getItem(K_PLAY) !== null;
+  var savedPlaying = sessionStorage.getItem(K_PLAY) === 'true';
+  var savedTime    = parseFloat(sessionStorage.getItem(K_TIME) || '0');
+  var savedFile    = sessionStorage.getItem(K_FILE) || '';
+  var playMode     = 'autoplay';
+  
+  var everPlayed   = false;
+
+  
+  function updateBtn(playing) {
+    var btn  = document.getElementById('musicPlayerBtn');
+    var icon = document.getElementById('musicPlayerIcon');
+    if (!btn) return;
+    if (playing) {
+      if (icon) icon.className = 'bi bi-pause-fill';
+      btn.title = 'Pause Musik';
+      btn.classList.add('playing');
+    } else {
+      if (icon) icon.className = 'bi bi-music-note-beamed';
+      btn.title = 'Play Musik';
+      btn.classList.remove('playing');
+    }
+  }
+
+  
+  function doPlay() {
+    var p = audio.play();
+    if (p !== undefined) {
+      p.then(function () { updateBtn(true); }).catch(function () {
+        updateBtn(false);
+        
+        document.addEventListener('click', function firstClick() {
+          audio.play().then(function () { updateBtn(true); }).catch(function () {});
+          document.removeEventListener('click', firstClick);
+        }, { once: true });
+      });
+    }
+  }
+
+  
+  window.toggleMusicPlayer = function () {
+    if (!audio) return;
+    if (audio.paused) {
+      audio.play().then(function () { updateBtn(true); }).catch(function () {});
+    } else {
+      audio.pause();
+      updateBtn(false);
+    }
+  };
+
+  
+  audio.addEventListener('play',  function () { everPlayed = true; updateBtn(true);  });
+  audio.addEventListener('pause', function () { updateBtn(false); });
+
+  
+  window.addEventListener('beforeunload', function () {
+    try {
+      
+      if (everPlayed) {
+        sessionStorage.setItem(K_PLAY, audio.paused ? 'false' : 'true');
+        sessionStorage.setItem(K_TIME, String(audio.currentTime));
+        sessionStorage.setItem(K_FILE, audio.currentSrc || savedFile || '');
+      }
+    } catch (e) {}
+  });
+
+  
+  function initPlayer() {
+    updateBtn(false);
+
+    
+    var shouldPlay = hasStored ? savedPlaying : (playMode === 'autoplay');
+    if (!shouldPlay) return;
+
+    function restoreAndPlay() {
+      
+      if (savedTime > 1 && savedFile && audio.currentSrc && audio.currentSrc.indexOf(savedFile.split('/').pop()) !== -1) {
+        try { audio.currentTime = savedTime; } catch (e) {}
+      }
+      doPlay();
+    }
+
+    if (audio.readyState >= 1) {
+      
+      restoreAndPlay();
+    } else {
+      audio.addEventListener('loadedmetadata', restoreAndPlay, { once: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPlayer);
+  } else {
+    initPlayer();
+  }
+})();
+</script>
+
+
+</body>
+</html>

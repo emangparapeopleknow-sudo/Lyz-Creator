@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LyzCreator - Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+    /* === TEMA & DASAR === */
+    :root {
+        --bg-dark: #050814;
+        --card-bg: rgba(11, 17, 32, 0.85);
+        --card-border: rgba(30, 41, 59, 0.8);
+        --primary: #7f5af0;
+        --text-main: #ffffff;
+        --text-muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body {
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+        padding-bottom: 70px;
+        position: relative;
+    }
+
+    /* === BACKGROUND 3D === */
+    #gridscan-bg {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        z-index: -1; pointer-events: none;
+    }
+
+    /* === NAVBAR ATAS === */
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: rgba(5, 8, 20, 0.6); backdrop-filter: blur(10px); border-bottom: 1px solid var(--card-border); position: sticky; top: 0; z-index: 100; }
+    .nav-left { display: flex; align-items: center; gap: 10px; }
+    .logo { font-size: 18px; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 8px; text-decoration: none; }
+    .logo-icon { width: 28px; height: 28px; background: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #fff; }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .balance-preview { display: flex; align-items: center; gap: 5px; background: rgba(127, 90, 240, 0.15); border: 1px solid var(--primary); padding: 6px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; color: var(--primary); cursor: pointer; text-decoration: none; }
+    .btn-premium { background: linear-gradient(135deg, #d4af37 0%, #f1c40f 100%); color: #000; padding: 6px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 5px; }
+
+    /* === HERO / KONTEN === */
+    .main-content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; position: relative; z-index: 1; }
+    .hero h1 { font-size: 36px; font-weight: 800; line-height: 1.2; margin-bottom: 15px; }
+    .hero p { font-size: 14px; color: var(--text-muted); max-width: 500px; line-height: 1.6; margin-bottom: 30px; }
+    .hero-btns { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 320px; margin: 0 auto; }
+    .btn-primary { padding: 14px; background: var(--primary); color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .btn-secondary { padding: 14px; background: transparent; border: 1px solid var(--card-border); color: var(--text-main); border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+    /* === FITUR GRID === */
+    .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 500px; margin: 30px auto; padding: 0 20px; position: relative; z-index: 1; }
+    .feature-item { background: rgba(255,255,255,0.03); border: 1px solid var(--card-border); padding: 12px; border-radius: 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; backdrop-filter: blur(4px); }
+    .feature-item span:first-child { font-size: 16px; }
+
+    /* === LAYANAN KAMI === */
+    .services { padding: 40px 20px; max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 15px; position: relative; z-index: 1; }
+    .services h2 { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 2px; }
+    .services h3 { font-size: 26px; font-weight: 800; text-align: center; margin-bottom: 15px; }
+    .service-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 20px; width: 100%; display: flex; flex-direction: column; gap: 10px; backdrop-filter: blur(8px); }
+    .service-icon { width: 40px; height: 40px; background: rgba(255,255,255,0.05); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 5px; }
+    .service-card h4 { font-size: 18px; font-weight: 700; }
+    .service-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+    .service-link { color: var(--primary); font-size: 13px; font-weight: 600; text-decoration: none; margin-top: 5px; display: inline-block; }
+    .badge-available { display: inline-block; background: rgba(46, 213, 115, 0.1); border: 1px solid #2ed573; color: #2ed573; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; width: fit-content; }
+
+    /* === FOOTER === */
+    .footer { border-top: 1px solid var(--card-border); padding: 30px 20px 20px; text-align: center; background: rgba(5, 8, 20, 0.8); margin-top: auto; position: relative; z-index: 1; backdrop-filter: blur(10px); }
+    .footer-logo { font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 20px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; max-width: 350px; margin: 0 auto 20px; text-align: left; }
+    .footer-grid h5 { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+    .footer-grid a { display: block; font-size: 12px; color: var(--text-muted); text-decoration: none; margin-bottom: 6px; }
+    .footer-copy { font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--card-border); padding-top: 15px; }
+
+    /* === BOTTOM NAV === */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(11, 17, 32, 0.95); backdrop-filter: blur(10px); border-top: 1px solid var(--card-border); display: flex; justify-content: space-around; align-items: center; padding: 10px 0 15px; z-index: 1000; }
+    .bottom-nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); text-decoration: none; font-size: 10px; font-weight: 600; cursor: pointer; }
+    .bottom-nav-item.active { color: var(--primary); }
+    .bottom-nav-item svg { width: 22px; height: 22px; }
+
+    /* === CS MENU === */
+    .cs-container { position: fixed; bottom: 70px; right: 15px; z-index: 1001; display: none; }
+    .cs-menu { display: flex; flex-direction: column; gap: 8px; }
+    .cs-item { width: 45px; height: 45px; border-radius: 50%; background: var(--card-bg); border: 1px solid var(--card-border); color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+    .cs-item svg { width: 22px; height: 22px; }
+
+    /* === ANIMASI BLUR TEXT === */
+    .blur-text-heading { text-align: center; }
+    .blur-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.32em; }
+    .blur-word {
+        display: inline-block;
+        color: #ffffff !important;
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(-30px);
+        transition: opacity 0.6s ease, filter 0.6s ease, transform 0.6s ease;
+    }
+    .blur-text-heading.in-view .blur-word { opacity: 1; filter: blur(0px); transform: translateY(0); }
+
+    /* === ANIMASI MARQUEE === */
+    @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    .marquee-track { display: flex; animation: marquee 24s linear infinite; width: max-content; }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) { .hero h1 { font-size: 30px; } }
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND 3D -->
+<div id="gridscan-bg"></div>
+
+<!-- NAVBAR ATAS -->
+<div class="navbar">
+    <div class="nav-left">
+        <a href="creator.html" class="logo">
+            <div class="logo-icon">L</div> LyzCreator
+        </a>
+    </div>
+    <div class="nav-right">
+        <a href="history.html" class="balance-preview">
+            💰 <span id="navBalance">Rp 0</span>
+        </a>
+        <a href="premium.html" class="btn-premium" data-lang="tombolPremium">👑 Premium</a>
+    </div>
+</div>
+
+<!-- KONTEN DASHBOARD -->
+<div class="main-content">
+    <div class="hero">
+        <h1><span data-lang="selamatDatang">Selamat Datang di</span><br><span data-lang="lyzCreator">LyzCreator</span></h1>
+        <p data-lang="deskripsiCreator">Jasa pembuatan web, analisis data, dan asisten AI. Proses otomatis, cepat, dan harga terjangkau.</p>
+        <div class="hero-btns">
+            <a href="chat.html" class="btn-primary" data-lang="mulaiChat">💬 Mulai Chat AI</a>
+            <a href="#layanan" class="btn-secondary" data-lang="pelajari">Pelajari Selengkapnya</a>
+        </div>
+    </div>
+</div>
+
+<!-- FITUR GRID -->
+<div class="features">
+    <div class="feature-item"><span>🛡️</span> <span data-lang="transaksiAman">Transaksi Aman</span></div>
+    <div class="feature-item"><span>⚡</span> <span data-lang="prosesInstan">Proses Instan</span></div>
+    <div class="feature-item"><span>🎧</span> <span data-lang="support">Support 24/7</span></div>
+    <div class="feature-item"><span>👥</span> <span data-lang="ratusanPengguna">Ratusan Pengguna</span></div>
+</div>
+
+<!-- LAYANAN KAMI -->
+<div class="services" id="layanan">
+    <h2 data-lang="layananKami">Layanan Kami</h2>
+    <h3 class="blur-text-heading" id="layanan-heading">
+        <span class="blur-line">
+            <span class="blur-word" data-lang="semuaYangKamuButuhkan">Semua</span>
+            <span class="blur-word" data-lang="semuaYangKamuButuhkan">yang</span>
+            <span class="blur-word" data-lang="semuaYangKamuButuhkan">Kamu</span>
+        </span>
+        <span class="blur-line">
+            <span class="blur-word" data-lang="semuaYangKamuButuhkan">Butuhkan</span>
+        </span>
+    </h3>
+
+    <div class="service-card">
+        <div class="service-icon">💻</div>
+        <h4 data-lang="pembuatanWeb">Pembuatan Web</h4>
+        <p>Landing page, portofolio, sistem informasi.</p>
+        <a href="premium.html" class="service-link" data-lang="lihatDetail">Lihat Detail →</a>
+    </div>
+    <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <h4 data-lang="asistenAI">Asisten AI Chat</h4>
+        <p>Tanya apa saja, bantuan ngetik, analisis, coding.</p>
+        <span class="badge-available" data-lang="tersediaSekarang">• Tersedia Sekarang</span>
+    </div>
+    <div class="service-card">
+        <div class="service-icon">💳</div>
+        <h4 data-lang="depositSaldo">Deposit Saldo</h4>
+        <p>Isi saldo mudah via QRIS. Saldo langsung masuk.</p>
+        <a href="deposit.html" class="service-link" style="color: #2ed573;" data-lang="depositSekarang">Deposit Sekarang →</a>
+    </div>
+    <div class="service-card">
+        <div class="service-icon">📝</div>
+        <h4 data-lang="bantuanSkripsi">Bantuan Skripsi</h4>
+        <p>Bantuan analisis data, cek turnitin.</p>
+        <a href="premium.html" class="service-link" data-lang="lihatDetail">Lihat Detail →</a>
+    </div>
+</div>
+
+<!-- ULASAN PENGGUNA (MARQUEE) -->
+<section style="padding:60px 0; overflow:hidden; position:relative; z-index:1;">
+    <div style="text-align:center; margin-bottom:36px; padding:0 20px;">
+        <p style="font-size:12px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--primary); margin-bottom:10px;">Ulasan Pengguna</p>
+        <h2 style="font-family:'Sora',sans-serif; font-size:clamp(22px,4vw,34px); font-weight:800; margin:0; color:var(--text-primary);">Kata Mereka Tentang Kami</h2>
+    </div>
+    <div style="overflow:hidden; mask-image:linear-gradient(90deg,transparent,black 10%,black 90%,transparent);">
+        <div class="marquee-track">
+            <div style="display:flex; gap:16px; padding:0 8px; flex-shrink:0;">
+                <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:20px 24px; width:260px; flex-shrink:0; backdrop-filter: blur(8px);">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                        <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#818cf8,#a78bfa); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; color:#fff;">A</div>
+                        <div><p style="margin:0; font-size:13px; font-weight:700; color:var(--text-main);">Aldi P.</p><p style="margin:0; font-size:11px; color:var(--text-muted);">Game Dev</p></div>
+                    </div>
+                    <p style="margin:0; font-size:13px; color:var(--text-muted); line-height:1.6;">"Nokosnya cepet banget, OTP langsung masuk. Harga juga worth it banget!"</p>
+                </div>
+                <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:20px 24px; width:260px; flex-shrink:0; backdrop-filter: blur(8px);">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                        <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#60a5fa,#818cf8); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; color:#fff;">R</div>
+                        <div><p style="margin:0; font-size:13px; font-weight:700; color:var(--text-main);">Rizka N.</p><p style="margin:0; font-size:11px; color:var(--text-muted);">Bot Developer</p></div>
+                    </div>
+                    <p style="margin:0; font-size:13px; color:var(--text-muted); line-height:1.6;">"Proses deposit cepat, panel pterodactyl mudah dipakai. Mantap!"</p>
+                </div>
+                <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:20px 24px; width:260px; flex-shrink:0; backdrop-filter: blur(8px);">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                        <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#22c55e,#16a34a); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; color:#fff;">F</div>
+                        <div><p style="margin:0; font-size:13px; font-weight:700; color:var(--text-main);">Fajar S.</p><p style="margin:0; font-size:11px; color:var(--text-muted);">Reseller</p></div>
+                    </div>
+                    <p style="margin:0; font-size:13px; color:var(--text-muted); line-height:1.6;">"Harganya paling murah yang pernah ketemu. Udah langganan dari bulan lalu."</p>
+                </div>
+            </div>
+            <div style="display:flex; gap:16px; padding:0 8px; flex-shrink:0;" aria-hidden="true">
+                <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:20px 24px; width:260px; flex-shrink:0; backdrop-filter: blur(8px);">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                        <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#818cf8,#a78bfa); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; color:#fff;">A</div>
+                        <div><p style="margin:0; font-size:13px; font-weight:700; color:var(--text-main);">Aldi P.</p><p style="margin:0; font-size:11px; color:var(--text-muted);">Game Dev</p></div>
+                    </div>
+                    <p style="margin:0; font-size:13px; color:var(--text-muted); line-height:1.6;">"Nokosnya cepet banget, OTP langsung masuk. Harga juga worth it banget!"</p>
+                </div>
+                <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:20px 24px; width:260px; flex-shrink:0; backdrop-filter: blur(8px);">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                        <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#60a5fa,#818cf8); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; color:#fff;">R</div>
+                        <div><p style="margin:0; font-size:13px; font-weight:700; color:var(--text-main);">Rizka N.</p><p style="margin:0; font-size:11px; color:var(--text-muted);">Bot Developer</p></div>
+                    </div>
+                    <p style="margin:0; font-size:13px; color:var(--text-muted); line-height:1.6;">"Proses deposit cepat, panel pterodactyl mudah dipakai. Mantap!"</p>
+                </div>
+                <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:20px 24px; width:260px; flex-shrink:0; backdrop-filter: blur(8px);">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                        <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#22c55e,#16a34a); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; color:#fff;">F</div>
+                        <div><p style="margin:0; font-size:13px; font-weight:700; color:var(--text-main);">Fajar S.</p><p style="margin:0; font-size:11px; color:var(--text-muted);">Reseller</p></div>
+                    </div>
+                    <p style="margin:0; font-size:13px; color:var(--text-muted); line-height:1.6;">"Harganya paling murah yang pernah ketemu. Udah langganan dari bulan lalu."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+    <div class="footer-logo">
+        <div class="logo-icon">L</div> LyzCreator
+    </div>
+    <div class="footer-grid">
+        <div>
+            <h5 data-lang="produk">Produk</h5>
+            <a href="#">Pembuatan Web</a>
+            <a href="#">Asisten AI</a>
+            <a href="#">Bantuan Skripsi</a>
+        </div>
+        <div>
+            <h5 data-lang="bantuan">Bantuan</h5>
+            <a href="#" data-lang="hubungiKami">Hubungi Kami</a>
+            <a href="#" data-lang="faq">FAQ</a>
+            <a href="#" data-lang="cekTransaksi">Cek Transaksi</a>
+        </div>
+    </div>
+    <div class="footer-copy" data-lang="allRightsReserved">
+        © 2026 LyzCreator. All rights reserved.
+    </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+    <a href="creator.html" class="bottom-nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span data-lang="home">Home</span>
+    </a>
+    <a href="history.html" class="bottom-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <span data-lang="riwayat">Riwayat</span>
+    </a>
+    <a href="deposit.html" class="bottom-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+        <span data-lang="deposit">Deposit</span>
+    </a>
+    <div class="bottom-nav-item" onclick="toggleCS()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <span data-lang="cs">CS</span>
+    </div>
+    <a href="profile.html" class="bottom-nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <span data-lang="profil">Profil</span>
+    </a>
+</div>
+
+<!-- CS MENU -->
+<div class="cs-container" id="csContainer">
+    <div class="cs-menu" id="csMenu">
+        <a href="https://t.me/LyzCs_bot" target="_blank" class="cs-item">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+        <a href="https://instagram.com/lyz_creator" target="_blank" class="cs-item">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+        <a href="https://tiktok.com/@lyz_creator" target="_blank" class="cs-item">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        </a>
+    </div>
+</div>
+
+<script src="alert.js"></script>
+<script src="lang.js"></script>
+<script>
+    // === LOGIKA BACKEND & UI ===
+    const API_BASE = window.location.origin + '/api';
+    function getToken() { return localStorage.getItem('lyz_token'); }
+    function authHeaders() { return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${getToken()}` }; }
+
+    async function loadNavbarData() {
+        if (!getToken()) { window.location.href = 'login.html'; return; }
+        try {
+            const res = await fetch(`${API_BASE}/auth?action=me`, { headers: authHeaders() });
+            if (res.status === 401 || res.status === 403) { window.location.href = 'login.html'; return; }
+            const data = await res.json();
+            if (data.balance !== undefined) {
+                document.getElementById('navBalance').innerText = `Rp ${data.balance.toLocaleString('id-ID')}`;
+            }
+        } catch (e) { console.warn('Gagal load saldo', e); }
+    }
+
+    function toggleCS() {
+        const container = document.getElementById('csContainer');
+        container.style.display = container.style.display === 'none' ? 'block' : 'none';
+    }
+
+    window.onload = loadNavbarData;
+
+    // === ANIMASI BLUR TEXT ===
+    (function() {
+        var heading = document.getElementById('layanan-heading');
+        if (!heading) return;
+        var wordEls = Array.prototype.slice.call(heading.querySelectorAll('.blur-word'));
+        wordEls.forEach(function(el, i) {
+            el.style.transitionDelay = (i * 0.14) + 's';
+        });
+        var loopTimer = null;
+        function playCycle() {
+            heading.classList.remove('in-view');
+            requestAnimationFrame(function() {
+                requestAnimationFrame(function() {
+                    heading.classList.add('in-view');
+                });
+            });
+        }
+        function startLoop() {
+            if (loopTimer) return;
+            playCycle();
+            loopTimer = setInterval(playCycle, 4200);
+        }
+        function stopLoop() {
+            if (loopTimer) { clearInterval(loopTimer); loopTimer = null; }
+            heading.classList.remove('in-view');
+        }
+        var blurObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) startLoop(); else stopLoop();
+            });
+        }, { threshold: 0.2, rootMargin: '0px 0px -20px 0px' });
+        blurObserver.observe(heading);
+    })();
+
+    // === THREE.JS BACKGROUND ===
+    (function() {
+        var bgContainer = document.getElementById('gridscan-bg');
+        if (!bgContainer || typeof THREE === 'undefined') return;
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) return;
+
+        var vert = ['varying vec2 vUv;','void main(){','  vUv = uv;','  gl_Position = vec4(position.xy, 0.0, 1.0);','}'].join('\n');
+        var frag = [
+            'precision highp float;','uniform vec3 iResolution;','uniform float iTime;','uniform vec2 uSkew;','uniform float uTilt;','uniform float uYaw;',
+            'uniform float uLineThickness;','uniform vec3 uLinesColor;','uniform vec3 uScanColor;','uniform float uGridScale;','uniform float uLineStyle;',
+            'uniform float uLineJitter;','uniform float uScanOpacity;','uniform float uScanDirection;','uniform float uNoise;','uniform float uBloomOpacity;',
+            'uniform float uScanGlow;','uniform float uScanSoftness;','uniform float uPhaseTaper;','uniform float uScanDuration;','uniform float uScanDelay;',
+            'varying vec2 vUv;','uniform float uScanStarts[8];','uniform float uScanCount;','const int MAX_SCANS = 8;',
+            'float smoother01(float a, float b, float x){','  float t = clamp((x - a) / max(1e-5, (b - a)), 0.0, 1.0);','  return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);','}',
+            'void mainImage(out vec4 fragColor, in vec2 fragCoord)',
+            '{',
+            '    vec2 p = (2.0 * fragCoord - iResolution.xy) / iResolution.y;',
+            '    vec3 ro = vec3(0.0);','    vec3 rd = normalize(vec3(p, 2.0));',
+            '    float cR = cos(uTilt), sR = sin(uTilt);','    rd.xy = mat2(cR, -sR, sR, cR) * rd.xy;',
+            '    float cY = cos(uYaw), sY = sin(uYaw);','    rd.xz = mat2(cY, -sY, sY, cY) * rd.xz;',
+            '    vec2 skew = clamp(uSkew, vec2(-0.7), vec2(0.7));','    rd.xy += skew * rd.z;',
+            '    vec3 color = vec3(0.0);','  float minT = 1e20;','  float gridScale = max(1e-5, uGridScale);',
+            '    float fadeStrength = 2.0;','    vec2 gridUV = vec2(0.0);','  float hitIsY = 1.0;',
+            '    for (int i = 0; i < 4; i++)','    {',
+            '        float isY = float(i < 2);',
+            '        float pos = mix(-0.2, 0.2, float(i)) * isY + mix(-0.5, 0.5, float(i - 2)) * (1.0 - isY);',
+            '        float num = pos - (isY * ro.y + (1.0 - isY) * ro.x);',
+            '        float den = isY * rd.y + (1.0 - isY) * rd.x;',
+            '        float t = num / den;','        vec3 h = ro + rd * t;',
+            '        float depthBoost = smoothstep(0.0, 3.0, h.z);',
+            '        h.xy += skew * 0.15 * depthBoost;',
+            '    bool use = t > 0.0 && t < minT;',
+            '    gridUV = use ? mix(h.zy, h.xz, isY) / gridScale : gridUV;',
+            '    minT = use ? t : minT;','    hitIsY = use ? isY : hitIsY;','    }',
+            '    vec3 hit = ro + rd * minT;','    float dist = length(hit - ro);',
+            '  float jitterAmt = clamp(uLineJitter, 0.0, 1.0);',
+            '  if (jitterAmt > 0.0) {','    vec2 j = vec2(','      sin(gridUV.y * 2.7 + iTime * 1.8),','      cos(gridUV.x * 2.3 - iTime * 1.6)','    ) * (0.15 * jitterAmt);','    gridUV += j;','  }',
+            '  float fx = fract(gridUV.x);','  float fy = fract(gridUV.y);','  float ax = min(fx, 1.0 - fx);','  float ay = min(fy, 1.0 - fy);',
+            '  float wx = fwidth(gridUV.x);','  float wy = fwidth(gridUV.y);','  float halfPx = max(0.0, uLineThickness) * 0.5;',
+            '  float tx = halfPx * wx;','  float ty = halfPx * wy;','  float aax = wx;','  float aay = wy;',
+            '  float lineX = 1.0 - smoothstep(tx, tx + aax, ax);','  float lineY = 1.0 - smoothstep(ty, ty + aay, ay);',
+            '  if (uLineStyle > 0.5) {','    float dashRepeat = 4.0;','    float dashDuty = 0.5;','    float vy = fract(gridUV.y * dashRepeat);','    float vx = fract(gridUV.x * dashRepeat);','    float dashMaskY = step(vy, dashDuty);','    float dashMaskX = step(vx, dashDuty);','    if (uLineStyle < 1.5) {','      lineX *= dashMaskY;','      lineY *= dashMaskX;','    } else {','      float dotRepeat = 6.0;','      float dotWidth = 0.18;','      float cy = abs(fract(gridUV.y * dotRepeat) - 0.5);','      float cx = abs(fract(gridUV.x * dotRepeat) - 0.5);','      float dotMaskY = 1.0 - smoothstep(dotWidth, dotWidth + fwidth(gridUV.y * dotRepeat), cy);','      float dotMaskX = 1.0 - smoothstep(dotWidth, dotWidth + fwidth(gridUV.x * dotRepeat), cx);','      lineX *= dotMaskY;','      lineY *= dotMaskX;','    }','  }',
+            '  float primaryMask = max(lineX, lineY);',
+            '  vec2 gridUV2 = (hitIsY > 0.5 ? hit.xz : hit.zy) / gridScale;',
+            '  if (jitterAmt > 0.0) {','    vec2 j2 = vec2(','      cos(gridUV2.y * 2.1 - iTime * 1.4),','      sin(gridUV2.x * 2.5 + iTime * 1.7)','    ) * (0.15 * jitterAmt);','    gridUV2 += j2;','  }',
+            '  float fx2 = fract(gridUV2.x);','  float fy2 = fract(gridUV2.y);','  float ax2 = min(fx2, 1.0 - fx2);','  float ay2 = min(fy2, 1.0 - fy2);',
+            '  float wx2 = fwidth(gridUV2.x);','  float wy2 = fwidth(gridUV2.y);','  float tx2 = halfPx * wx2;','  float ty2 = halfPx * wy2;','  float aax2 = wx2;','  float aay2 = wy2;',
+            '  float lineX2 = 1.0 - smoothstep(tx2, tx2 + aax2, ax2);','  float lineY2 = 1.0 - smoothstep(ty2, ty2 + aay2, ay2);',
+            '  if (uLineStyle > 0.5) {','    float dashRepeat2 = 4.0;','    float dashDuty2 = 0.5;','    float vy2m = fract(gridUV2.y * dashRepeat2);','    float vx2m = fract(gridUV2.x * dashRepeat2);','    float dashMaskY2 = step(vy2m, dashDuty2);','    float dashMaskX2 = step(vx2m, dashDuty2);','    if (uLineStyle < 1.5) {','      lineX2 *= dashMaskY2;','      lineY2 *= dashMaskX2;','    } else {','      float dotRepeat2 = 6.0;','      float dotWidth2 = 0.18;','      float cy2 = abs(fract(gridUV2.y * dotRepeat2) - 0.5);','      float cx2 = abs(fract(gridUV2.x * dotRepeat2) - 0.5);','      float dotMaskY2 = 1.0 - smoothstep(dotWidth2, dotWidth2 + fwidth(gridUV2.y * dotRepeat2), cy2);','      float dotMaskX2 = 1.0 - smoothstep(dotWidth2, dotWidth2 + fwidth(gridUV2.x * dotRepeat2), cx2);','      lineX2 *= dotMaskY2;','      lineY2 *= dotMaskX2;','    }','  }',
+            '    float altMask = max(lineX2, lineY2);',
+            '    float edgeDistX = min(abs(hit.x - (-0.5)), abs(hit.x - 0.5));','    float edgeDistY = min(abs(hit.y - (-0.2)), abs(hit.y - 0.2));','    float edgeDist = mix(edgeDistY, edgeDistX, hitIsY);',
+            '    float edgeGate = 1.0 - smoothstep(gridScale * 0.5, gridScale * 2.0, edgeDist);','    altMask *= edgeGate;',
+            '  float lineMask = max(primaryMask, altMask);',
+            '    float fade = exp(-dist * fadeStrength);','    float dur = max(0.05, uScanDuration);','    float del = max(0.0, uScanDelay);','    float scanZMax = 2.0;','    float widthScale = max(0.1, uScanGlow);','    float sigma = max(0.001, 0.18 * widthScale * uScanSoftness);','    float sigmaA = sigma * 2.0;','    float combinedPulse = 0.0;','    float combinedAura = 0.0;','    float cycle = dur + del;','    float tCycle = mod(iTime, cycle);','    float scanPhase = clamp((tCycle - del) / dur, 0.0, 1.0);','    float phase = scanPhase;',
+            '    if (uScanDirection > 0.5 && uScanDirection < 1.5) {','      phase = 1.0 - phase;','    } else if (uScanDirection > 1.5) {','      float t2 = mod(max(0.0, iTime - del), 2.0 * dur);','      phase = (t2 < dur) ? (t2 / dur) : (1.0 - (t2 - dur) / dur);','    }',
+            '    float scanZ = phase * scanZMax;','    float dz = abs(hit.z - scanZ);','    float lineBand = exp(-0.5 * (dz * dz) / (sigma * sigma));',
+            '    float taper = clamp(uPhaseTaper, 0.0, 0.49);','    float headW = taper;','    float tailW = taper;','    float headFade = smoother01(0.0, headW, phase);','    float tailFade = 1.0 - smoother01(1.0 - tailW, 1.0, phase);','    float phaseWindow = headFade * tailFade;','    float pulseBase = lineBand * phaseWindow;','    combinedPulse += pulseBase * clamp(uScanOpacity, 0.0, 1.0);',
+            '    float auraBand = exp(-0.5 * (dz * dz) / (sigmaA * sigmaA));','    combinedAura += (auraBand * 0.25) * phaseWindow * clamp(uScanOpacity, 0.0, 1.0);',
+            '    for (int i = 0; i < MAX_SCANS; i++) {','      if (float(i) >= uScanCount) break;','      float tActiveI = iTime - uScanStarts[i];','      float phaseI = clamp(tActiveI / dur, 0.0, 1.0);','      if (uScanDirection > 0.5 && uScanDirection < 1.5) {','        phaseI = 1.0 - phaseI;','      } else if (uScanDirection > 1.5) {','        phaseI = (phaseI < 0.5) ? (phaseI * 2.0) : (1.0 - (phaseI - 0.5) * 2.0);','      }',
+            '      float scanZI = phaseI * scanZMax;','      float dzI = abs(hit.z - scanZI);','      float lineBandI = exp(-0.5 * (dzI * dzI) / (sigma * sigma));','      float headFadeI = smoother01(0.0, headW, phaseI);','      float tailFadeI = 1.0 - smoother01(1.0 - tailW, 1.0, phaseI);','      float phaseWindowI = headFadeI * tailFadeI;','      combinedPulse += lineBandI * phaseWindowI * clamp(uScanOpacity, 0.0, 1.0);',
+            '      float auraBandI = exp(-0.5 * (dzI * dzI) / (sigmaA * sigmaA));','      combinedAura += (auraBandI * 0.25) * phaseWindowI * clamp(uScanOpacity, 0.0, 1.0);','    }',
+            '  float lineVis = lineMask;','  vec3 gridCol = uLinesColor * lineVis * fade;','  vec3 scanCol = uScanColor * combinedPulse;','  vec3 scanAura = uScanColor * combinedAura;','    color = gridCol + scanCol + scanAura;',
+            '  float n = fract(sin(dot(gl_FragCoord.xy + vec2(iTime * 123.4), vec2(12.9898,78.233))) * 43758.5453123);','  color += (n - 0.5) * uNoise;','  color = clamp(color, 0.0, 1.0);',
+            '  float alpha = clamp(max(lineVis, combinedPulse), 0.0, 1.0);',
+            '  float gx = 1.0 - smoothstep(tx * 2.0, tx * 2.0 + aax * 2.0, ax);','  float gy = 1.0 - smoothstep(ty * 2.0, ty * 2.0 + aay * 2.0, ay);','  float halo = max(gx, gy) * fade;','  alpha = max(alpha, halo * clamp(uBloomOpacity, 0.0, 1.0));','  fragColor = vec4(color, alpha);','}',
+            'void main(){','  vec4 c;','  mainImage(c, vUv * iResolution.xy);','  gl_FragColor = c;','}'
+        ].join('\n');
+
+        function srgbColor(hex) { var c = new THREE.Color(hex); return c.convertSRGBToLinear(); }
+        function smoothDampVec2(current, target, velocity, smoothTime, dt) {
+            var out = current.clone(); smoothTime = Math.max(0.0001, smoothTime);
+            var omega = 2 / smoothTime; var x = omega * dt; var exp = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+            var changeX = current.x - target.x; var changeY = current.y - target.y;
+            var tempX = (velocity.x + omega * changeX) * dt; var tempY = (velocity.y + omega * changeY) * dt;
+            velocity.x = (velocity.x - omega * tempX) * exp; velocity.y = (velocity.y - omega * tempY) * exp;
+            out.x = target.x + (changeX + tempX) * exp; out.y = target.y + (changeY + tempY) * exp;
+            var origMinusCurrentX = target.x - current.x; var origMinusCurrentY = target.y - current.y;
+            var outMinusOrigX = out.x - target.x; var outMinusOrigY = out.y - target.y;
+            if ((origMinusCurrentX * outMinusOrigX + origMinusCurrentY * outMinusOrigY) > 0) { out.x = target.x; out.y = target.y; velocity.x = 0; velocity.y = 0; }
+            return out;
+        }
+        function smoothDampFloat(current, target, velRef, smoothTime, dt) {
+            smoothTime = Math.max(0.0001, smoothTime);
+            var omega = 2 / smoothTime; var x = omega * dt; var exp = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+            var change = current - target; var temp = (velRef.v + omega * change) * dt;
+            velRef.v = (velRef.v - omega * temp) * exp; var out = target + (change + temp) * exp;
+            var origMinusCurrent = target - current; var outMinusOrig = out - target;
+            if (origMinusCurrent * outMinusOrig > 0) { out = target; velRef.v = 0; }
+            return { value: out, v: velRef.v };
+        }
+
+        try {
+            var config = {
+                sensitivity: 0.55, lineThickness: 1, linesColor: '#4f46e5', scanColor: '#a5b4fc', scanOpacity: 0.35, gridScale: 0.16, lineStyle: 0, lineJitter: 0.06, scanDirection: 2, noiseIntensity: 0.012, scanGlow: 0.5, scanSoftness: 2, scanPhaseTaper: 0.9, scanDuration: 2.4, scanDelay: 2.0
+            };
+            var s = THREE.MathUtils.clamp(config.sensitivity, 0, 1);
+            var skewScale = THREE.MathUtils.lerp(0.06, 0.2, s);
+            var tiltScale = THREE.MathUtils.lerp(0.12, 0.3, s);
+            var yawScale = THREE.MathUtils.lerp(0.1, 0.28, s);
+            var smoothTime = THREE.MathUtils.lerp(0.45, 0.12, s);
+            var yBoost = THREE.MathUtils.lerp(1.2, 1.6, s);
+
+            var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            renderer.autoClear = false;
+            renderer.setClearColor(0x000000, 0);
+            bgContainer.appendChild(renderer.domElement);
+
+            var uniforms = {
+                iResolution: { value: new THREE.Vector3(window.innerWidth, window.innerHeight, renderer.getPixelRatio()) },
+                iTime: { value: 0 },
+                uSkew: { value: new THREE.Vector2(0, 0) },
+                uTilt: { value: 0 }, uYaw: { value: 0 },
+                uLineThickness: { value: config.lineThickness },
+                uLinesColor: { value: srgbColor(config.linesColor) },
+                uScanColor: { value: srgbColor(config.scanColor) },
+                uGridScale: { value: config.gridScale },
+                uLineStyle: { value: config.lineStyle },
+                uLineJitter: { value: config.lineJitter },
+                uScanOpacity: { value: config.scanOpacity },
+                uNoise: { value: config.noiseIntensity },
+                uBloomOpacity: { value: 0 },
+                uScanGlow: { value: config.scanGlow },
+                uScanSoftness: { value: config.scanSoftness },
+                uPhaseTaper: { value: config.scanPhaseTaper },
+                uScanDuration: { value: config.scanDuration },
+                uScanDelay: { value: config.scanDelay },
+                uScanDirection: { value: config.scanDirection },
+                uScanStarts: { value: new Array(8).fill(0) },
+                uScanCount: { value: 0 }
+            };
+
+            var material = new THREE.ShaderMaterial({ uniforms: uniforms, vertexShader: vert, fragmentShader: frag, transparent: true, depthWrite: false, depthTest: false });
+            var scene = new THREE.Scene();
+            var camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+            var quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+            scene.add(quad);
+
+            function onResize() { renderer.setSize(window.innerWidth, window.innerHeight); uniforms.iResolution.value.set(window.innerWidth, window.innerHeight, renderer.getPixelRatio()); }
+            window.addEventListener('resize', onResize);
+
+            var lookTarget = new THREE.Vector2(0, 0); var lookCurrent = new THREE.Vector2(0, 0); var lookVel = new THREE.Vector2(0, 0);
+            var tiltTarget = 0, tiltCurrent = 0, tiltVel = { v: 0 };
+            var yawTarget = 0, yawCurrent = 0, yawVel = { v: 0 };
+            var leaveTimer = null;
+
+            function onMove(e) { if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; } lookTarget.set((e.clientX / window.innerWidth) * 2 - 1, -((e.clientY / window.innerHeight) * 2 - 1)); }
+            function onLeave() { if (leaveTimer) clearTimeout(leaveTimer); leaveTimer = window.setTimeout(function() { lookTarget.set(0, 0); tiltTarget = 0; yawTarget = 0; }, 250); }
+            window.addEventListener('mousemove', onMove); document.documentElement.addEventListener('mouseleave', onLeave);
+
+            var last = performance.now();
+            function tick() {
+                var now = performance.now(); var dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;
+                lookCurrent.copy(smoothDampVec2(lookCurrent, lookTarget, lookVel, smoothTime, dt));
+                var tiltSm = smoothDampFloat(tiltCurrent, tiltTarget, tiltVel, smoothTime, dt); tiltCurrent = tiltSm.value;
+                var yawSm = smoothDampFloat(yawCurrent, yawTarget, yawVel, smoothTime, dt); yawCurrent = yawSm.value;
+                uniforms.uSkew.value.set(lookCurrent.x * skewScale, -lookCurrent.y * yBoost * skewScale);
+                uniforms.uTilt.value = tiltCurrent * tiltScale;
+                uniforms.uYaw.value = THREE.MathUtils.clamp(yawCurrent * yawScale, -0.6, 0.6);
+                uniforms.iTime.value = now / 1000;
+                renderer.clear(true, true, true);
+                renderer.render(scene, camera);
+                requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        } catch (err) { bgContainer.style.display = 'none'; }
+    })();
+</script>
+</body>
+</html>

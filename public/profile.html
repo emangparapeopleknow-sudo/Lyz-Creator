@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LyzCreator - Profil</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root { --bg-dark: #070b14; --card-bg: #111625; --card-border: #232c45; --primary: #7f5af0; --text-main: #ffffff; --text-muted: #8b94b0; --danger: #ff4757; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; padding-bottom: 80px; transition: background 0.3s, color 0.3s; }
+
+    body.light-mode {
+        --bg-dark: #f0f2f5; --card-bg: #ffffff; --card-border: #d1d5db; --text-main: #111827; --text-muted: #6b7280;
+    }
+    body.light-mode .navbar { background: var(--bg-dark); border-bottom-color: var(--card-border); }
+    body.light-mode .nav-left a, body.light-mode .logo { color: var(--text-main); }
+    body.light-mode .menu-item { color: var(--text-main); }
+    body.light-mode .menu-item:hover { background: rgba(0,0,0,0.05); }
+    body.light-mode .balance-preview { background: rgba(127,90,240,0.1); }
+
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--card-border); background: var(--bg-dark); position: sticky; top: 0; z-index: 100; }
+    .nav-left { display: flex; align-items: center; gap: 15px; }
+    .nav-left a { color: var(--text-main); text-decoration: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; }
+    .logo { font-size: 20px; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .nav-right { display: flex; align-items: center; gap: 15px; }
+    .balance-preview { display: flex; align-items: center; gap: 8px; background: rgba(127, 90, 240, 0.1); border: 1px solid var(--primary); padding: 8px 15px; border-radius: 20px; font-size: 13px; font-weight: 700; color: var(--primary); cursor: pointer; text-decoration: none; }
+    .btn-premium { background: linear-gradient(135deg, #d4af37 0%, #f1c40f 100%); color: #000; padding: 8px 15px; border-radius: 20px; font-size: 13px; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 5px; }
+
+    .container { padding: 20px; max-width: 600px; margin: 0 auto; }
+    .profile-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 30px 20px; text-align: center; margin-bottom: 20px; }
+    .avatar { width: 80px; height: 80px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; color: #fff; margin: 0 auto 15px; }
+    .profile-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 5px; }
+    .profile-card p { font-size: 14px; color: var(--text-muted); margin-bottom: 15px; }
+    .tier-badge { display: inline-block; background: rgba(127, 90, 240, 0.2); color: var(--primary); padding: 6px 15px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+    
+    .menu-list { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; overflow: hidden; }
+    .menu-item { display: flex; align-items: center; gap: 15px; padding: 18px 20px; border-bottom: 1px solid var(--card-border); text-decoration: none; color: var(--text-main); font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item:hover { background: rgba(127, 90, 240, 0.05); }
+    .menu-item span:first-child { font-size: 20px; }
+    .text-danger { color: var(--danger); }
+
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: 0.3s; }
+    .modal-overlay.active { opacity: 1; visibility: visible; }
+    .modal-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 25px; width: 90%; max-width: 400px; }
+    .modal-box h3 { color: var(--primary); margin-bottom: 20px; text-align: center; }
+    
+    .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--card-border); }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-row label { font-size: 14px; font-weight: 600; }
+    .setting-row select, .setting-row .btn-toggle { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg-dark); color: var(--text-main); font-size: 13px; outline: none; cursor: pointer; }
+    .setting-row .btn-toggle { width: 40px; height: 24px; border-radius: 12px; background: #555; position: relative; border: none; }
+    .setting-row .btn-toggle.active { background: var(--primary); }
+    .setting-row .btn-toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: 0.2s; }
+    .setting-row .btn-toggle.active::after { left: 18px; }
+
+    .modal-box button.close-btn { margin-top: 20px; width: 100%; padding: 12px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-weight: bold; cursor: pointer; }
+
+    .cs-container { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .cs-main-btn { width: 50px; height: 50px; border-radius: 50%; background: var(--primary); color: #fff; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(127, 90, 240, 0.4); }
+    .cs-menu { display: none; flex-direction: column; gap: 10px; }
+    .cs-menu.active { display: flex; }
+    .cs-item { width: 40px; height: 40px; border-radius: 50%; background: var(--card-bg); border: 1px solid var(--card-border); color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="nav-left">
+        <a href="creator.html">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </a>
+        <span class="logo" data-lang="profil">Profil</span>
+    </div>
+    <div class="nav-right">
+        <div class="balance-preview" onclick="window.location.href='history.html'">
+            💰 <span id="navBalance">Rp 0</span>
+        </div>
+        <a href="premium.html" class="btn-premium" data-lang="tombolPremium">👑 Premium</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="profile-card">
+        <div class="avatar" id="userAvatar">L</div>
+        <h2 id="userName">Memuat...</h2>
+        <p id="userEmail">-</p>
+        <span class="tier-badge" id="userTier">FREE</span>
+    </div>
+
+    <div class="menu-list">
+        <a href="history.html" class="menu-item">
+            <span>⏱️</span> <span data-lang="riwayatSaldo">Riwayat & Saldo</span>
+        </a>
+        <a href="ubah-password.html" class="menu-item">
+            <span>🔒</span> <span data-lang="ubahPassword">Ubah Password</span>
+        </a>
+        <div class="menu-item" onclick="toggleSettings()">
+            <span>⚙️</span> <span data-lang="pengaturan">Pengaturan</span>
+        </div>
+        <a href="privacy.html" class="menu-item">
+            <span>🛡️</span> <span data-lang="kebijakanPrivasi">Kebijakan Privasi</span>
+        </a>
+        <div class="menu-item text-danger" onclick="logout()">
+            <span>🚪</span> <span data-lang="keluarAkun">Keluar Akun</span>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="settingsModal">
+    <div class="modal-box">
+        <h3 data-lang="pengaturan">Pengaturan</h3>
+        
+        <div class="setting-row">
+            <label data-lang="tema">Tema</label>
+            <button class="btn-toggle" id="themeToggle" onclick="toggleTheme()"></button>
+        </div>
+        
+        <div class="setting-row">
+            <label data-lang="bahasa">Bahasa</label>
+            <select id="langSelect" onchange="changeLanguage()">
+                <option value="id">Indonesia</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+        
+        <div class="setting-row">
+            <label data-lang="versiWebsite">Versi Website</label>
+            <span style="font-size:13px; color: var(--text-muted);">v0.0.2</span>
+        </div>
+        
+        <div class="setting-row" onclick="showAbout()" style="cursor:pointer;">
+            <label data-lang="tentang">Tentang</label>
+            <span style="font-size:13px; color: var(--text-muted);">LyzCreator</span>
+        </div>
+        
+        <button class="close-btn" onclick="toggleSettings()" data-lang="tutup">Tutup</button>
+    </div>
+</div>
+
+<div class="cs-container">
+    <div class="cs-menu" id="csMenu">
+        <a href="https://t.me/LyzCs_bot" target="_blank" class="cs-item">✈️</a>
+        <a href="https://instagram.com/lyz_creator" target="_blank" class="cs-item">📸</a>
+        <a href="https://tiktok.com/@lyz_creator" target="_blank" class="cs-item">🎵</a>
+    </div>
+    <button class="cs-main-btn" onclick="document.getElementById('csMenu').classList.toggle('active')">💬</button>
+</div>
+
+<script src="alert.js"></script>
+<script src="lang.js"></script>
+<script>
+    const API_BASE = window.location.origin + '/api';
+    function getToken() { return localStorage.getItem('lyz_token'); }
+    function authHeaders() { return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${getToken()}` }; }
+
+    async function loadProfile() {
+        if (!getToken()) { window.location.href = 'login.html'; return; }
+        try {
+            const res = await fetch(`${API_BASE}/auth?action=me`, { headers: authHeaders() });
+            if (res.status === 401 || res.status === 403) { window.location.href = 'login.html'; return; }
+            const data = await res.json();
+            
+            document.getElementById('userName').innerText = data.name || 'User';
+            document.getElementById('userEmail').innerText = data.email;
+            document.getElementById('userTier').innerText = (data.tier || 'free').toUpperCase();
+            document.getElementById('userAvatar').innerText = (data.name || 'U').charAt(0).toUpperCase();
+            
+            if (data.balance !== undefined) {
+                document.getElementById('navBalance').innerText = `Rp ${data.balance.toLocaleString('id-ID')}`;
+            }
+        } catch (e) { 
+            window.showAlert('Error', getTranslation('alertErrorProfil')); 
+        }
+    }
+
+    function toggleSettings() {
+        document.getElementById('settingsModal').classList.toggle('active');
+    }
+
+    function toggleTheme() {
+        const isLight = document.body.classList.toggle('light-mode');
+        const toggleBtn = document.getElementById('themeToggle');
+        toggleBtn.classList.toggle('active', isLight);
+        localStorage.setItem('lyz_theme', isLight ? 'light' : 'dark');
+    }
+
+    function changeLanguage() {
+        const lang = document.getElementById('langSelect').value;
+        applyLanguage(lang);
+    }
+
+    function showAbout() {
+        window.showAlert(getTranslation('alertTentang'), getTranslation('tentangTeks'));
+    }
+
+    function logout() {
+        localStorage.removeItem('lyz_token');
+        localStorage.removeItem('lyz_user');
+        localStorage.removeItem('lyz_session');
+        window.location.href = 'login.html';
+    }
+
+    function loadPreferences() {
+        const savedTheme = localStorage.getItem('lyz_theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            document.getElementById('themeToggle').classList.add('active');
+        }
+        
+        const savedLang = localStorage.getItem('lyz_lang') || 'id';
+        document.getElementById('langSelect').value = savedLang;
+        applyLanguage(savedLang);
+    }
+
+    window.onload = () => {
+        loadProfile();
+        loadPreferences();
+    };
+</script>
+</body>
+</html>

@@ -1,0 +1,3044 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" id="meta-viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<script>
+    (function () {
+      var isMobile = ('ontouchstart' in window || navigator.maxTouchPoints > 0 || window.matchMedia('(pointer: coarse)').matches);
+      if (isMobile) {
+        var mv = document.getElementById('meta-viewport');
+        if (mv) mv.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+      }
+    })();
+</script>
+<title>Premium Store - LyzCreator</title>
+<link rel="stylesheet" href="css/themes.css">
+<script>window.__GLOBAL_THEME__ = 'oranye-energik';</script>
+<script src="js/global-theme.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root {
+      --bg-body: #0b0f1a;
+      --bg-surface: #0f172a;
+      --text-main: #e2e8f0;
+      --text-dim: #94a3b8;
+      --border-line: #1e293b;
+      --nav-glass: rgba(15, 23, 42, 0.85);
+      --btn-hover: #1e293b;
+      --accent-blue: #7f5af0;
+      --accent-blue-hover: #6a4bd8;
+    }
+    .light-mode {
+      --bg-body: #f8fafc;
+      --bg-surface: #ffffff;
+      --text-main: #0f172a;
+      --text-dim: #64748b;
+      --border-line: #e2e8f0;
+      --nav-glass: rgba(255, 255, 255, 0.9);
+      --btn-hover: #f1f5f9;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg-body); color: var(--text-main); overflow-x: hidden; transition: background 0.3s, color 0.3s; }
+    a { text-decoration: none; color: inherit; }
+    .app-wrapper { min-height: 100vh; padding-bottom: 90px; max-width: 100%; margin: 0 auto; }
+
+    /* HEADER */
+    .top-header { background: var(--bg-surface); padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-line); }
+    .brand-title { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.5px; }
+    .brand-word-store { color: var(--accent-blue); animation: storePulseGlow 2.4s infinite; }
+    .brand-word-shop { color: #fff; animation: shopPulseGlow 2.4s infinite 1.2s; }
+    @keyframes storePulseGlow { 0%,100% { text-shadow: 0 0 4px #fff, 0 0 10px rgba(255,255,255,.35); } 50% { text-shadow: 0 0 10px #fff, 0 0 22px #fff, 0 0 34px rgba(255,255,255,.55); } }
+    @keyframes shopPulseGlow { 0%,100% { text-shadow: 0 0 4px var(--accent-blue), 0 0 10px var(--glow, rgba(127,90,240,.35)); } 50% { text-shadow: 0 0 10px var(--accent-blue), 0 0 22px var(--accent-blue), 0 0 34px var(--glow, rgba(127,90,240,.35)); } }
+
+    .header-right { display: flex; align-items: center; gap: 10px; }
+    .balance-pill { display: flex; align-items: center; gap: 10px; background: var(--bg-surface); border: 1px solid var(--border-line); border-radius: 12px; padding: 6px 10px 6px 14px; }
+    .balance-amount { font-weight: 700; font-size: 0.95rem; line-height: 1.1; }
+    .balance-label { font-size: 0.65rem; color: #22c55e; }
+    .deposit-btn { background: var(--accent-blue); border: none; border-radius: 8px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.05rem; cursor: pointer; }
+    .deposit-btn:hover { background: var(--accent-blue-hover); }
+
+    /* SEARCH & KATEGORI */
+    .search-bar-wrap { padding: 14px 14px 0; }
+    .search-bar-inner { display: flex; align-items: center; gap: 10px; background: var(--bg-surface); border: 1px solid var(--border-line); border-radius: 12px; padding: 10px 14px; }
+    .search-bar-icon { color: var(--text-dim); font-size: 0.95rem; }
+    .search-bar-input { flex: 1; background: transparent; border: none; outline: none; color: var(--text-main); font-size: 0.88rem; }
+    .category-scroll { display: flex; gap: 10px; padding: 14px; overflow-x: auto; scrollbar-width: none; margin-bottom: 0; }
+    .category-scroll::-webkit-scrollbar { display: none; }
+    .cat-btn { background: var(--bg-surface); border: 1px solid var(--border-line); color: var(--text-dim); padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .cat-btn.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
+
+    /* GRID PRODUK */
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 8px; }
+    .product-item { display: flex; flex-direction: column; background: var(--bg-surface); border: 1px solid var(--border-line); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.25); transition: transform .2s, box-shadow .2s; }
+    .product-item:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+    .prod-imgwrap { width: 100%; aspect-ratio: 1/1; position: relative; overflow: hidden; background: rgba(255,255,255,.04); }
+    .product-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .prod-badges { position: absolute; top: 8px; left: 8px; z-index: 2; display: flex; flex-direction: column; gap: 4px; }
+    .popular-badge { background: var(--accent-blue); color: #fff; font-size: .6rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; text-transform: uppercase; }
+    .stock-badge { background: #10b981; color: #fff; font-size: .6rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; }
+    .prod-badges-bottom { position: absolute; bottom: 8px; left: 8px; z-index: 2; }
+    .promo-badge { background: linear-gradient(135deg, #f97316, #ef4444); color: #fff; font-size: .6rem; font-weight: 800; padding: 3px 8px; border-radius: 20px; text-transform: uppercase; }
+
+    .prod-body { display: flex; flex-direction: column; gap: 6px; padding: 10px 11px 11px; }
+    .prod-toprow { display: flex; justify-content: space-between; gap: 6px; }
+    .prod-name { font-size: .8rem; font-weight: 700; line-height: 1.3; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prod-rating { display: flex; align-items: center; gap: 2px; font-size: .68rem; font-weight: 700; color: #f59e0b; }
+    .prod-metarow { display: flex; align-items: center; gap: 4px; font-size: .66rem; color: var(--text-dim); }
+    .prod-price-row { display: flex; flex-direction: column; gap: 1px; }
+    .prod-price-label { font-size: .6rem; font-weight: 700; text-transform: uppercase; color: var(--text-dim); }
+    .prod-price-val { font-size: .85rem; font-weight: 800; color: var(--accent-blue); }
+    .prod-price-row-discount { gap: 2px; }
+    .prod-price-discount-top { display: flex; align-items: baseline; gap: 5px; }
+    .prod-discount-pct { background: rgba(239,68,68,.15); color: #ef4444; font-size: .58rem; font-weight: 800; padding: 1px 5px; border-radius: 6px; }
+    .prod-price-original { font-size: .62rem; font-weight: 600; color: var(--text-dim); text-decoration: line-through; }
+
+    .prod-actions-row { display: flex; gap: 6px; margin-top: 2px; }
+    .prod-btn-detail, .prod-btn-buy { flex: 1; border: none; border-radius: 9px; padding: 7px 6px; font-size: .68rem; font-weight: 700; text-align: center; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; transition: filter .15s; }
+    .prod-btn-detail { background: var(--bg-body); border: 1px solid var(--border-line); color: var(--text-dim); }
+    .prod-btn-detail:hover { filter: brightness(1.15); color: var(--text-main); }
+    .prod-btn-buy { background: var(--accent-blue); color: #fff; }
+    .prod-btn-buy:hover { filter: brightness(1.1); }
+
+    /* BOTTOM NAV */
+    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; background: var(--nav-glass); backdrop-filter: blur(10px); border-top: 1px solid var(--border-line); display: flex; justify-content: space-around; padding: 10px 0 calc(15px + env(safe-area-inset-bottom, 0px)); z-index: 1000; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-dim); font-size: .7rem; font-weight: 600; }
+    .nav-item i { font-size: 1.3rem; }
+    .nav-item.active { color: var(--accent-blue); }
+
+    /* MODAL */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.8); z-index: 2000; display: none; justify-content: center; align-items: center; padding: 20px; }
+    .modal-overlay.active { display: flex; }
+    .modal-box { background: var(--bg-surface); border: 1px solid var(--border-line); border-radius: 20px; padding: 25px; width: 100%; max-width: 400px; text-align: center; }
+    .modal-box h3 { color: var(--accent-blue); margin-bottom: 15px; }
+    .modal-box p { font-size: 14px; color: var(--text-dim); line-height: 1.6; margin-bottom: 20px; text-align: left; white-space: pre-line; }
+    .modal-box button { width: 100%; padding: 12px; border: none; border-radius: 10px; background: var(--accent-blue); color: #fff; font-weight: bold; cursor: pointer; }
+
+    @media (max-width: 767px) {
+      .prod-body { padding: 6px 6px 7px; gap: 3px; }
+      .prod-name { font-size: .68rem; }
+      .prod-price-val { font-size: .76rem; }
+      .prod-actions-row { flex-direction: column; gap: 4px; margin-top: 1px; }
+      .prod-btn-detail, .prod-btn-buy { padding: 5px 3px; font-size: .6rem; border-radius: 7px; }
+      .popular-badge, .stock-badge, .promo-badge { font-size: .5rem; padding: 2px 6px; }
+    }
+
+    .stock-badge-unlimited { background: #10b981; }
+    .stock-badge-empty { background: #64748b; }
+    .prod-sold { color: var(--text-dim); font-size: .66rem; }
+    .prod-sold-sep { color: var(--text-dim); font-size: .66rem; }
+    .prod-price-val.prod-price-discounted { color: var(--accent-blue); }
+    .prod-detail-overlay { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.8); align-items: center; justify-content: center; padding: 20px; }
+    .prod-detail-overlay.show { display: flex; }
+    .prod-detail-card { background: var(--bg-surface); border: 1px solid var(--border-line); border-radius: 20px; width: 100%; max-width: 400px; overflow: hidden; position: relative; }
+    .prod-detail-close { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,.55); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; z-index: 2; }
+    .prod-detail-imgwrap { width: 100%; aspect-ratio: 1/1; background: rgba(255,255,255,.04); }
+    .prod-detail-imgwrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .prod-detail-body { padding: 16px; }
+    .prod-detail-toprow { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .prod-detail-name { font-weight: 800; font-size: 1rem; }
+    .prod-detail-rating { color: #f59e0b; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+    .prod-detail-price { color: var(--accent-blue); font-weight: 800; margin: 8px 0; }
+    .prod-detail-desc { font-size: .8rem; color: var(--text-dim); line-height: 1.6; white-space: pre-line; }
+</style>
+</head>
+<body>
+
+<div class="app-wrapper">
+    <!-- HEADER -->
+    <header class="top-header">
+        <div class="brand-wrap">
+            <span class="brand-title"><span class="brand-word-store">Premium</span> <span class="brand-word-shop">Store</span></span>
+        </div>
+        <div class="header-right">
+            <a href="history.html" class="balance-pill" style="text-decoration:none;">
+                <div>
+                    <div class="balance-amount">Rp <span id="navBalance">0</span></div>
+                    <div class="balance-label">Saldo Kamu</div>
+                </div>
+                <div class="deposit-btn"><i class="bi bi-wallet2"></i></div>
+            </a>
+        </div>
+    </header>
+
+    <!-- SEARCH -->
+    <div class="search-bar-wrap">
+        <div class="search-bar-inner">
+            <i class="bi bi-search search-bar-icon"></i>
+            <input type="text" id="productSearch" class="search-bar-input" placeholder="Cari produk..." autocomplete="off">
+        </div>
+    </div>
+
+    <!-- KATEGORI -->
+        <div class="category-scroll" id="categoryTabs">
+        <button class="cat-btn active" data-filter="all">Semua</button>
+        <button class="cat-btn" data-filter="akun">Akun Premium</button>
+        <button class="cat-btn" data-filter="panel">Panel</button>
+        <button class="cat-btn" data-filter="script_bot">Script Bot</button>
+        <button class="cat-btn" data-filter="nokos">Nokos</button>
+        <button class="cat-btn" data-filter="apkprem">Apk Premium</button>
+        <button class="cat-btn" data-filter="smm_sosmed">Suntik Sosmed</button>
+        <button class="cat-btn" data-filter="bot_whatsapp">Bot WhatsApp</button>
+        <button class="cat-btn" data-filter="sewa_website_script_website">Sewa Website/Script</button>
+        <button class="cat-btn" data-filter="lainnya">Lainnya</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+<div class="product-item" data-category="akun">
+            <div class="prod-imgwrap">
+                <div class="prod-badges"><span class="popular-badge">Populer</span><span class="stock-badge">Tersedia</span></div>
+                <div class="prod-badges-bottom"><span class="promo-badge">Promo</span></div>
+                <img class="product-img" src="https://via.placeholder.com/300x300/1e3a8a/ffffff?text=Premium" alt="Premium">
+            </div>
+            <div class="prod-body">
+                <div class="prod-toprow"><span class="prod-name">Akses Premium 1 Bulan</span></div>
+                <div class="prod-metarow"><span class="prod-rating"><i class="bi bi-star-fill"></i> 5.0</span> · <span>20 terjual</span></div>
+                <div class="prod-price-row prod-price-row-discount">
+                    <div class="prod-price-discount-top"><span class="prod-price-val">Rp 17.000</span><span class="prod-discount-pct">-11%</span></div>
+                    <span class="prod-price-original">Rp 19.000</span>
+                </div>
+                <div class="prod-actions-row">
+                    <button class="prod-btn-detail" onclick="openDetail('Akses Premium', 'Fitur: Mode Pro AI, Upload 5 File, Tema Chat.')"><i class="bi bi-info-circle"></i> Detail</button>
+                    <button class="prod-btn-buy" onclick="goProduk('Akses Premium', 17000, 'tier', 'pro', '')">Beli</button>
+                </div>
+            </div>
+        </div>
+<div class="product-item" data-category="akun">
+            <div class="prod-imgwrap">
+                <div class="prod-badges"><span class="popular-badge">Populer</span><span class="stock-badge">Tersedia</span></div>
+                <div class="prod-badges-bottom"><span class="promo-badge">Promo</span></div>
+                <img class="product-img" src="https://via.placeholder.com/300x300/4c1d95/ffffff?text=VIP" alt="VIP">
+            </div>
+            <div class="prod-body">
+                <div class="prod-toprow"><span class="prod-name">Akses VIP 1 Bulan</span></div>
+                <div class="prod-metarow"><span class="prod-rating"><i class="bi bi-star-fill"></i> 5.0</span> · <span>15 terjual</span></div>
+                <div class="prod-price-row prod-price-row-discount">
+                    <div class="prod-price-discount-top"><span class="prod-price-val">Rp 24.000</span><span class="prod-discount-pct">-11%</span></div>
+                    <span class="prod-price-original">Rp 27.000</span>
+                </div>
+                <div class="prod-actions-row">
+                    <button class="prod-btn-detail" onclick="openDetail('Akses VIP', 'Fitur: Semua Premium, Bot WA/TG, Upload 10 File, Tema Lebih Banyak.')"><i class="bi bi-info-circle"></i> Detail</button>
+                    <button class="prod-btn-buy" onclick="goProduk('Akses VIP', 24000, 'tier', 'vip', '')">Beli</button>
+                </div>
+            </div>
+        </div>
+<div class="product-item" data-category="akun">
+            <div class="prod-imgwrap">
+                <div class="prod-badges"><span class="popular-badge">Populer</span><span class="stock-badge">Tersedia</span></div>
+                <div class="prod-badges-bottom"><span class="promo-badge">Promo</span></div>
+                <img class="product-img" src="https://via.placeholder.com/300x300/78350f/ffffff?text=VVIP" alt="VVIP">
+            </div>
+            <div class="prod-body">
+                <div class="prod-toprow"><span class="prod-name">Akses VVIP 1 Bulan</span></div>
+                <div class="prod-metarow"><span class="prod-rating"><i class="bi bi-star-fill"></i> 5.0</span> · <span>10 terjual</span></div>
+                <div class="prod-price-row prod-price-row-discount">
+                    <div class="prod-price-discount-top"><span class="prod-price-val">Rp 40.000</span><span class="prod-discount-pct">-11%</span></div>
+                    <span class="prod-price-original">Rp 45.000</span>
+                </div>
+                <div class="prod-actions-row">
+                    <button class="prod-btn-detail" onclick="openDetail('Akses VVIP', 'Fitur: Semua VIP, Upload 12 File, Diskon 14%.')"><i class="bi bi-info-circle"></i> Detail</button>
+                    <button class="prod-btn-buy" onclick="goProduk('Akses VVIP', 40000, 'tier', 'vvip', '')">Beli</button>
+                </div>
+            </div>
+        </div>
+<div class="product-item" data-category="akun">
+            <div class="prod-imgwrap">
+                <div class="prod-badges"><span class="popular-badge">Populer</span><span class="stock-badge">Tersedia</span></div>
+                <div class="prod-badges-bottom"><span class="promo-badge">Promo</span></div>
+                <img class="product-img" src="https://via.placeholder.com/300x300/581c87/ffffff?text=King+VVIP" alt="King VVIP">
+            </div>
+            <div class="prod-body">
+                <div class="prod-toprow"><span class="prod-name">Akses King VVIP 1 Bulan</span></div>
+                <div class="prod-metarow"><span class="prod-rating"><i class="bi bi-star-fill"></i> 5.0</span> · <span>3 terjual</span></div>
+                <div class="prod-price-row prod-price-row-discount">
+                    <div class="prod-price-discount-top"><span class="prod-price-val">Rp 87.000</span><span class="prod-discount-pct">-11%</span></div>
+                    <span class="prod-price-original">Rp 98.000</span>
+                </div>
+                <div class="prod-actions-row">
+                    <button class="prod-btn-detail" onclick="openDetail('Akses King VVIP', 'Fitur: Semua VVIP, Diskon 20%, Panel Unlimited Gratis.')"><i class="bi bi-info-circle"></i> Detail</button>
+                    <button class="prod-btn-buy" onclick="goProduk('Akses King VVIP', 87000, 'tier', 'king_vvip', '')">Beli</button>
+                </div>
+            </div>
+        </div>
+<div class="product-item" data-category="panel">
+            <div class="prod-imgwrap">
+                <div class="prod-badges"><span class="popular-badge">Populer</span><span class="stock-badge">Tersedia</span></div>
+                <img class="product-img" src="https://via.placeholder.com/300x300/374151/ffffff?text=Panel" alt="Panel Server">
+            </div>
+            <div class="prod-body">
+                <div class="prod-toprow"><span class="prod-name">Panel Server</span></div>
+                <div class="prod-metarow"><span class="prod-rating"><i class="bi bi-star-fill"></i> 5.0</span> · <span>Pilih paket di halaman panel</span></div>
+                <div class="prod-price-row"><span class="prod-price-label">Mulai dari</span><span class="prod-price-val"></span></div>
+                <div class="prod-actions-row">
+                    <button class="prod-btn-detail" onclick="openDetail('Panel Server', 'Pilih paket RAM dan core di halaman panel. Paket tersedia dari 2GB hingga Unlimited, durasi 1 bulan.')"><i class="bi bi-info-circle"></i> Detail</button>
+                    <button class="prod-btn-buy" onclick="goToPanel()">Beli</button>
+                </div>
+            </div>
+        </div>
+<div class="product-item" data-category="lainnya bot_whatsapp">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+      <div class="prod-badges-bottom">
+        <span class="promo-badge">Promo</span>
+      </div>
+    
+    
+      <img class="product-img" src="uploads/produk-logo/logo-1794133513595-21106.png" alt="SEWA BOT VIP PERMANEN" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">SEWA BOT VIP PERMANEN</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">24 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row prod-price-row-discount">
+        <div class="prod-price-discount-top">
+          <span class="prod-price-val prod-price-discounted">Rp 22.250</span>
+          <span class="prod-discount-pct">-11%</span>
+        </div>
+        <span class="prod-price-original">Rp 25.000</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="SEWA BOT VIP PERMANEN"
+        data-desc="SEWA BOT WHATSAPP VIP PERMANEN TANPA GARANSI
+
+TANPA GARANSI = JIKA BOT TERKENA BANNED MAKA TIDAK BISA CLAIM GARANSI
+
+BENEFIT 
+• Bebas akses bot di group sendiri
+• Bisa atur setlink
+• Bisa atur set welcome/left
+• Bisa atur auto close/open group
+• Semua member otomatis role vip
+• Akses fitur 18+
+• Akses anti limit"
+        data-logo="/uploads/produk-logo/logo-1794133513595-21106.png"
+        data-price="22250"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=SEWA%20BOT%20VIP%20PERMANEN&amp;price=22250&amp;kind=route&amp;target=produk%2FPRD-1794133513612-56295&amp;img=%2Fuploads%2Fproduk-logo%2Flogo-1794133513595-21106.png" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="lainnya bot_whatsapp">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+      <div class="prod-badges-bottom">
+        <span class="promo-badge">Promo</span>
+      </div>
+    
+    
+      <img class="product-img" src="uploads/produk-logo/logo-1794133406358-44831.png" alt="SEWA BOT PERMANEN" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">SEWA BOT PERMANEN</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">3 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row prod-price-row-discount">
+        <div class="prod-price-discount-top">
+          <span class="prod-price-val prod-price-discounted">Rp 13.350</span>
+          <span class="prod-discount-pct">-11%</span>
+        </div>
+        <span class="prod-price-original">Rp 15.000</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="SEWA BOT PERMANEN"
+        data-desc="SEWA BOT WHATSAPP PERMANEN TANPA GARANSI
+
+
+TANPA GARANSI = JIKA BOT TERKENA BANNED MAKA TIDAK BISA CLAIM GARANSI
+
+BENEFIT 
+• Bebas akses bot di group sendiri
+• Bisa atur setlink
+• Bisa atur set welcome/left
+• Bisa atur auto close/open group"
+        data-logo="/uploads/produk-logo/logo-1794133406358-44831.png"
+        data-price="13350"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=SEWA%20BOT%20PERMANEN&amp;price=13350&amp;kind=route&amp;target=produk%2FPRD-1794133406386-91711&amp;img=%2Fuploads%2Fproduk-logo%2Flogo-1794133406358-44831.png" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="lainnya sewa_website_script_website">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+      <div class="prod-badges-bottom">
+        <span class="promo-badge">Promo</span>
+      </div>
+    
+    
+      <img class="product-img" src="uploads/produk-logo/logo-1794124812225-89681.png" alt="SEWA WEB JADIBOT 1 BULAN" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">SEWA WEB JADIBOT 1 BULAN</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">0 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row prod-price-row-discount">
+        <div class="prod-price-discount-top">
+          <span class="prod-price-val prod-price-discounted">Rp 22.250</span>
+          <span class="prod-discount-pct">-11%</span>
+        </div>
+        <span class="prod-price-original">Rp 25.000</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="SEWA WEB JADIBOT 1 BULAN"
+        data-desc="SEWA WEB JADIBOT 1 BULAN
+
+BENEFIT
+• Free vps
+• Free request nama web
+• Free domain"
+        data-logo="/uploads/produk-logo/logo-1794124812225-89681.png"
+        data-price="22250"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=SEWA%20WEB%20JADIBOT%201%20BULAN&amp;price=22250&amp;kind=route&amp;target=produk%2FPRD-1794124623843-31618&amp;img=%2Fuploads%2Fproduk-logo%2Flogo-1794124812225-89681.png" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="lainnya sewa_website_script_website">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+      <div class="prod-badges-bottom">
+        <span class="promo-badge">Promo</span>
+      </div>
+    
+    
+      <img class="product-img" src="uploads/produk-logo/logo-1794124583234-23775.png" alt="SCRIPT WEBSITE JADIBOT" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">SCRIPT WEBSITE JADIBOT</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">0 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row prod-price-row-discount">
+        <div class="prod-price-discount-top">
+          <span class="prod-price-val prod-price-discounted">Rp 1.068.000</span>
+          <span class="prod-discount-pct">-11%</span>
+        </div>
+        <span class="prod-price-original">Rp 1.200.000</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="SCRIPT WEBSITE JADIBOT"
+        data-desc="SCRIPT WEB JADIBOT
+
+BENEFIT
+• Free vps 1 bulan
+• Free instalasi (siap pakai)
+• Free update
+• Free script bot 100% no enc"
+        data-logo="/uploads/produk-logo/logo-1794124583234-23775.png"
+        data-price="1068000"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=SCRIPT%20WEBSITE%20JADIBOT&amp;price=1068000&amp;kind=route&amp;target=produk%2FPRD-1794124583256-12480&amp;img=%2Fuploads%2Fproduk-logo%2Flogo-1794124583234-23775.png" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="lainnya script_bot">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+      <div class="prod-badges-bottom">
+        <span class="promo-badge">Promo</span>
+      </div>
+    
+    
+      <img class="product-img" src="uploads/produk-logo/logo-1790681090331-33429.png" alt="OWNER SCRIPT BOT [Lyz x Rio]" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">OWNER SCRIPT BOT [Lyz x Rio]</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">0 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row prod-price-row-discount">
+        <div class="prod-price-discount-top">
+          <span class="prod-price-val prod-price-discounted">Rp 445.000</span>
+          <span class="prod-discount-pct">-11%</span>
+        </div>
+        <span class="prod-price-original">Rp 500.000</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="OWNER SCRIPT BOT [Lyz x Rio]"
+        data-desc="[OWNER SCRIPT BOT]
+
+(BENEFIT)
+
+free update selamanya
+free setup (siap pakai)
+free request fitur update
+free panel 3 bulan
+free sewa website market 1 tahun (perpanjang web 150k/tahun)
+bisa menjual kembali script dan reseller script bot dan patner script bot"
+        data-logo="/uploads/produk-logo/logo-1790681090331-33429.png"
+        data-price="445000"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=OWNER%20SCRIPT%20BOT%20%5BKayz%20x%20Hutao%5D&amp;price=445000&amp;kind=route&amp;target=produk%2FPRD-1790681090532-47583&amp;img=%2Fuploads%2Fproduk-logo%2Flogo-1790681090331-33429.png" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="lainnya bot_whatsapp">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+      <div class="prod-badges-bottom">
+        <span class="promo-badge">Promo</span>
+      </div>
+    
+    
+      <img class="product-img" src="uploads/produk-logo/logo-1795928149497-65732.png" alt="VIP BOT [PERMANEN]" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">VIP BOT [PERMANEN]</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">5 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row prod-price-row-discount">
+        <div class="prod-price-discount-top">
+          <span class="prod-price-val prod-price-discounted">Rp 35.600</span>
+          <span class="prod-discount-pct">-11%</span>
+        </div>
+        <span class="prod-price-original">Rp 40.000</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="VIP BOT [PERMANEN]"
+        data-desc="[VIP BOT]
+
+(BENEFIT)
+- akses fitur vip
+- akses jadibot anti iklan 
+- akses fitur anti limit
+- akses fitur rch
+- akses 18+ 70%
+- akses remove clothes 3x perhari
+- dan masih banyak lainnya"
+        data-logo="/uploads/produk-logo/logo-1795928149497-65732.png"
+        data-price="35600"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=VIP%20BOT%20%5BPERMANEN%5D&amp;price=35600&amp;kind=route&amp;target=produk%2FPRD-1790677851111-79738&amp;img=%2Fuploads%2Fproduk-logo%2Flogo-1795928149497-65732.png" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="lainnya bot_whatsapp">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+      <div class="prod-badges-bottom">
+        <span class="promo-badge">Promo</span>
+      </div>
+    
+    
+      <img class="product-img" src="uploads/produk-logo/logo-1795928112949-14386.png" alt="VIP BOT [1 BULAN]" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">VIP BOT [1 BULAN]</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">23 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row prod-price-row-discount">
+        <div class="prod-price-discount-top">
+          <span class="prod-price-val prod-price-discounted">Rp 8.900</span>
+          <span class="prod-discount-pct">-11%</span>
+        </div>
+        <span class="prod-price-original">Rp 10.000</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="VIP BOT [1 BULAN]"
+        data-desc="[VIP BOT]
+
+(BENEFIT)
+- akses fitur vip
+- akses jadibot anti iklan 
+- akses fitur anti limit
+- akses fitur rch
+- akses 18+ 70%
+- akses remove clothes 3x perhari
+- dan masih banyak lainnya"
+        data-logo="/uploads/produk-logo/logo-1795928112949-14386.png"
+        data-price="8900"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=VIP%20BOT%20%5B1%20BULAN%5D&amp;price=8900&amp;kind=route&amp;target=produk%2FPRD-1790677792898-20547&amp;img=%2Fuploads%2Fproduk-logo%2Flogo-1795928112949-14386.png" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="lainnya sewa_website_script_website">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+      <div class="prod-badges-bottom">
+        <span class="promo-badge">Promo</span>
+      </div>
+    
+    
+      <img class="product-img" src="uploads/produk-logo/logo-1789220833233-12421.png" alt="SCRIPT WEBSITE" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">SCRIPT WEBSITE</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">0 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row prod-price-row-discount">
+        <div class="prod-price-discount-top">
+          <span class="prod-price-val prod-price-discounted">Rp 534.000</span>
+          <span class="prod-discount-pct">-11%</span>
+        </div>
+        <span class="prod-price-original">Rp 600.000</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="SCRIPT WEBSITE"
+        data-desc="[SCRIPT WEBSITE FREE UPDATE]
+&gt; FREE UPDATE
+&gt; 100% CODE NO ENC
+&gt; FREE SETUP
+&gt; FREE REQ DOMAIN
+&gt; FREE TUTORIAL SETUP"
+        data-logo="/uploads/produk-logo/logo-1789220833233-12421.png"
+        data-price="534000"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=SCRIPT%20WEBSITE&amp;price=534000&amp;kind=route&amp;target=produk%2FPRD-1789220833240-47724&amp;img=%2Fuploads%2Fproduk-logo%2Flogo-1789220833233-12421.png" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="lainnya sewa_website_script_website">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+      <div class="prod-badges-bottom">
+        <span class="promo-badge">Promo</span>
+      </div>
+    
+    
+      <img class="product-img" src="uploads/produk-logo/logo-1789220666436-68339.png" alt="SEWA WEB 1 TAHUN" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">SEWA WEB 1 TAHUN</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">0 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row prod-price-row-discount">
+        <div class="prod-price-discount-top">
+          <span class="prod-price-val prod-price-discounted">Rp 133.500</span>
+          <span class="prod-discount-pct">-11%</span>
+        </div>
+        <span class="prod-price-original">Rp 150.000</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="SEWA WEB 1 TAHUN"
+        data-desc="[JASA SEWA WEBSITE]
+&gt; FREE UPDATE
+&gt; FREE SETUP
+&gt; ONLINE 24 JAM
+&gt; FREE DOMAIN 
+&gt; GARANSI FULL 1 TAHUN
+&gt; BEBAS REQ NAMA DOMAIN"
+        data-logo="/uploads/produk-logo/logo-1789220666436-68339.png"
+        data-price="133500"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=SEWA%20WEB%201%20TAHUN&amp;price=133500&amp;kind=route&amp;target=produk%2FPRD-1789220416426-31313&amp;img=%2Fuploads%2Fproduk-logo%2Flogo-1789220666436-68339.png" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="lainnya">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/produk-logo/logo-1788175851797-18918.jpg" alt="ALIGHT MOTION PREMIUM" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">ALIGHT MOTION PREMIUM</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">5 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 1.000</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="ALIGHT MOTION PREMIUM"
+        data-desc="akun ALIGHT MOTION PREMIUM private 1 tahun"
+        data-logo="/uploads/produk-logo/logo-1788175851797-18918.jpg"
+        data-price="1000"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=ALIGHT%20MOTION%20PREMIUM&amp;price=1000&amp;kind=route&amp;target=produk%2FPRD-1788175851803-30050&amp;img=%2Fuploads%2Fproduk-logo%2Flogo-1788175851797-18918.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="lainnya bot_whatsapp">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+      <div class="prod-badges-bottom">
+        <span class="promo-badge">Promo</span>
+      </div>
+    
+    
+      <img class="product-img" src="uploads/produk-logo/logo-1796277109943-77737.png" alt="VVIP BOT [PERMANEN]" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">VVIP BOT [PERMANEN]</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">26 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row prod-price-row-discount">
+        <div class="prod-price-discount-top">
+          <span class="prod-price-val prod-price-discounted">Rp 71.200</span>
+          <span class="prod-discount-pct">-11%</span>
+        </div>
+        <span class="prod-price-original">Rp 80.000</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="VVIP BOT [PERMANEN]"
+        data-desc="[VVIP BOT]
+
+(BENEFIT)
+- akses fitur vvip
+- akses jadibot anti iklan 
+- akses fitur anti limit
+- akses fitur rch
+- akses 18+ 100%
+- akses remove clothes unlimited
+- dan masih banyak lainnya"
+        data-logo="/uploads/produk-logo/logo-1796277109943-77737.png"
+        data-price="71200"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=VVIP%20BOT%20%5BPERMANEN%5D&amp;price=71200&amp;kind=route&amp;target=produk%2FPRD-1784643080017-99112&amp;img=%2Fuploads%2Fproduk-logo%2Flogo-1796277109943-77737.png" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="lainnya bot_whatsapp">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+      <div class="prod-badges-bottom">
+        <span class="promo-badge">Promo</span>
+      </div>
+    
+    
+      <img class="product-img" src="uploads/produk-logo/logo-1796277136239-80486.png" alt="VVIP BOT [1 BULAN]" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">VVIP BOT [1 BULAN]</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">14 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row prod-price-row-discount">
+        <div class="prod-price-discount-top">
+          <span class="prod-price-val prod-price-discounted">Rp 35.600</span>
+          <span class="prod-discount-pct">-11%</span>
+        </div>
+        <span class="prod-price-original">Rp 40.000</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="VVIP BOT [1 BULAN]"
+        data-desc="[VVIP BOT]
+
+(BENEFIT)
+- akses fitur vvip
+- akses jadibot anti iklan 
+- akses fitur anti limit
+- akses fitur rch
+- akses 18+ 100%
+- akses remove clothes unlimited 
+- dan masih banyak lainnya"
+        data-logo="/uploads/produk-logo/logo-1796277136239-80486.png"
+        data-price="35600"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=VVIP%20BOT%20%5B1%20BULAN%5D&amp;price=35600&amp;kind=route&amp;target=produk%2FPRD-1784643028447-86688&amp;img=%2Fuploads%2Fproduk-logo%2Flogo-1796277136239-80486.png" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="lainnya script_bot">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+      <div class="prod-badges-bottom">
+        <span class="promo-badge">Promo</span>
+      </div>
+    
+    
+      <img class="product-img" src="uploads/produk-logo/logo-1790680350614-10004.png" alt="PATNER SCRIPT BOT [Lyz x Rio]" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">PATNER SCRIPT BOT [Lyz x Rio]</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">1 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row prod-price-row-discount">
+        <div class="prod-price-discount-top">
+          <span class="prod-price-val prod-price-discounted">Rp 311.500</span>
+          <span class="prod-discount-pct">-11%</span>
+        </div>
+        <span class="prod-price-original">Rp 350.000</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="PATNER SCRIPT BOT [Lyz x Rio]"
+        data-desc="Partner Script Bot WhatsApp Premium siap pakai dengan fitur lengkap, update gratis selamanya, dan dukungan pengembangan berkelanjutan tanpa biaya tambahan, kamu bisa menjual ulang script bot ini.
+benefit:
+1. Akses database reseller
+2. Bisa add nomor sepuasnya
+3. Bisa jualan SC Hutao Assisten
+4. Masuk grup khusus reseller
+6. Script website market"
+        data-logo="/uploads/produk-logo/logo-1790680350614-10004.png"
+        data-price="311500"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=PATNER%20SCRIPT%20BOT%20%5BKayz%20x%20Hutao%5D&amp;price=311500&amp;kind=route&amp;target=produk%2FPRD-1782053679662-23674&amp;img=%2Fuploads%2Fproduk-logo%2Flogo-1790680350614-10004.png" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="lainnya script_bot">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+      <div class="prod-badges-bottom">
+        <span class="promo-badge">Promo</span>
+      </div>
+    
+    
+      <img class="product-img" src="uploads/produk-logo/logo-1790679958121-44202.png" alt="RESELLER SCRIPT BOT [Lyz x Rio]" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">RESELLER SCRIPT BOT [Lyz x Rio]</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">5 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row prod-price-row-discount">
+        <div class="prod-price-discount-top">
+          <span class="prod-price-val prod-price-discounted">Rp 178.000</span>
+          <span class="prod-discount-pct">-11%</span>
+        </div>
+        <span class="prod-price-original">Rp 200.000</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="RESELLER SCRIPT BOT [Lyz x Rio]"
+        data-desc="Reseller Script Bot WhatsApp Premium siap pakai dengan fitur lengkap, update gratis selamanya, dan dukungan pengembangan berkelanjutan tanpa biaya tambahan, kamu bisa menjual ulang script bot ini.
+benefit:
+1. Akses database reseller
+2. Bisa add nomor sepuasnya
+3. Bisa jualan SC Hutao Assisten
+4. Masuk grup khusus reseller
+4. Akses fitur rch permanen"
+        data-logo="/uploads/produk-logo/logo-1790679958121-44202.png"
+        data-price="178000"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=RESELLER%20SCRIPT%20BOT%20%5BKayz%20x%20Hutao%5D&amp;price=178000&amp;kind=route&amp;target=produk%2FPRD-1782053485724-4422&amp;img=%2Fuploads%2Fproduk-logo%2Flogo-1790679958121-44202.png" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="lainnya script_bot">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+      <div class="prod-badges-bottom">
+        <span class="promo-badge">Promo</span>
+      </div>
+    
+    
+      <img class="product-img" src="uploads/produk-logo/logo-1796301330701-16522.png" alt="SCRIPT BOT [Lyz x Rio]" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">SCRIPT BOT [Lyz x Rio]</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">6 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row prod-price-row-discount">
+        <div class="prod-price-discount-top">
+          <span class="prod-price-val prod-price-discounted">Rp 89.000</span>
+          <span class="prod-discount-pct">-11%</span>
+        </div>
+        <span class="prod-price-original">Rp 100.000</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="SCRIPT BOT [Lyz x Rio]"
+        data-desc="Script Bot WhatsApp Premium siap pakai dengan fitur lengkap, update gratis selamanya, dan dukungan pengembangan berkelanjutan tanpa biaya tambahan."
+        data-logo="/uploads/produk-logo/logo-1796301330701-16522.png"
+        data-price="89000"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=SCRIPT%20BOT%20%5BKayz%20x%20Hutao%5D&amp;price=89000&amp;kind=route&amp;target=produk%2FPRD-1782053230497-89222&amp;img=%2Fuploads%2Fproduk-logo%2Flogo-1796301330701-16522.png" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="nokos">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-live" data-stock-live-key="nokos:whatsapp">Stok: <span class="stock-live-dots">...</span></span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="https://rahmad-elaina.my.id/file/f83f9d1e17.jpg" alt="OTP WhatsApp" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">OTP WhatsApp</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 3</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">2.7RB+ terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 860</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="OTP WhatsApp"
+        data-desc="Nomor virtual untuk verifikasi OTP akun WhatsApp, proses instan &amp; otomatis."
+        data-logo="https://rahmad-elaina.my.id/file/f83f9d1e17.jpg"
+        data-price="860"
+        data-rating="3"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=OTP%20WhatsApp&amp;price=860&amp;kind=route&amp;target=otp%2Fwhatsapp&amp;img=https%3A%2F%2Frahmad-elaina.my.id%2Ffile%2Ff83f9d1e17.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410525657.jpg" alt="Instagram" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">Instagram</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">393 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 19</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="Instagram"
+        data-desc="Layanan Suntik Sosmed Instagram terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410525657.jpg"
+        data-price="19"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=Instagram&amp;price=19&amp;kind=route&amp;target=suntik-sosmed%2Finstagram&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410525657.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+        <span class="popular-badge">Populer</span>
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410539883.jpg" alt="TikTok" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">TikTok</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">453 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 153</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="TikTok"
+        data-desc="Layanan Suntik Sosmed TikTok terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410539883.jpg"
+        data-price="153"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=TikTok&amp;price=153&amp;kind=route&amp;target=suntik-sosmed%2Ftiktok&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410539883.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410554971.jpg" alt="Facebook" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">Facebook</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">13 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 632</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="Facebook"
+        data-desc="Layanan Suntik Sosmed Facebook terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410554971.jpg"
+        data-price="632"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=Facebook&amp;price=632&amp;kind=route&amp;target=suntik-sosmed%2Ffacebook&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410554971.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410570485.jpg" alt="YouTube" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">YouTube</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">2 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 1.252</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="YouTube"
+        data-desc="Layanan Suntik Sosmed YouTube terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410570485.jpg"
+        data-price="1252"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=YouTube&amp;price=1252&amp;kind=route&amp;target=suntik-sosmed%2Fyoutube&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410570485.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410612067.jpg" alt="Twitter / X" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">Twitter / X</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 65</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="Twitter / X"
+        data-desc="Layanan Suntik Sosmed Twitter / X terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410612067.jpg"
+        data-price="65"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=Twitter%20%2F%20X&amp;price=65&amp;kind=route&amp;target=suntik-sosmed%2Ftwitter&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410612067.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410625253.jpg" alt="Telegram" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">Telegram</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">39 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 56</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="Telegram"
+        data-desc="Layanan Suntik Sosmed Telegram terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410625253.jpg"
+        data-price="56"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=Telegram&amp;price=56&amp;kind=route&amp;target=suntik-sosmed%2Ftelegram&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410625253.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410666872.jpg" alt="Spotify" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">Spotify</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">1 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 3.729</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="Spotify"
+        data-desc="Layanan Suntik Sosmed Spotify terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410666872.jpg"
+        data-price="3729"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=Spotify&amp;price=3729&amp;kind=route&amp;target=suntik-sosmed%2Fspotify&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410666872.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410680227.jpg" alt="WhatsApp" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">WhatsApp</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">191 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 22.241</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="WhatsApp"
+        data-desc="Layanan Suntik Sosmed WhatsApp terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410680227.jpg"
+        data-price="22241"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=WhatsApp&amp;price=22241&amp;kind=route&amp;target=suntik-sosmed%2Fwhatsapp&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410680227.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410698888.jpg" alt="Threads" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">Threads</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">1 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 20.733</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="Threads"
+        data-desc="Layanan Suntik Sosmed Threads terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410698888.jpg"
+        data-price="20733"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=Threads&amp;price=20733&amp;kind=route&amp;target=suntik-sosmed%2Fthreads&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410698888.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410713944.jpg" alt="Shopee" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">Shopee</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">2 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 325</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="Shopee"
+        data-desc="Layanan Suntik Sosmed Shopee terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410713944.jpg"
+        data-price="325"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=Shopee&amp;price=325&amp;kind=route&amp;target=suntik-sosmed%2Fshopee&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410713944.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410727878.jpg" alt="Snapchat" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">Snapchat</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 109.038</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="Snapchat"
+        data-desc="Layanan Suntik Sosmed Snapchat terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410727878.jpg"
+        data-price="109038"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=Snapchat&amp;price=109038&amp;kind=route&amp;target=suntik-sosmed%2Fsnapchat&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410727878.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410755423.jpg" alt="LinkedIn" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">LinkedIn</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 187.406</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="LinkedIn"
+        data-desc="Layanan Suntik Sosmed LinkedIn terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410755423.jpg"
+        data-price="187406"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=LinkedIn&amp;price=187406&amp;kind=route&amp;target=suntik-sosmed%2Flinkedin&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410755423.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410770620.jpg" alt="Discord" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">Discord</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 84.419</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="Discord"
+        data-desc="Layanan Suntik Sosmed Discord terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410770620.jpg"
+        data-price="84419"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=Discord&amp;price=84419&amp;kind=route&amp;target=suntik-sosmed%2Fdiscord&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410770620.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410795089.jpg" alt="Twitch" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">Twitch</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 1.167</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="Twitch"
+        data-desc="Layanan Suntik Sosmed Twitch terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410795089.jpg"
+        data-price="1167"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=Twitch&amp;price=1167&amp;kind=route&amp;target=suntik-sosmed%2Ftwitch&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410795089.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410811852.jpg" alt="SoundCloud" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">SoundCloud</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 24.314</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="SoundCloud"
+        data-desc="Layanan Suntik Sosmed SoundCloud terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410811852.jpg"
+        data-price="24314"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=SoundCloud&amp;price=24314&amp;kind=route&amp;target=suntik-sosmed%2Fsoundcloud&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410811852.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410822311.jpg" alt="Pinterest" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">Pinterest</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 55.601</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="Pinterest"
+        data-desc="Layanan Suntik Sosmed Pinterest terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410822311.jpg"
+        data-price="55601"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=Pinterest&amp;price=55601&amp;kind=route&amp;target=suntik-sosmed%2Fpinterest&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410822311.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="smm_sosmed">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-unlimited">Stok Unlimited</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="uploads/smm-logos/smm-logo-1782410839692.jpg" alt="Website Traffic" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">Website Traffic</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 4.214</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="Website Traffic"
+        data-desc="Layanan Suntik Sosmed Website Traffic terlengkap &amp; terpercaya."
+        data-logo="/uploads/smm-logos/smm-logo-1782410839692.jpg"
+        data-price="4214"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=Website%20Traffic&amp;price=4214&amp;kind=route&amp;target=suntik-sosmed%2Fwebsite&amp;img=%2Fuploads%2Fsmm-logos%2Fsmm-logo-1782410839692.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="apkprem">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge">Stok: 23</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="https://rahmad-elaina.my.id/file/11377a20b2.jpg" alt="CapCut Pro" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">CapCut Pro</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 10.668</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="CapCut Pro"
+        data-desc="CapCut Pro dengan semua efek, font, dan fitur premium terbuka, tanpa watermark."
+        data-logo="https://rahmad-elaina.my.id/file/11377a20b2.jpg"
+        data-price="10668"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=CapCut%20Pro&amp;price=10668&amp;kind=route&amp;target=apkprem%2Fcapcut&amp;img=https%3A%2F%2Frahmad-elaina.my.id%2Ffile%2F11377a20b2.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="apkprem">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge">Stok: 55</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="https://rahmad-elaina.my.id/file/dd22ac8de6.jpg" alt="Canva Pro" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">Canva Pro</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 978</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="Canva Pro"
+        data-desc="Canva Pro untuk desain grafis, template premium, dan elemen berbayar bisa dipakai bebas."
+        data-logo="https://rahmad-elaina.my.id/file/dd22ac8de6.jpg"
+        data-price="978"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=Canva%20Pro&amp;price=978&amp;kind=route&amp;target=apkprem%2Fcanva&amp;img=https%3A%2F%2Frahmad-elaina.my.id%2Ffile%2Fdd22ac8de6.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="apkprem">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-empty">Stok: 0</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="https://rahmad-elaina.my.id/file/32b88d90de.jpg" alt="Netflix Premium" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">Netflix Premium</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 23.573</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="Netflix Premium"
+        data-desc="Akun Netflix Premium kualitas Ultra HD, nonton sepuasnya tanpa gangguan iklan."
+        data-logo="https://rahmad-elaina.my.id/file/32b88d90de.jpg"
+        data-price="23573"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=Netflix%20Premium&amp;price=23573&amp;kind=route&amp;target=apkprem%2Fnetflix&amp;img=https%3A%2F%2Frahmad-elaina.my.id%2Ffile%2F32b88d90de.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="apkprem">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge">Stok: 3</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="https://rahmad-elaina.my.id/file/7d042dbeff.jpg" alt="Spotify Premium" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">Spotify Premium</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 20.125</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="Spotify Premium"
+        data-desc="Spotify Premium tanpa iklan, bisa download lagu &amp; dengar offline kapan saja."
+        data-logo="https://rahmad-elaina.my.id/file/7d042dbeff.jpg"
+        data-price="20125"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=Spotify%20Premium&amp;price=20125&amp;kind=route&amp;target=apkprem%2Fspotify&amp;img=https%3A%2F%2Frahmad-elaina.my.id%2Ffile%2F7d042dbeff.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="apkprem">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-empty">Stok: 0</span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="https://rahmad-elaina.my.id/file/49770350e4.jpg" alt="YouTube Premium" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">YouTube Premium</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 16.100</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="YouTube Premium"
+        data-desc="YouTube Premium bebas iklan, bisa background play &amp; download video."
+        data-logo="https://rahmad-elaina.my.id/file/49770350e4.jpg"
+        data-price="16100"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=YouTube%20Premium&amp;price=16100&amp;kind=route&amp;target=apkprem%2Fyoutube&amp;img=https%3A%2F%2Frahmad-elaina.my.id%2Ffile%2F49770350e4.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="nokos">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-live" data-stock-live-key="nokos:telegram">Stok: <span class="stock-live-dots">...</span></span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="https://rahmad-elaina.my.id/file/c4a263d62f.jpg" alt="OTP Telegram" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">OTP Telegram</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 3</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">42 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 650</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="OTP Telegram"
+        data-desc="Nomor virtual untuk verifikasi OTP akun Telegram, proses instan &amp; otomatis."
+        data-logo="https://rahmad-elaina.my.id/file/c4a263d62f.jpg"
+        data-price="650"
+        data-rating="3"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=OTP%20Telegram&amp;price=650&amp;kind=route&amp;target=otp%2Ftelegram&amp;img=https%3A%2F%2Frahmad-elaina.my.id%2Ffile%2Fc4a263d62f.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="nokos">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-live" data-stock-live-key="nokos:instagram">Stok: <span class="stock-live-dots">...</span></span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="https://rahmad-elaina.my.id/file/101d89101e.jpg" alt="OTP Instagram" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">OTP Instagram</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 4</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">5 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 760</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="OTP Instagram"
+        data-desc="Nomor virtual untuk verifikasi OTP akun Instagram, proses instan &amp; otomatis."
+        data-logo="https://rahmad-elaina.my.id/file/101d89101e.jpg"
+        data-price="760"
+        data-rating="4"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=OTP%20Instagram&amp;price=760&amp;kind=route&amp;target=otp%2Finstagram&amp;img=https%3A%2F%2Frahmad-elaina.my.id%2Ffile%2F101d89101e.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="nokos">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-live" data-stock-live-key="nokos:facebook">Stok: <span class="stock-live-dots">...</span></span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="https://rahmad-elaina.my.id/file/a87de8d413.jpg" alt="OTP Facebook" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">OTP Facebook</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 3</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">4 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 720</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="OTP Facebook"
+        data-desc="Nomor virtual untuk verifikasi OTP akun Facebook, proses instan &amp; otomatis."
+        data-logo="https://rahmad-elaina.my.id/file/a87de8d413.jpg"
+        data-price="720"
+        data-rating="3"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=OTP%20Facebook&amp;price=720&amp;kind=route&amp;target=otp%2Ffacebook&amp;img=https%3A%2F%2Frahmad-elaina.my.id%2Ffile%2Fa87de8d413.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="nokos">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-live" data-stock-live-key="nokos:google">Stok: <span class="stock-live-dots">...</span></span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="https://rahmad-elaina.my.id/file/34dde5ebe2.jpg" alt="OTP Google" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">OTP Google</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 4</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">132 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 600</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="OTP Google"
+        data-desc="Nomor virtual untuk verifikasi OTP akun Google, proses instan &amp; otomatis."
+        data-logo="https://rahmad-elaina.my.id/file/34dde5ebe2.jpg"
+        data-price="600"
+        data-rating="4"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=OTP%20Google&amp;price=600&amp;kind=route&amp;target=otp%2Fgoogle&amp;img=https%3A%2F%2Frahmad-elaina.my.id%2Ffile%2F34dde5ebe2.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+<div class="product-item" data-category="nokos">
+  <div class="prod-imgwrap">
+    <div class="prod-badges">
+      
+      
+        <span class="stock-badge stock-badge-live" data-stock-live-key="nokos:lainnya">Stok: <span class="stock-live-dots">...</span></span>
+      
+    </div>
+    
+    
+      <img class="product-img" src="https://rahmad-elaina.my.id/file/a4eabad903.jpg" alt="Semua Layanan" loading="lazy">
+    
+  </div>
+
+  <div class="prod-body">
+    <div class="prod-toprow">
+      <span class="prod-name">Semua Layanan</span>
+    </div>
+
+    
+    <div class="prod-metarow">
+      <span class="prod-rating"><i class="bi bi-star-fill"></i> 5</span>
+      
+        <span class="prod-sold-sep">&middot;</span>
+        <span class="prod-sold">547 terjual</span>
+      
+    </div>
+    
+
+    
+    
+      <div class="prod-price-row">
+        <span class="prod-price-label">Total Harga</span>
+        <span class="prod-price-val">Rp 500</span>
+      </div>
+    
+
+    <div class="prod-actions-row">
+      <button
+        type="button"
+        class="prod-btn-detail"
+        onclick="RSProd.openDetail(this)"
+        data-name="Semua Layanan"
+        data-desc="Nomor virtual untuk verifikasi OTP berbagai layanan lainnya, stok lengkap &amp; update otomatis."
+        data-logo="https://rahmad-elaina.my.id/file/a4eabad903.jpg"
+        data-price="500"
+        data-rating="5"
+      ><i class="bi bi-info-circle"></i> Detail</button>
+
+      
+        <a href="produk.html?name=Semua%20Layanan&amp;price=500&amp;kind=route&amp;target=otp&amp;img=https%3A%2F%2Frahmad-elaina.my.id%2Ffile%2Fa4eabad903.jpg" class="prod-btn-buy">Beli</a>
+      
+    </div>
+    
+  </div>
+</div>
+    </div>
+
+    
+
+    <div class="bottom-nav">
+        <a href="creator.html" class="nav-item"><i class="bi bi-house"></i><span>Home</span></a>
+        <a href="history.html" class="nav-item"><i class="bi bi-clock-history"></i><span>Riwayat</span></a>
+        <a href="deposit.html" class="nav-item"><i class="bi bi-wallet2"></i><span>Deposit</span></a>
+        <div class="nav-item" onclick="toggleCS()"><i class="bi bi-chat-dots"></i><span>CS</span></div>
+        <a href="profile.html" class="nav-item"><i class="bi bi-person"></i><span>Profil</span></a>
+    </div>
+</div>
+
+<!-- MODAL DETAIL -->
+<div class="modal-overlay" id="detailModal">
+    <div class="modal-box">
+        <h3 id="detailTitle">Detail Produk</h3>
+        <p id="detailDesc">Deskripsi</p>
+        <button onclick="closeDetail()">Tutup</button>
+    </div>
+</div>
+
+
+<!-- MODAL DETAIL PRODUK (dari dashboard) -->
+<div id="prodDetailOverlay" class="prod-detail-overlay" onclick="RSProd.closeDetail(event)">
+  <div class="prod-detail-card" onclick="event.stopPropagation()">
+    <button type="button" class="prod-detail-close" onclick="RSProd.closeDetail()"><i class="bi bi-x-lg"></i></button>
+    <div class="prod-detail-imgwrap"><img id="prodDetailImg" src="" alt=""></div>
+    <div class="prod-detail-body">
+      <div class="prod-detail-toprow">
+        <div class="prod-detail-name" id="prodDetailName"></div>
+        <div class="prod-detail-rating" id="prodDetailRating"></div>
+      </div>
+      <div class="prod-detail-price" id="prodDetailPrice"></div>
+      <div class="prod-detail-desc" id="prodDetailDesc"></div>
+    </div>
+  </div>
+</div>
+
+<script src="alert.js"></script>
+<script>
+    const API_BASE = window.location.origin + '/api';
+    function getToken() { return localStorage.getItem('lyz_token'); }
+    function authHeaders() { return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${getToken()}` }; }
+
+    async function loadBalance() {
+        if (!getToken()) return;
+        try {
+            const res = await fetch(`${API_BASE}/auth?action=me`, { headers: authHeaders() });
+            const data = await res.json();
+            if (data.balance !== undefined) {
+                document.getElementById('navBalance').innerText = data.balance.toLocaleString('id-ID');
+            }
+        } catch (e) {}
+    }
+
+
+    // Checkout: semua pembelian diarahkan ke produk.html
+    function goProduk(name, price, kind, tier, target) {
+        if (!localStorage.getItem('lyz_token')) { window.showAlert('Akses Ditolak', 'Login dulu.', 'login.html'); return; }
+        const q = new URLSearchParams({ name, price: String(price), kind, tier, target });
+        window.location.href = 'produk.html?' + q.toString();
+    }
+
+    // Panel: dibeli di panel-1.html
+    function goToPanel() {
+        if (!getToken()) { window.showAlert('Akses Ditolak', 'Login dulu.', 'login.html'); return; }
+        window.location.href = 'panel-1.html';
+    }
+
+    // Akun premium: beli pakai saldo
+    async function beliAkun(tier, harga) {
+        if (!getToken()) { window.showAlert('Akses Ditolak', 'Login dulu.', 'login.html'); return; }
+        if (!confirm(`Beli ${tier.toUpperCase()} seharga Rp ${harga.toLocaleString('id-ID')} pakai saldo?`)) return;
+
+        try {
+            const res = await fetch(`${API_BASE}/premium/buy`, {
+                method: 'POST',
+                headers: authHeaders(),
+                body: JSON.stringify({ tier, price: harga })
+            });
+            const data = await res.json();
+            if (data.success) {
+                window.showAlert('Berhasil', `Email: ${data.account.email}\nPassword: ${data.account.password}\n\nSegera ganti password.`);
+                location.reload();
+            } else {
+                if (data.needTopup) {
+                    if (confirm(`${data.message}\n\nMau top up dulu?`)) window.location.href = 'deposit.html';
+                } else {
+                    window.showAlert('Gagal', data.message);
+                }
+            }
+        } catch (e) {
+            window.showAlert('Error', 'Gagal memproses pembelian.');
+        }
+    }
+
+    // Detail produk (logika dari dashboard)
+    const RSProd = {
+      openDetail: function (btn) {
+        const name = btn.dataset.name || '';
+        const desc = btn.dataset.desc || 'Belum ada deskripsi untuk produk ini.';
+        const logo = btn.dataset.logo || '';
+        const price = btn.dataset.price;
+        const rating = parseInt(btn.dataset.rating, 10) || 5;
+
+        document.getElementById('prodDetailName').textContent = name;
+        document.getElementById('prodDetailDesc').textContent = desc;
+
+        const imgEl = document.getElementById('prodDetailImg');
+        if (logo) { imgEl.src = logo; imgEl.parentElement.style.display = ''; }
+        else { imgEl.parentElement.style.display = 'none'; }
+
+        const priceEl = document.getElementById('prodDetailPrice');
+        if (price) { priceEl.textContent = 'Rp ' + Number(price).toLocaleString('id-ID'); priceEl.style.display = ''; }
+        else { priceEl.style.display = 'none'; }
+
+        document.getElementById('prodDetailRating').innerHTML = '<i class="bi bi-star-fill"></i> ' + rating + '/5';
+        document.getElementById('prodDetailOverlay').classList.add('show');
+        document.body.style.overflow = 'hidden';
+      },
+      closeDetail: function (ev) {
+        if (ev && ev.target && ev.target.id !== 'prodDetailOverlay') return;
+        document.getElementById('prodDetailOverlay').classList.remove('show');
+        document.body.style.overflow = '';
+      }
+    };
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') RSProd.closeDetail();
+    });
+
+    // Filter kategori + search
+    let activeFilter = 'all';
+
+    function applyFilter() {
+        const q = document.getElementById('productSearch').value.trim().toLowerCase();
+        document.querySelectorAll('.product-item').forEach(el => {
+            const name = el.querySelector('.prod-name').innerText.toLowerCase();
+            const cats = (el.dataset.category || '').split(' ');
+            const catOk = activeFilter === 'all' || cats.includes(activeFilter);
+            const qOk = !q || name.includes(q);
+            el.style.display = (catOk && qOk) ? '' : 'none';
+        });
+    }
+
+    document.getElementById('productSearch').addEventListener('input', applyFilter);
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            activeFilter = this.dataset.filter;
+            applyFilter();
+        });
+    });
+
+    document.getElementById('detailModal')?.addEventListener('click', function (e) {
+        if (e.target === this) closeDetail();
+    });
+
+    loadBalance();
+</script>
+</body>
+</html>
