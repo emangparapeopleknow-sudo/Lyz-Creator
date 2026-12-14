@@ -1,0 +1,66 @@
+import 'dotenv/config'; // baca file .env di folder ini
+import express from 'express';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath, pathToFileURL } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const API_DIR = path.join(__dirname, 'api');
+// Pterodactyl mengisi SERVER_PORT otomatis (di sini 1770)
+const PORT = process.env.PORT || process.env.SERVER_PORT || 3000;
+
+const app = express();
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
+
+// Halaman statis: produk.html, premium.html, panel-1.html, dll.
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Cari semua file .js di api/ → route /api/<path>
+function listApiFiles(dir, base = '') {
+  const out = [];
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, ent.name);
+    if (ent.isDirectory()) {
+      out.push(...listApiFiles(full, path.posix.join(base, ent.name)));
+    } else if (ent.name.endsWith('.js')) {
+      const name = ent.name.replace(/\.js$/, '');
+      const route = name === 'index' ? base : path.posix.join(base, name);
+      out.push({ file: full, route });
+    }
+  }
+  return out;
+}
+
+const files = listApiFiles(API_DIR);
+
+for (const { file, route } of files) {
+  const mod = await import(pathToFileURL(file).href);
+  const handler = mod.default;
+  if (typeof handler !== 'function') {
+    console.warn('skip (tidak ada default export):', route);
+    continue;
+  }
+
+  // Webhook butuh raw body untuk verifikasi tanda tangan.
+  const wantsRaw = mod.config?.api?.bodyParser === false;
+  const parsers = wantsRaw
+    ? [express.raw({ type: '*/*', limit: '1mb' })]
+    : [express.json({ limit: '1mb' }), express.urlencoded({ extended: true, limit: '1mb' })];
+
+  const url = '/api/' + route;
+  app.all(url, ...parsers, async (req, res) => {
+    try {
+      await handler(req, res);
+    } catch (err) {
+      console.error('[' + url + ']', err);
+      if (!res.headersSent) res.status(500).json({ success: false, message: 'Server error' });
+    }
+  });
+  console.log('route', url);
+}
+
+// Route yang nggak ada → JSON 404 (bukan halaman error)
+app.use('/api', (req, res) => res.status(404).json({ success: false, message: 'Not found' }));
+
+app.listen(PORT, () => console.log('server jalan di port', PORT));
