@@ -9,7 +9,7 @@ import axios from 'axios';
 const prisma = globalThis.__prisma ?? new PrismaClient();
 if (process.env.NODE_ENV !== 'production') globalThis.__prisma = prisma;
 
-const DONG_TUBE_BASE = 'https://dongtube.us.ci';
+const DONG_TUBE_BASE = 'https://dongtube.mom';
 
 // Harga resmi di server. Frontend tidak boleh menentukan harga.
 const TIER_PRICES = { pro: 17000, vip: 24000, vvip: 40000, king_vvip: 87000 };

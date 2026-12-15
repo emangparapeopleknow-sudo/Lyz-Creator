@@ -72,7 +72,7 @@ async function fulfillPurchase(tx, meta) {
 
 // Fallback kalau webhook belum sampai: tanya Dongtube langsung.
 async function syncInvoice(invoiceId) {
-  const r = await axios.get('https://dongtube.us.ci/api/v1/invoice/status', {
+  const r = await axios.get('https://dongtube.mom/api/v1/invoice/status', {
     params: { invoice_id: invoiceId },
     headers: { 'X-API-Key': process.env.DONGTUBE_API_KEY },
   });
