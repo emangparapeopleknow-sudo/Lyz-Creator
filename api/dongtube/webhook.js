@@ -11,7 +11,7 @@ if (process.env.NODE_ENV !== 'production') globalThis.__prisma = prisma;
 
 export const config = { api: { bodyParser: false } };
 
-const DT = 'https://dongtube.us.ci';
+const DT = 'https://dongtube.mom';
 const PREM = `${DT}/api/prem`;
 const dtHeaders = () => ({ 'X-API-Key': process.env.DONGTUBE_API_KEY });
 
