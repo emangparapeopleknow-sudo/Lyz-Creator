@@ -1,4 +1,6 @@
 import 'dotenv/config'; // baca file .env di folder ini
+// server.js — jalanin semua api/ dan public/ di VPS (Express)
+// Jalankan: node server.js   (pakai pm2 untuk jalan terus)
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
@@ -48,7 +50,9 @@ for (const { file, route } of files) {
     ? [express.raw({ type: '*/*', limit: '1mb' })]
     : [express.json({ limit: '1mb' }), express.urlencoded({ extended: true, limit: '1mb' })];
 
-  const url = '/api/' + route;
+  // Ubah [param] (gaya Next.js/Vercel) jadi :param (gaya Express)
+  const expressRoute = route.replace(/\[([^\]]+)\]/g, ':$1');
+  const url = '/api/' + expressRoute;
   app.all(url, ...parsers, async (req, res) => {
     try {
       await handler(req, res);
@@ -59,6 +63,27 @@ for (const { file, route } of files) {
   });
   console.log('route', url);
 }
+
+
+// Alias untuk link lama (href="otp/whatsapp" dari dashboard/otp.html lama)
+const PAGE_ALIAS = {
+  '/otp': 'otp.html',
+  '/otp/whatsapp': 'whatsapp.html',
+};
+for (const [from, file] of Object.entries(PAGE_ALIAS)) {
+  app.get(from, (req, res) => res.sendFile(path.join(__dirname, 'public', file)));
+}
+
+// URL tanpa .html (misalnya /produk) → public/produk.html kalau ada
+app.get(/^\/([\w-]+(?:\/[\w-]+)*)$/, (req, res, next) => {
+  const rel = req.params[0] + '.html';
+  const full = path.join(__dirname, 'public', rel);
+  if (!full.startsWith(path.join(__dirname, 'public'))) return next();
+  fs.access(full, fs.constants.R_OK, (err) => (err ? next() : res.sendFile(full)));
+});
+
+// Halaman loading di root
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
 // Route yang nggak ada → JSON 404 (bukan halaman error)
 app.use('/api', (req, res) => res.status(404).json({ success: false, message: 'Not found' }));
