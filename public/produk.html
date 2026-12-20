@@ -90,7 +90,7 @@
 <body>
 
 <header class="top-header">
-    <a href="premium.html" class="back-btn"><i class="bi bi-arrow-left"></i></a>
+    <a href="/premium" class="back-btn"><i class="bi bi-arrow-left"></i></a>
     <div class="top-title">Checkout</div>
     <div class="balance-pill">Rp <span id="navBalance">0</span><small>Saldo Kamu</small></div>
 </header>
@@ -316,11 +316,11 @@
     function afterPaid() {
         // OTP: lunas -> nomor sedang dibeli, lihat kodenya di otp-code.html
         if (item.kind === 'otp') {
-            window.location.href = 'otp-code.html?ref=' + encodeURIComponent(currentInvoice);
+            window.location.href = '/otp-code?ref=' + encodeURIComponent(currentInvoice);
             return;
         }
         setStatus('Pembayaran diterima. Produk kamu sedang diproses...', 'ok');
-        setTimeout(() => { window.location.href = 'history.html'; }, 2000);
+        setTimeout(() => { window.location.href = '/history'; }, 2000);
     }
 
     // Pengganti confirm() bawaan browser, tampilannya ikut halaman.
@@ -412,12 +412,12 @@
             const data = await res.json();
             if (!data.success) {
                 if (data.needTopup) {
-                    window.showAlert('Saldo Kurang', data.message, 'deposit.html');
+                    window.showAlert('Saldo Kurang', data.message, '/deposit');
                     return;
                 }
                 throw new Error(data.message || 'Gagal membeli nomor.');
             }
-            window.location.href = 'otp-code.html?ref=' + encodeURIComponent(data.orderId);
+            window.location.href = '/otp-code?ref=' + encodeURIComponent(data.orderId);
             return;
         }
         if (item.kind === 'tier') {
@@ -429,19 +429,19 @@
             const data = await res.json();
             if (!data.success) {
                 if (data.needTopup) {
-                    window.showAlert('Saldo Kurang', 'Saldo kamu belum cukup untuk paket ini. Isi saldo dulu ya.', 'deposit.html');
+                    window.showAlert('Saldo Kurang', 'Saldo kamu belum cukup untuk paket ini. Isi saldo dulu ya.', '/deposit');
                     return;
                 }
                 throw new Error(data.message || 'Pembelian gagal.');
             }
             window.showAlert('Berhasil', data.message || 'Tier kamu sudah aktif.');
-            window.location.href = 'history.html';
+            window.location.href = '/history';
             return;
         }
         // kind=route: serahkan ke alur pembelian server yang sudah ada
         if (!item.target) throw new Error('Link pembelian tidak ditemukan.');
         if (userBalance !== null && userBalance < item.price) {
-            window.showAlert('Saldo Kurang', 'Saldo kamu Rp ' + userBalance.toLocaleString('id-ID') + ', harga ' + rp(item.price) + '. Isi saldo dulu ya.', 'deposit.html');
+            window.showAlert('Saldo Kurang', 'Saldo kamu Rp ' + userBalance.toLocaleString('id-ID') + ', harga ' + rp(item.price) + '. Isi saldo dulu ya.', '/deposit');
             return;
         }
         if (!(await showConfirm(`Beli ${item.name} seharga ${rp(item.price)} pakai saldo?`, 'Beli'))) return;
@@ -451,7 +451,7 @@
     document.getElementById('payBtn').addEventListener('click', async () => {
         if (busy) return;
         if (!getToken()) {
-            window.showAlert('Akses Ditolak', 'Login dulu.', 'login.html');
+            window.showAlert('Akses Ditolak', 'Login dulu.', '/login');
             return;
         }
         if (!item.name || !item.price) {
@@ -474,7 +474,7 @@
 
     // Link OTP lama (target otp/...) dialihkan ke halaman pilihan OTP
     if (item.kind === 'route' && item.target.startsWith('otp/')) {
-        window.location.replace('otp.html');
+        window.location.replace('/otp');
     }
     if (!item.name) {
         showError('Produk tidak ditemukan. Kembali ke halaman produk.');

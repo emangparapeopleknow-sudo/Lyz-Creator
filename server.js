@@ -15,6 +15,12 @@ const app = express();
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
 
+// URL lama (/produk.html) dialihkan ke URL bersih (/produk)
+app.get(/^\/([\w\-\/]+)\.html$/, (req, res) => {
+  const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+  res.redirect(301, '/' + req.params[0] + qs);
+});
+
 // Halaman statis: produk.html, premium.html, panel-1.html, dll.
 app.use(express.static(path.join(__dirname, 'public')));
 
