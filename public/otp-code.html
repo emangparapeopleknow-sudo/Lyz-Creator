@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kode OTP - Kayz Market</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<style>
+    :root { --bg-body:#0b0f1a; --bg-surface:#0f172a; --text-main:#e2e8f0; --text-dim:#94a3b8; --border-line:#1e293b; --accent-blue:#7f5af0; --accent-blue-hover:#6a4bd8; --green:#22c55e; --red:#ef4444; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg-body); color: var(--text-main); min-height: 100vh; }
+    a { text-decoration: none; color: inherit; }
+    .top-header { background: var(--bg-surface); padding: 14px 18px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border-line); }
+    .back-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border-line); display: flex; align-items: center; justify-content: center; color: var(--text-main); background: var(--bg-body); }
+    .top-title { font-weight: 700; }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 18px 16px 40px; display: flex; flex-direction: column; gap: 14px; }
+    .card { background: var(--bg-surface); border: 1px solid var(--border-line); border-radius: 16px; padding: 20px; text-align: center; }
+    .label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--text-dim); margin-bottom: 6px; }
+    .big { font-size: 1.8rem; font-weight: 800; letter-spacing: 2px; color: var(--accent-blue); word-break: break-all; }
+    .code { font-size: 2.2rem; font-weight: 800; letter-spacing: 6px; color: var(--green); margin-top: 4px; }
+    .msg { font-size: .88rem; color: var(--text-dim); line-height: 1.6; }
+    .spinner { width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--border-line); border-top-color: var(--accent-blue); margin: 6px auto 12px; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .btn-cancel { width: 100%; border: 1px solid var(--border-line); background: transparent; color: var(--text-dim); border-radius: 12px; padding: 12px; font-weight: 700; font-size: .85rem; cursor: pointer; }
+    .btn-cancel:hover { border-color: var(--red); color: var(--red); }
+    .btn-cancel:disabled { opacity: .5; cursor: not-allowed; }
+    .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+    <a href="premium.html" class="back-btn"><i class="bi bi-arrow-left"></i></a>
+    <div class="top-title">Kode OTP WhatsApp</div>
+</header>
+
+<main class="wrap">
+    <section class="card" id="box">
+        <div class="spinner" id="spin"></div>
+        <div class="msg" id="msg">Memuat...</div>
+        <div class="hidden" id="ok">
+            <div class="label">Nomor</div>
+            <div class="big" id="phone">-</div>
+            <div class="label" style="margin-top:16px">Kode OTP</div>
+            <div class="code" id="code">-</div>
+            <div class="msg" style="margin-top:10px">Masukkan nomor dan kode ini di WhatsApp.</div>
+        </div>
+    </section>
+
+    <button class="btn-cancel hidden" id="cancelBtn">Batalkan &amp; kembalikan saldo</button>
+</main>
+
+<script>
+(function () {
+    const ref = new URLSearchParams(location.search).get('ref');
+    const token = localStorage.getItem('lyz_token');
+    const $ = id => document.getElementById(id);
+    let timer = null;
+
+    function show(d) {
+        $('spin').classList.add('hidden');
+        $('ok').classList.add('hidden');
+        $('cancelBtn').classList.add('hidden');
+
+        if (d.status === 'success') {
+            clearTimeout(timer);
+            $('phone').textContent = d.phone || '-';
+            $('code').textContent = d.code || '-';
+            $('ok').classList.remove('hidden');
+            $('msg').textContent = 'Kode berhasil diterima.';
+            $('msg').classList.remove('hidden');
+            return;
+        }
+        if (d.status === 'waiting' || d.status === 'processing') {
+            $('spin').classList.remove('hidden');
+            $('msg').textContent = d.message || 'Menunggu SMS...';
+            $('cancelBtn').classList.remove('hidden');
+            timer = setTimeout(poll, 5000);
+            return;
+        }
+        if (d.status === 'pending') {
+            $('spin').classList.remove('hidden');
+            $('msg').textContent = d.message || 'Menunggu pembayaran...';
+            timer = setTimeout(poll, 5000);
+            return;
+        }
+        clearTimeout(timer);
+        $('msg').textContent = d.message || 'Pesanan tidak bisa diproses.';
+    }
+
+    async function poll() {
+        if (!ref) return show({ status: 'failed', message: 'Pesanan tidak ditemukan.' });
+        try {
+            const r = await fetch('/api/otp/code?ref=' + encodeURIComponent(ref), {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            const d = await r.json();
+            show(d);
+        } catch (e) {
+            timer = setTimeout(poll, 5000);
+        }
+    }
+
+    $('cancelBtn').addEventListener('click', async () => {
+        if (!confirm('Batalkan nomor ini? Saldo akan dikembalikan.')) return;
+        $('cancelBtn').disabled = true;
+        try {
+            const r = await fetch('/api/otp/code', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                body: JSON.stringify({ ref, action: 'cancel' })
+            });
+            const d = await r.json();
+            show(d);
+            if (d.status !== 'refunded') $('cancelBtn').disabled = false;
+        } catch (e) {
+            $('cancelBtn').disabled = false;
+        }
+    });
+
+    poll();
+})();
+</script>
+</body>
+</html>

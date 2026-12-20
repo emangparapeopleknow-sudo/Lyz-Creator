@@ -199,7 +199,7 @@
     function renderItem() {
         document.getElementById('itemName').textContent = item.name || 'Produk tidak ditemukan';
         document.getElementById('itemPrice').textContent = rp(item.price);
-        document.getElementById('itemKind').textContent = item.kind === 'tier' ? 'Paket Tier Website' : 'Produk';
+        document.getElementById('itemKind').textContent = item.kind === 'tier' ? 'Paket Tier Website' : (item.kind === 'otp' ? 'Nomor OTP WhatsApp' : 'Produk');
         if (item.img) {
             document.getElementById('itemImg').src = item.img;
         } else {
@@ -314,6 +314,11 @@
 
     // Pembayaran lunas: server sudah (atau sedang) memproses produk.
     function afterPaid() {
+        // OTP: lunas -> nomor sedang dibeli, lihat kodenya di otp-code.html
+        if (item.kind === 'otp') {
+            window.location.href = 'otp-code.html?ref=' + encodeURIComponent(currentInvoice);
+            return;
+        }
         setStatus('Pembayaran diterima. Produk kamu sedang diproses...', 'ok');
         setTimeout(() => { window.location.href = 'history.html'; }, 2000);
     }
@@ -397,6 +402,24 @@
 
     // ---- Saldo ----
     async function payBalance() {
+        // OTP: beli nomor pakai saldo, lalu lihat kode di otp-code.html
+        if (item.kind === 'otp') {
+            const res = await fetch(`${API_BASE}/otp/order`, {
+                method: 'POST',
+                headers: authHeaders(),
+                body: JSON.stringify({ country: item.target })
+            });
+            const data = await res.json();
+            if (!data.success) {
+                if (data.needTopup) {
+                    window.showAlert('Saldo Kurang', data.message, 'deposit.html');
+                    return;
+                }
+                throw new Error(data.message || 'Gagal membeli nomor.');
+            }
+            window.location.href = 'otp-code.html?ref=' + encodeURIComponent(data.orderId);
+            return;
+        }
         if (item.kind === 'tier') {
             const res = await fetch(`${API_BASE}/premium/buy`, {
                 method: 'POST',

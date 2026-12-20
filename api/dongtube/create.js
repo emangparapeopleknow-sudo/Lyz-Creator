@@ -9,7 +9,7 @@ import axios from 'axios';
 const prisma = globalThis.__prisma ?? new PrismaClient();
 if (process.env.NODE_ENV !== 'production') globalThis.__prisma = prisma;
 
-const DONG_TUBE_BASE = 'https://dongtube.mom';
+const DONG_TUBE_BASE = 'https://dongtube.us.ci';
 
 // Harga resmi di server. Frontend tidak boleh menentukan harga.
 const TIER_PRICES = { pro: 17000, vip: 24000, vvip: 40000, king_vvip: 87000 };
@@ -59,6 +59,23 @@ const ROUTE_PRICES = {
   'otp': 500
 };
 
+const RS = 'https://republicsms.com/api/v1';
+const RS_SERVICE_WA = 1276;
+const rsNorm = (x) => ({
+    id: x.id ?? x.country_id ?? x.country ?? null,
+    name: x.name ?? x.country_name ?? x.title ?? '-',
+    price: Number(x.price ?? x.cost ?? 0),
+    stock: Number(x.stock ?? x.count ?? x.available ?? x.quantity ?? 0),
+});
+async function rsCountry(countryId) {
+    const r = await axios.get(`${RS}/services/${RS_SERVICE_WA}/countries`, {
+        headers: { 'X-API-Key': process.env.REPUBLIC_SMS_API_KEY }, timeout: 10000,
+    });
+    const raw = r.data?.data ?? r.data;
+    const list = Array.isArray(raw) ? raw : (raw?.countries ?? []);
+    return list.map(rsNorm).find((x) => String(x.id) === String(countryId)) || null;
+}
+
 export default async function handler(req, res) {
     if (req.method !== 'POST') return res.status(405).json({ success: false, message: 'Method not allowed' });
 
@@ -76,7 +93,19 @@ export default async function handler(req, res) {
 
         let packageName = `Deposit Rp ${nominal.toLocaleString('id-ID')}`;
 
-        if (purchase) {
+        if (purchase && purchase.kind === 'otp') {
+            const cc = await rsCountry(purchase.target);
+            if (!cc || !(cc.stock > 0)) {
+                return res.status(400).json({ success: false, message: 'Nomor untuk negara ini sedang tidak tersedia.' });
+            }
+            if (cc.price + 500 !== nominal) {
+                return res.status(400).json({ success: false, message: 'Harga tidak valid.' });
+            }
+            packageName = JSON.stringify({
+                type: 'purchase', kind: 'otp', country: String(purchase.target),
+                name: `OTP WhatsApp ${cc.name}`, price: cc.price,
+            });
+        } else if (purchase) {
             const expected = purchase.kind === 'tier'
                 ? TIER_PRICES[purchase.tier]
                 : ROUTE_PRICES[purchase.target];

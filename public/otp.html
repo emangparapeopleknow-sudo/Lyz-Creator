@@ -1,0 +1,725 @@
+<!-- Dilarang keras menghapus credits 
+Devoleper : Rahmad Tenpoles
+WhatsApp : wa.me/6285764735713
+Instagram : instagram.com/rahmad_tenpoles
+Telegram : t.me/rahmad_tenpoles
+Dilarang keras menghapus credits -->
+<!-- Dilarang keras menghapus credits 
+Devoleper : Rahmad Tenpoles
+WhatsApp : wa.me/6285764735713
+Instagram : instagram.com/rahmad_tenpoles
+Telegram : t.me/rahmad_tenpoles
+Dilarang keras menghapus credits -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  
+  <meta name="viewport" id="meta-viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <script>
+    (function () {
+      var isMobile = (
+        'ontouchstart' in window ||
+        navigator.maxTouchPoints > 0 ||
+        window.matchMedia('(pointer: coarse)').matches
+      );
+
+      if (isMobile) {
+        
+        var mv = document.getElementById('meta-viewport');
+        if (mv) mv.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+
+        
+        var s = document.createElement('style');
+        s.textContent = 'html,body{touch-action:manipulation;}';
+        document.head.appendChild(s);
+
+        
+        document.addEventListener('touchmove', function (e) {
+          if (e.touches && e.touches.length > 1) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+      } else {
+        
+        var mv = document.getElementById('meta-viewport');
+        if (mv) mv.content = 'width=device-width, initial-scale=1.0';
+      }
+
+      window.addEventListener('resize', function () {
+        var nowMobile = window.matchMedia('(pointer: coarse)').matches;
+        var mv2 = document.getElementById('meta-viewport');
+        if (!mv2) return;
+        mv2.content = nowMobile
+          ? 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no'
+          : 'width=device-width, initial-scale=1.0';
+      });
+    })();
+  </script>
+  <title>Semua Layanan OTP — Kayz Market</title>
+  <meta name="description" content="Bot WhatsApp, dan Nomor Virtual (OTP). Proses otomatis, harga terjangkau, dan dukungan cepat.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  
+  <script>window.__GLOBAL_THEME__ = 'oranye-energik';</script>
+  <script src="js/global-theme.js"></script>
+</head>
+
+<body class="dark-theme">
+
+<!-- Dilarang keras menghapus credits 
+Devoleper : Rahmad Tenpoles
+WhatsApp : wa.me/6285764735713
+Instagram : instagram.com/rahmad_tenpoles
+Telegram : t.me/rahmad_tenpoles
+Dilarang keras menghapus credits -->
+
+<nav class="sidebar bg-dark text-white d-flex flex-column" id="mainSidebar">
+  <div class="sidebar-header p-3 d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-2">
+      <img src="https://raw.githubusercontent.com/ZrooPro/SaveDat1/main/uploads/20260906_060120_084_zuv41q6q.jpg" alt="Logo" width="40" class="me-2 rounded">
+      <span class="fw-bold fs-5">Kayz Market</span>
+      
+      <button id="musicPlayerBtn" onclick="toggleMusicPlayer()"
+        title="Play Musik"
+        style="width:28px;height:28px;border-radius:50%;border:none;background:rgba(255,255,255,0.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.8rem;transition:all 0.2s;flex-shrink:0;padding:0;"
+        onmouseover="this.style.background='rgba(255,255,255,0.22)'"
+        onmouseout="this.style.background='rgba(255,255,255,0.12)'">
+        <i class="bi bi-music-note-beamed" id="musicPlayerIcon"></i>
+      </button>
+      
+    </div>
+    <button class="btn btn-sm btn-outline-secondary d-md-none border-0 text-white" onclick="toggleSidebar()" title="Tutup menu">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  
+
+  <ul class="nav flex-column p-2 flex-grow-1">
+    <li class="nav-item">
+      <a class="nav-link text-white" href="dashboard"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white" href="deposit"><i class="bi bi-wallet2 me-2"></i> Deposit</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white" href="apkprem"><i class="bi bi-lightning-charge-fill me-2" style="color:#818cf8"></i> APK Premium</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white" href="buy"><i class="bi bi-cart-plus me-2"></i> Beli Nomor</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white" href="history"><i class="bi bi-clock-history me-2"></i> Riwayat</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white" href="profile"><i class="bi bi-person-circle me-2"></i> Profil</a>
+    </li>
+
+    
+
+    <li class="nav-item mt-3">
+      <a class="nav-link text-white" href="info"><i class="bi bi-info-circle me-2"></i> Informasi</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white" href="terms"><i class="bi bi-file-text me-2"></i> Ketentuan</a>
+    </li>
+  </ul>
+
+  <div class="p-2 border-top border-secondary">
+    <a class="nav-link text-danger d-flex align-items-center gap-2 px-3 py-2" href="logout">
+      <i class="bi bi-box-arrow-right"></i> Logout
+    </a>
+  </div>
+</nav>
+
+<div id="sidebarOverlay" class="d-none" onclick="toggleSidebar()" style="position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;"></div>
+
+
+<style>
+  .saas-container {
+    font-family: 'Inter', system-ui, sans-serif;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .top-actions { display: flex; gap: 10px; margin-bottom: 1.5rem; }
+  .btn-outline-saas {
+    background: transparent;
+    border: 1px solid currentColor;
+    color: inherit;
+    opacity: 0.7;
+    padding: .5rem 1.2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: .875rem;
+    transition: all .2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-outline-saas:hover {
+    background: rgba(128, 128, 128, 0.1);
+    opacity: 1;
+    color: inherit;
+  }
+
+  
+  .otp-hero {
+    border-radius: 20px;
+    background: linear-gradient(135deg,#1e1b4b 0%,#312e81 50%,#1e3a5f 100%);
+    padding: 22px 20px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    color: #fff;
+  }
+  .otp-hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events:none;
+  }
+  .otp-hero-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg,#fff 0%,#a5b4fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative; z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .otp-hero-sub { font-size: .8rem; color: rgba(255,255,255,.65); margin-top:4px; position:relative; z-index:1; }
+  .otp-hero-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; position:relative; z-index:1; }
+  .otp-hero-chip {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: .68rem;
+    font-weight: 600;
+    color: rgba(255,255,255,.8);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  
+  .category-scroll {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    margin-bottom: 14px;
+  }
+  .category-scroll::-webkit-scrollbar { display: none; }
+  .cat-btn {
+    background: var(--bg-surface, rgba(128,128,128,.06));
+    border: 1px solid var(--border-line, rgba(128,128,128,.2));
+    color: var(--text-dim, inherit);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: .82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all .2s;
+    flex-shrink: 0;
+  }
+  .cat-btn.active {
+    background: var(--accent-blue, #3b82f6);
+    color: #fff;
+    border-color: var(--accent-blue, #3b82f6);
+  }
+
+  
+  .otp-products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .otp-products-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .otp-prod-card {
+    background: var(--bg-surface, rgba(128,128,128,.05));
+    border: 1px solid var(--border-line, rgba(128,128,128,.2));
+    border-radius: 16px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    transition: all .25s;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+  }
+  .otp-prod-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--c, #3b82f6);
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+    color: inherit;
+  }
+  .otp-prod-card::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(circle at 50% 0%, var(--cl, rgba(59,130,246,0.08)) 0%, transparent 65%);
+    pointer-events:none;
+  }
+  .otp-prod-icon {
+    width: 54px; height: 54px;
+    border-radius: 14px;
+    background: var(--cl, rgba(59,130,246,0.1));
+    border: 1.5px solid var(--c, #3b82f6);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.55rem;
+    color: var(--c, #3b82f6);
+    position: relative; z-index: 1;
+  }
+  .otp-prod-name {
+    font-weight: 700;
+    font-size: .88rem;
+    position: relative; z-index: 1;
+  }
+  .otp-prod-cat {
+    font-size: .65rem;
+    color: var(--text-dim, #64748b);
+    position: relative; z-index: 1;
+  }
+  .otp-prod-arrow {
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--c, #3b82f6);
+    display: flex; align-items: center; gap: 4px;
+    position: relative; z-index: 1;
+  }
+</style>
+
+<div class="main-content">
+  <div class="container-fluid py-4 saas-container">
+
+    <div class="top-actions">
+      <a href="javascript:history.back()" class="btn-outline-saas">
+        <i class="bi bi-arrow-left"></i> Kembali
+      </a>
+      <a href="dashboard" class="btn-outline-saas">
+        <i class="bi bi-house-door"></i> Beranda
+      </a>
+    </div>
+
+    <div class="otp-hero">
+      <div class="otp-hero-title"><i class="bi bi-grid-3x3-gap-fill"></i> Semua Layanan OTP</div>
+      <div class="otp-hero-sub">Pilih layanan yang ingin diverifikasi, lalu tinggal tentukan negara &amp; operator. Sisanya otomatis!</div>
+      <div class="otp-hero-chips">
+        <span class="otp-hero-chip"><i class="bi bi-lightning-charge-fill"></i> Otomatis</span>
+        <span class="otp-hero-chip"><i class="bi bi-shield-lock-fill"></i> Aman</span>
+        <span class="otp-hero-chip"><i class="bi bi-cash-coin"></i> Refund Jika Gagal</span>
+        <span class="otp-hero-chip"><i class="bi bi-clock-fill"></i> 24 Jam</span>
+      </div>
+    </div>
+
+    <div class="category-scroll" id="otpCategoryTabs">
+      <button class="cat-btn active" data-cat="all" onclick="otpSelectCat(this,'all')">Semua</button>
+      
+      
+        <button class="cat-btn" data-cat="Sosial Media" onclick="otpSelectCat(this,'Sosial Media')">Sosial Media</button>
+      
+        <button class="cat-btn" data-cat="Email" onclick="otpSelectCat(this,'Email')">Email</button>
+      
+        <button class="cat-btn" data-cat="Lainnya" onclick="otpSelectCat(this,'Lainnya')">Lainnya</button>
+      
+    </div>
+
+    <div class="otp-products-grid" id="otpProductsGrid">
+      
+        <a href="otp/whatsapp" class="otp-prod-card" data-cat="Sosial Media" style="--c:#22c55e;--cl:rgba(34,197,94,0.12);">
+          <div class="otp-prod-icon"><i class="bi bi-whatsapp"></i></div>
+          <div class="otp-prod-name">WhatsApp</div>
+          <div class="otp-prod-cat">Sosial Media</div>
+          <div class="otp-prod-arrow">Pesan Sekarang <i class="bi bi-cart2"></i></div>
+        </a>
+      
+        <a href="otp/telegram" class="otp-prod-card" data-cat="Sosial Media" style="--c:#229ED9;--cl:rgba(34,158,217,0.12);">
+          <div class="otp-prod-icon"><i class="bi bi-telegram"></i></div>
+          <div class="otp-prod-name">Telegram</div>
+          <div class="otp-prod-cat">Sosial Media</div>
+          <div class="otp-prod-arrow">Pesan Sekarang <i class="bi bi-cart2"></i></div>
+        </a>
+      
+        <a href="otp/instagram" class="otp-prod-card" data-cat="Sosial Media" style="--c:#d62976;--cl:rgba(214,41,118,0.12);">
+          <div class="otp-prod-icon"><i class="bi bi-instagram"></i></div>
+          <div class="otp-prod-name">Instagram</div>
+          <div class="otp-prod-cat">Sosial Media</div>
+          <div class="otp-prod-arrow">Pesan Sekarang <i class="bi bi-cart2"></i></div>
+        </a>
+      
+        <a href="otp/facebook" class="otp-prod-card" data-cat="Sosial Media" style="--c:#1877f2;--cl:rgba(24,119,242,0.12);">
+          <div class="otp-prod-icon"><i class="bi bi-facebook"></i></div>
+          <div class="otp-prod-name">Facebook</div>
+          <div class="otp-prod-cat">Sosial Media</div>
+          <div class="otp-prod-arrow">Pesan Sekarang <i class="bi bi-cart2"></i></div>
+        </a>
+      
+        <a href="otp/google" class="otp-prod-card" data-cat="Email" style="--c:#ea4335;--cl:rgba(234,67,53,0.12);">
+          <div class="otp-prod-icon"><i class="bi bi-google"></i></div>
+          <div class="otp-prod-name">Google</div>
+          <div class="otp-prod-cat">Email</div>
+          <div class="otp-prod-arrow">Pesan Sekarang <i class="bi bi-cart2"></i></div>
+        </a>
+      
+        <a href="otp/lainnya" class="otp-prod-card" data-cat="Lainnya" style="--c:#f59e0b;--cl:rgba(245,158,11,0.12);">
+          <div class="otp-prod-icon"><i class="bi bi-grid-3x3-gap-fill"></i></div>
+          <div class="otp-prod-name">Layanan Lainnya</div>
+          <div class="otp-prod-cat">Lainnya</div>
+          <div class="otp-prod-arrow">Pesan Sekarang <i class="bi bi-cart2"></i></div>
+        </a>
+      
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function otpSelectCat(el, cat) {
+    document.querySelectorAll('#otpCategoryTabs .cat-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('#otpProductsGrid .otp-prod-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+</script>
+
+<!-- Dilarang keras menghapus credits 
+Devoleper : Rahmad Tenpoles
+WhatsApp : wa.me/6285764735713
+Instagram : instagram.com/rahmad_tenpoles
+Telegram : t.me/rahmad_tenpoles
+Dilarang keras menghapus credits -->
+<style>
+  .elaina-footer {
+    background-color: var(--bg-surface, #121212); 
+    color: #e0e0e0;
+    
+    padding: 30px 20px 90px 20px; 
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    border-top: 1px solid var(--border-line, #2d244a);
+    margin-top: 0;
+  }
+  .elaina-footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .elaina-footer-brand {
+    margin-bottom: 30px;
+  }
+  .elaina-brand-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+  .elaina-brand-title img {
+    height: 38px;
+    border-radius: 8px;
+  }
+  .elaina-brand-title h4 {
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--text-main, #ffffff);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .elaina-footer-desc {
+    font-size: 0.85rem;
+    color: var(--text-dim, #94a3b8);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    max-width: 400px;
+  }
+  .elaina-footer-social {
+    display: flex;
+    gap: 18px;
+    font-size: 1.3rem;
+  }
+  .elaina-footer-social a {
+    color: var(--text-main, #ffffff);
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  .elaina-footer-social a:hover {
+    opacity: 1;
+  }
+  
+  .elaina-footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 30px 15px;
+  }
+  @media (min-width: 768px) {
+    .elaina-footer-grid {
+      grid-template-columns: 1fr 1fr 1fr; 
+    }
+  }
+  .elaina-footer-col h6 {
+    font-weight: 700;
+    color: var(--text-main, #ffffff);
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+  }
+  .elaina-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .elaina-footer-links a {
+    color: var(--text-dim, #94a3b8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .elaina-footer-links a:hover {
+    color: var(--accent-blue, #3b82f6);
+  }
+  .elaina-footer-copyright {
+    border-top: 1px solid var(--border-line, rgba(255,255,255,0.1));
+    padding-top: 20px;
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-dim, #94a3b8);
+  }
+</style>
+
+<footer class="elaina-footer">
+  <div class="elaina-footer-container">
+    
+    <div class="elaina-footer-brand">
+      <div class="elaina-brand-title">
+        <img src="https://raw.githubusercontent.com/ZrooPro/SaveDat1/main/uploads/20260906_060120_084_zuv41q6q.jpg" alt="Logo">
+        <h4>Kayz Market</h4>
+      </div>
+      <div class="elaina-footer-desc">
+        Bot WhatsApp, dan Nomor Virtual (OTP). Proses otomatis, harga terjangkau, dan dukungan cepat.
+      </div>
+      <div class="elaina-footer-social">
+        <a href="https://instagram.com/kayzzhz"><i class="bi bi-instagram"></i></a>
+        <a href="https://tiktok.com/@kayzzhz"><i class="bi bi-tiktok"></i></a>
+        <a href="https://t.me/kayzhz"><i class="bi bi-telegram"></i></a>
+        <a href="https://wa.me/6285218753130"><i class="bi bi-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <div class="elaina-footer-grid">
+      
+      <div class="elaina-footer-col">
+        <h6>Produk</h6>
+        <ul class="elaina-footer-links">
+          <li><a href="apkprem">APK Premium</a></li>
+          <li><a href="otp">Nomor Virtual</a></li>
+          <li><a href="suntik-sosmed">Suntik Sosmed</a></li>
+        </ul>
+      </div>
+
+      <div class="elaina-footer-col">
+        <h6>Bantuan</h6>
+        <ul class="elaina-footer-links">
+          <li><a href="https://wa.me/6285218753130">Hubungi Kami</a></li>
+          <li><a href="info">FAQ</a></li>
+          <li><a href="history">Cek Transaksi</a></li>
+        </ul>
+      </div>
+
+      <div class="elaina-footer-col">
+        <h6>Legal</h6>
+        <ul class="elaina-footer-links">
+          <li><a href="terms">Syarat & Ketentuan</a></li>
+          <li><a href="terms">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="elaina-footer-copyright">
+      &copy; 2026 Kayz Market. All rights reserved.
+    </div>
+
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+
+
+<!-- Dilarang keras menghapus credits 
+Devoleper : Rahmad Tenpoles
+WhatsApp : wa.me/6285764735713
+Instagram : instagram.com/rahmad_tenpoles
+Telegram : t.me/rahmad_tenpoles
+Dilarang keras menghapus credits -->
+
+
+<style>
+  
+  #musicPlayerBtn {
+    
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  #musicPlayerBtn.playing {
+    background: rgba(59,130,246,0.15) !important;
+    border-color: rgba(59,130,246,0.45) !important;
+    color: #3b82f6 !important;
+    animation: _musicPulse 2s ease infinite;
+  }
+  @keyframes _musicPulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.35); }
+    50%      { box-shadow: 0 0 0 6px rgba(59,130,246,0); }
+  }
+</style>
+
+<audio id="bgMusic" loop preload="auto" style="display:none;">
+  <source src="uploads/music/bgm-1782730486534.mp3">
+</audio>
+<script>
+(function () {
+  'use strict';
+
+  
+  var STOP_PATHS = ['/', '/info', '/terms'];
+  var curPath    = window.location.pathname;
+  var isStopPage = STOP_PATHS.indexOf(curPath) !== -1;
+
+  var audio = document.getElementById('bgMusic');
+  if (!audio) return;
+
+  
+  if (isStopPage) {
+    try {
+      sessionStorage.removeItem('ms_playing');
+      sessionStorage.removeItem('ms_time');
+      sessionStorage.removeItem('ms_file');
+    } catch (e) {}
+    audio.pause();
+    return;
+  }
+
+  
+  var K_PLAY = 'ms_playing', K_TIME = 'ms_time', K_FILE = 'ms_file';
+  var hasStored    = sessionStorage.getItem(K_PLAY) !== null;
+  var savedPlaying = sessionStorage.getItem(K_PLAY) === 'true';
+  var savedTime    = parseFloat(sessionStorage.getItem(K_TIME) || '0');
+  var savedFile    = sessionStorage.getItem(K_FILE) || '';
+  var playMode     = 'autoplay';
+  
+  var everPlayed   = false;
+
+  
+  function updateBtn(playing) {
+    var btn  = document.getElementById('musicPlayerBtn');
+    var icon = document.getElementById('musicPlayerIcon');
+    if (!btn) return;
+    if (playing) {
+      if (icon) icon.className = 'bi bi-pause-fill';
+      btn.title = 'Pause Musik';
+      btn.classList.add('playing');
+    } else {
+      if (icon) icon.className = 'bi bi-music-note-beamed';
+      btn.title = 'Play Musik';
+      btn.classList.remove('playing');
+    }
+  }
+
+  
+  function doPlay() {
+    var p = audio.play();
+    if (p !== undefined) {
+      p.then(function () { updateBtn(true); }).catch(function () {
+        updateBtn(false);
+        
+        document.addEventListener('click', function firstClick() {
+          audio.play().then(function () { updateBtn(true); }).catch(function () {});
+          document.removeEventListener('click', firstClick);
+        }, { once: true });
+      });
+    }
+  }
+
+  
+  window.toggleMusicPlayer = function () {
+    if (!audio) return;
+    if (audio.paused) {
+      audio.play().then(function () { updateBtn(true); }).catch(function () {});
+    } else {
+      audio.pause();
+      updateBtn(false);
+    }
+  };
+
+  
+  audio.addEventListener('play',  function () { everPlayed = true; updateBtn(true);  });
+  audio.addEventListener('pause', function () { updateBtn(false); });
+
+  
+  window.addEventListener('beforeunload', function () {
+    try {
+      
+      if (everPlayed) {
+        sessionStorage.setItem(K_PLAY, audio.paused ? 'false' : 'true');
+        sessionStorage.setItem(K_TIME, String(audio.currentTime));
+        sessionStorage.setItem(K_FILE, audio.currentSrc || savedFile || '');
+      }
+    } catch (e) {}
+  });
+
+  
+  function initPlayer() {
+    updateBtn(false);
+
+    
+    var shouldPlay = hasStored ? savedPlaying : (playMode === 'autoplay');
+    if (!shouldPlay) return;
+
+    function restoreAndPlay() {
+      
+      if (savedTime > 1 && savedFile && audio.currentSrc && audio.currentSrc.indexOf(savedFile.split('/').pop()) !== -1) {
+        try { audio.currentTime = savedTime; } catch (e) {}
+      }
+      doPlay();
+    }
+
+    if (audio.readyState >= 1) {
+      
+      restoreAndPlay();
+    } else {
+      audio.addEventListener('loadedmetadata', restoreAndPlay, { once: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPlayer);
+  } else {
+    initPlayer();
+  }
+})();
+</script>
+
+
+</body>
+</html>
+
