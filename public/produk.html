@@ -472,6 +472,10 @@
         }
     });
 
+    // Link OTP lama (target otp/...) dialihkan ke halaman pilihan OTP
+    if (item.kind === 'route' && item.target.startsWith('otp/')) {
+        window.location.replace('otp.html');
+    }
     if (!item.name) {
         showError('Produk tidak ditemukan. Kembali ke halaman produk.');
         document.getElementById('payBtn').disabled = true;
